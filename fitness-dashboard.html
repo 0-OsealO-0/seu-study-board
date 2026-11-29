@@ -739,7 +739,14 @@ function sumOf(list, key){
     return s + (num(m[key]) || 0) * q;
   }, 0);
 }
-function isTrainDay(d){ var t = planTypeFor(d); return t === "A" || t === "B" || t === "A'" || t === "GYM"; }
+// 训练日判定：周计划里的 A / B / A' 必练；健身房日只有当天真打了卡才算；
+// 周二、周四、周日这些不在周计划里的日子算休息日（planTypeFor 的 "A" 只是展示兜底，不能拿来算热量）
+function isTrainDay(d){
+  if(sessionsOn(d).some(function(s){ return s.type === "GYM"; })) return true;
+  var hit = WEEK_PLAN.filter(function(p){ return p.dow === dowOf(d); })[0];
+  if(!hit) return false;
+  return hit.type !== "GYM";
+}
 function kcalTarget(d){ return isTrainDay(d) ? db.nutrition.kcalTrain : db.nutrition.kcalRest; }
 function slotNow(){ var h = new Date().getHours(); return h < 10 ? "早餐" : h < 15 ? "午餐" : h < 21 ? "晚餐" : "加餐"; }
 function dayLabel(s){ return mmdd(s) + " " + DOW_CN[pd(s).getDay()]; }
