@@ -142,6 +142,32 @@ tr:last-child td{border-bottom:0}
 .hlink{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent-dim);white-space:nowrap}
 .hlink:hover{color:#fff}
 
+/* ===== 饮食 ===== */
+.pb{position:relative;height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:10px}
+.pb > i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .35s}
+.pb > i.low{background:var(--amber)}
+.pb > i.over{background:#f87171}
+.foods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.food{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;color:var(--text);font:inherit;text-align:left;min-height:52px}
+.food:hover{border-color:var(--accent-dim)}
+.food b{font-size:13px;font-weight:600}
+.food span{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.food:active{transform:scale(.98)}
+.combos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.combo{background:none;border:1px dashed var(--accent-dim);color:var(--accent);border-radius:99px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.combo:hover{background:var(--surface2)}
+.meal-block{margin-bottom:14px}
+.meal-block:last-child{margin-bottom:0}
+.meal-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid #222833;margin-bottom:7px}
+.meal-head b{color:var(--text);font-size:13px}
+.meal-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.meal-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meal-row .v{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12.5px}
+.meal-row .v b{color:var(--text);font-weight:600}
+.meal-row .del{padding:2px 8px;min-height:0}
+.macro{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.macro b{color:var(--text)}
+
 /* ===== 手机端 ===== */
 @media(max-width:760px){
   body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
@@ -160,7 +186,7 @@ tr:last-child td{border-bottom:0}
   .ex-head{flex-wrap:wrap;gap:3px}
   .ex-target{font-size:11.5px}
   .sets{grid-template-columns:repeat(3,1fr);gap:8px}
-  .sets input,select,textarea{font-size:16px}
+  input,select,textarea{font-size:16px}
   .hm{grid-template-columns:32px repeat(7,minmax(0,1fr));gap:4px}
   .cell{width:100%;height:auto;aspect-ratio:1;border-radius:7px}
   .lg .cell{width:14px;height:14px;aspect-ratio:auto;border-radius:4px}
@@ -193,6 +219,7 @@ tr:last-child td{border-bottom:0}
   <nav class="tabs">
     <button class="tab on" data-view="overview">总览</button>
     <button class="tab" data-view="train">训练打卡</button>
+    <button class="tab" data-view="meals">饮食</button>
     <button class="tab" data-view="body">体重围度</button>
     <button class="tab" data-view="progress">动作进步</button>
     <button class="tab" data-view="backup">备份</button>
@@ -202,6 +229,7 @@ tr:last-child td{border-bottom:0}
   <main>
     <section id="view-overview"></section>
     <section id="view-train" class="hidden"></section>
+    <section id="view-meals" class="hidden"></section>
     <section id="view-body" class="hidden"></section>
     <section id="view-progress" class="hidden"></section>
     <section id="view-backup" class="hidden"></section>
@@ -254,6 +282,50 @@ var TYPE_OPTS = [
   ["CARDIO", "有氧"]
 ];
 
+/* 常吃食物库：p = 蛋白质 g，k = 热量 kcal，都是「一份」的估算值，可改 */
+var FOODS = [
+  { n:"鸡蛋",            p:6,   k:70,  g:"蛋白" },
+  { n:"牛奶 300ml",      p:10,  k:180, g:"蛋白" },
+  { n:"无糖酸奶 150g",   p:8,   k:100, g:"蛋白" },
+  { n:"豆浆 300ml",      p:7,   k:90,  g:"蛋白" },
+  { n:"鸡胸肉 150g",     p:33,  k:230, g:"蛋白" },
+  { n:"鸡腿（去皮）",    p:20,  k:180, g:"蛋白" },
+  { n:"卤牛肉 100g",     p:22,  k:150, g:"蛋白" },
+  { n:"鱼 150g",         p:27,  k:170, g:"蛋白" },
+  { n:"虾 150g",         p:27,  k:150, g:"蛋白" },
+  { n:"豆腐 200g",       p:16,  k:160, g:"蛋白" },
+  { n:"蛋白粉 1 勺",     p:22,  k:110, g:"蛋白" },
+  { n:"米饭 1 碗",       p:4,   k:180, g:"主食" },
+  { n:"馒头",            p:7,   k:220, g:"主食" },
+  { n:"面条 1 碗",       p:8,   k:280, g:"主食" },
+  { n:"红薯 200g",       p:3,   k:180, g:"主食" },
+  { n:"玉米 1 根",       p:4,   k:130, g:"主食" },
+  { n:"全麦面包 2 片",   p:6,   k:160, g:"主食" },
+  { n:"包子",            p:6,   k:200, g:"主食" },
+  { n:"青菜 1 份",       p:2,   k:50,  g:"果蔬" },
+  { n:"香蕉",            p:1.5, k:105, g:"果蔬" },
+  { n:"苹果",            p:0.5, k:95,  g:"果蔬" },
+  { n:"黄焖鸡米饭",      p:38,  k:750, g:"正餐" },
+  { n:"兰州牛肉面",      p:32,  k:700, g:"正餐" },
+  { n:"沙县鸡腿饭",      p:32,  k:650, g:"正餐" },
+  { n:"轻食沙拉（双蛋白）", p:40, k:550, g:"正餐" },
+  { n:"食堂一荤两素",    p:33,  k:650, g:"正餐" },
+  { n:"日式牛肉饭",      p:32,  k:700, g:"正餐" },
+  { n:"麻辣烫（清汤）",  p:25,  k:500, g:"正餐" },
+  { n:"炒饭 / 炒面",     p:10,  k:600, g:"正餐" },
+  { n:"奶茶（全糖）",    p:3,   k:480, g:"正餐" }
+];
+
+/* 一键套餐：组合起来一餐就齐了 */
+var COMBOS = [
+  { n:"早餐模板：2 蛋 + 奶 + 包子 + 水果", p:30, k:500 },
+  { n:"训练后：奶 + 香蕉",                 p:15, k:300 },
+  { n:"蛋白缺口：鸡蛋×2 + 牛奶 + 鸡胸 100g", p:31, k:410 },
+  { n:"食堂标准：一荤两素 + 米饭",          p:37, k:830 }
+];
+
+var MEAL_SLOTS = ["早餐", "午餐", "晚餐", "加餐"];
+
 /* ============ 日期工具 ============ */
 function pd(s){ var p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
 function fd(d){ var m = d.getMonth()+1, dd = d.getDate(); return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(dd<10?"0":"")+dd; }
@@ -275,6 +347,8 @@ function defaultDB(){
     profile: { sex:"男", age:19, height:179, startWeight:68, goalWeight:71, startDate:PLAN_START },
     body: [{ date:"2026-11-27", weight:68, waist:"", chest:"", arm:"", thigh:"", note:"起始" }],
     sessions: [],
+    meals: [],
+    nutrition: { kcalTrain:2700, kcalRest:2600, proteinMin:120, proteinMax:135 },
     meta: { lastExport:null }
   };
 }
@@ -293,6 +367,8 @@ function loadDB(){
     base.profile = Object.assign(base.profile, d.profile || {});
     base.body = Array.isArray(d.body) ? d.body : base.body;
     base.sessions = Array.isArray(d.sessions) ? d.sessions : [];
+    base.meals = Array.isArray(d.meals) ? d.meals : [];
+    base.nutrition = Object.assign(base.nutrition, d.nutrition || {});
     base.meta = Object.assign(base.meta, d.meta || {});
   } catch(e){}
   return base;
@@ -471,6 +547,9 @@ function renderOverview(){
     streak++;
   }
 
+  var mealPToday = sumOf(mealsOn(today), "protein");
+  var mealKToday = sumOf(mealsOn(today), "kcal");
+
   el.innerHTML =
     '<div class="grid g4" style="margin-bottom:16px">' +
       '<div class="kpi"><div class="k">当前体重</div><div class="v">' + curW + '<small>kg</small></div>' +
@@ -485,6 +564,25 @@ function renderOverview(){
 
     '<div class="card"><h2>本周计划 <span class="hint">打勾的表示已记录</span></h2>' +
       '<div class="chips">' + chips + '</div></div>' +
+
+    '<div class="card"><h2>今日饮食 <span class="hint">' + (isTrainDay(today) ? "训练日" : "休息日") +
+      ' · 目标 ' + kcalTarget(today) + ' kcal · 蛋白 ' + db.nutrition.proteinMin + '–' + db.nutrition.proteinMax + ' g</span></h2>' +
+      '<div class="grid g4">' +
+        '<div class="kpi"><div class="k">蛋白</div><div class="v">' + r0(mealPToday) + '<small>g</small></div>' +
+          '<div class="d">还差 ' + (mealPToday >= db.nutrition.proteinMin ? "已达标" : r0(db.nutrition.proteinMin - mealPToday) + " g") + '</div>' +
+          '<div class="pb"><i class="' + (mealPToday < db.nutrition.proteinMin ? "low" : (mealPToday > db.nutrition.proteinMax + 15 ? "over" : "")) +
+            '" style="width:' + pctOf(mealPToday, db.nutrition.proteinMax).toFixed(1) + '%"></i></div></div>' +
+        '<div class="kpi"><div class="k">热量</div><div class="v">' + r0(mealKToday) + '<small>kcal</small></div>' +
+          '<div class="d">目标 ' + kcalTarget(today) + '</div>' +
+          '<div class="pb"><i class="' + (mealKToday < kcalTarget(today) - 300 ? "low" : (mealKToday > kcalTarget(today) + 350 ? "over" : "")) +
+            '" style="width:' + pctOf(mealKToday, kcalTarget(today)).toFixed(1) + '%"></i></div></div>' +
+        '<div class="kpi"><div class="k">已记</div><div class="v">' + mealsOn(today).length + '<small>条</small></div>' +
+          '<div class="d">' + (mealsOn(today).length ? "按餐次分开记更准" : "今天还没记") + '</div></div>' +
+        '<div class="kpi"><div class="k">热量余量</div><div class="v ' + (kcalTarget(today) - mealKToday >= 0 ? "up" : "down") + '">' +
+          (kcalTarget(today) - mealKToday >= 0 ? "+" : "") + r0(kcalTarget(today) - mealKToday) + '<small>kcal</small></div>' +
+          '<div class="d">' + (mealKToday ? "按今天已记的算" : "去记一条就知道了") + '</div></div>' +
+      '</div>' +
+      '<div style="margin-top:14px"><button class="btn ghost" id="btn-gomeals">去记录今天的饮食 →</button></div></div>' +
 
     '<div class="card"><h2>体重曲线 <span class="hint">目标 ' + db.profile.goalWeight + ' kg</span></h2>' +
       chart(weightPts, { unit:" kg", target:db.profile.goalWeight, title:"体重变化" }) + '</div>' +
@@ -502,6 +600,12 @@ function renderOverview(){
 
     '<div class="card"><h2>这周该注意什么</h2><div class="note">' + esc(phaseTip) + '</div></div>' +
     (storageOK ? "" : '<div class="card warn"><div class="note"><b>注意：</b>这个浏览器不允许本地存储，数据只在当前页面有效。练完请立刻去「备份」导出。</div></div>');
+
+  var gb = document.getElementById("btn-gomeals");
+  if(gb) gb.addEventListener("click", function(){
+    show("meals");
+    try{ history.replaceState(null, "", "#meals"); }catch(e){}
+  });
 }
 
 /* ============ 训练打卡 ============ */
@@ -622,6 +726,233 @@ function saveSession(){
                      sleep: sleep ? +sleep : null, mood: mood ? +mood : null, entries:entries });
   db.sessions.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
   save(); render(); toast("已保存 " + date + " · " + type);
+}
+
+/* ============ 饮食 ============ */
+var mealDate = todayStr();
+var DOW_CN = ["周日","周一","周二","周三","周四","周五","周六"];
+
+function mealsOn(d){ return (db.meals || []).filter(function(m){ return m.date === d; }); }
+function sumOf(list, key){
+  return list.reduce(function(s, m){
+    var q = num(m.qty); if(q == null || q <= 0) q = 1;
+    return s + (num(m[key]) || 0) * q;
+  }, 0);
+}
+function isTrainDay(d){ var t = planTypeFor(d); return t === "A" || t === "B" || t === "A'" || t === "GYM"; }
+function kcalTarget(d){ return isTrainDay(d) ? db.nutrition.kcalTrain : db.nutrition.kcalRest; }
+function slotNow(){ var h = new Date().getHours(); return h < 10 ? "早餐" : h < 15 ? "午餐" : h < 21 ? "晚餐" : "加餐"; }
+function dayLabel(s){ return mmdd(s) + " " + DOW_CN[pd(s).getDay()]; }
+function r0(v){ return Math.round(v); }
+function pctOf(v, max){ return Math.max(0, Math.min(100, max > 0 ? v / max * 100 : 0)); }
+
+function addMeal(o){
+  var q = num(o.qty); if(q == null || q <= 0) q = 1;
+  db.meals.push({ id: Date.now() + Math.floor(Math.random() * 10000), date:o.date, slot:o.slot || slotNow(),
+                  name:o.name, protein:num(o.protein) || 0, kcal:num(o.kcal) || 0, qty:q });
+  db.meals.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  save(); render(); queuePush();
+  toast("已加 " + o.name);
+}
+
+function copyYesterdayMeals(d){
+  var src = mealsOn(addDays(d, -1));
+  if(!src.length){ toast("昨天没有记录可复制"); return; }
+  src.forEach(function(m){
+    db.meals.push({ id: Date.now() + Math.floor(Math.random() * 100000), date:d, slot:m.slot,
+                    name:m.name, protein:num(m.protein) || 0, kcal:num(m.kcal) || 0, qty:num(m.qty) || 1 });
+  });
+  save(); render(); queuePush();
+  toast("已复制昨天 " + src.length + " 条到 " + mmdd(d));
+}
+
+function renderMeals(){
+  var el = document.getElementById("view-meals");
+  var d = mealDate;
+  var list = mealsOn(d);
+  var P = sumOf(list, "protein"), K = sumOf(list, "kcal");
+  var tK = kcalTarget(d), pMin = db.nutrition.proteinMin, pMax = db.nutrition.proteinMax;
+  var train = isTrainDay(d);
+  var leftK = tK - K, leftP = pMin - P;
+
+  var pCls = P < pMin ? "low" : (P > pMax + 15 ? "over" : "");
+  var kCls = K < tK - 300 ? "low" : (K > tK + 350 ? "over" : "");
+
+  var foodHtml = FOODS.map(function(f, i){
+    return '<button class="food" data-food="' + i + '"><b>' + esc(f.n) + '</b><span>' +
+      (f.p ? f.p + 'g 蛋白 · ' : '') + f.k + ' kcal</span></button>';
+  }).join("");
+
+  var comboHtml = COMBOS.map(function(c, i){
+    return '<button class="combo" data-combo="' + i + '">' + esc(c.n) + ' · ' + c.p + 'g/' + c.k + 'kcal</button>';
+  }).join("");
+
+  var slotOpts = MEAL_SLOTS.map(function(s){
+    return '<option value="' + s + '"' + (s === slotNow() ? " selected" : "") + '>' + s + '</option>';
+  }).join("");
+
+  var blocks = MEAL_SLOTS.map(function(slot){
+    var rows = list.filter(function(m){ return m.slot === slot; });
+    if(!rows.length) return "";
+    var sp = sumOf(rows, "protein"), sk = sumOf(rows, "kcal");
+    return '<div class="meal-block"><div class="meal-head"><b>' + slot + '</b><span>' +
+      r0(sp) + 'g 蛋白 · ' + r0(sk) + ' kcal</span></div>' +
+      rows.map(function(m){
+        var q = num(m.qty) || 1;
+        return '<div class="meal-row"><span class="nm">' + esc(m.name) + (q !== 1 ? ' ×' + q : '') + '</span>' +
+          '<span class="v"><b>' + r0((m.protein || 0) * q) + 'g</b> / ' + r0((m.kcal || 0) * q) + ' kcal</span>' +
+          '<button class="del" data-delmeal="' + m.id + '">删</button></div>';
+      }).join("") + '</div>';
+  }).join("");
+
+  var dayList = blocks || '<div class="empty">这天还没有记录。上面点一下常吃食物，或自己填一条。</div>';
+
+  // 近 14 天趋势（只画有记录的日子）
+  var from = addDays(d, -13);
+  var byDate = {};
+  (db.meals || []).forEach(function(m){
+    if(m.date >= from && m.date <= d){
+      var b = byDate[m.date] || (byDate[m.date] = { p:0, k:0 });
+      var q = num(m.qty) || 1;
+      b.p += (num(m.protein) || 0) * q;
+      b.k += (num(m.kcal) || 0) * q;
+    }
+  });
+  var days = Object.keys(byDate).sort();
+  var pPts = days.map(function(x){ return { x:x, y:r0(byDate[x].p) }; });
+  var kPts = days.map(function(x){ return { x:x, y:r0(byDate[x].k) }; });
+  var avgP = days.length ? pPts.reduce(function(s,p){ return s + p.y; }, 0) / days.length : 0;
+  var avgK = days.length ? kPts.reduce(function(s,p){ return s + p.y; }, 0) / days.length : 0;
+  var hitP = pPts.filter(function(p){ return p.y >= pMin; }).length;
+  var hitK = kPts.filter(function(p){ return p.y >= kcalTarget(p.x) - 300; }).length;
+
+  var tip;
+  if(!list.length){
+    tip = "今天还没记。先把早餐记上——早饭通常占一天蛋白的三分之一，记了才知道缺多少。";
+  } else if(P < pMin - 20){
+    tip = "蛋白还差 " + r0(pMin - P) + " g。最快补法：鸡蛋×2 + 牛奶 300ml（约 22g），或蛋白粉 1 勺，或鸡胸 100g。";
+  } else if(P < pMin){
+    tip = "蛋白差一点点（" + r0(pMin - P) + " g），一杯牛奶或一个鸡蛋就够了。";
+  } else if(K < tK - 400){
+    tip = "蛋白够了，热量还差 " + r0(tK - K) + " kcal。加一份主食：米饭一碗 + 香蕉，或一个馒头。";
+  } else if(K > tK + 400){
+    tip = "今天热量超了 " + r0(K - tK) + " kcal。明天早餐清淡点、饮料换水；偶尔一天不用慌。";
+  } else if(P > pMax + 25){
+    tip = "蛋白超了不少，问题不大，但可以少一勺粉、肉减一点，把热量留给主食。";
+  } else {
+    tip = "今天达标了：蛋白 " + r0(P) + " g、热量 " + r0(K) + " kcal" + (train ? "（训练日）" : "（休息日）") + "。保持这个节奏。";
+  }
+
+  el.innerHTML =
+    '<div class="card"><h2>记录饮食 <span class="hint">' + dayLabel(d) + ' · ' + (train ? "训练日" : "休息日") +
+      ' · 目标 ' + tK + ' kcal / ' + pMin + '–' + pMax + 'g 蛋白</span></h2>' +
+      '<div class="row" style="margin-bottom:14px">' +
+        '<div><label>日期</label><input type="date" id="m-date" value="' + d + '"></div>' +
+        '<div style="align-self:flex-end"><button class="btn ghost" id="btn-copymeal">复制昨天</button></div>' +
+      '</div>' +
+      '<div class="foods">' + foodHtml + '</div>' +
+      '<div class="combos">' + comboHtml + '</div>' +
+      '<div class="note" style="margin-top:12px">数值是常见份量的<b>估算值</b>（比如「食堂一荤两素」按 33g 蛋白算），按你实际吃的量加减即可。点一下就记到当前日期，餐次按时间自动判断（现在算「' + slotNow() + '」），要改就删掉重记或用下面的自定义。</div>' +
+    '</div>' +
+
+    '<div class="card"><h2>今日合计 <span class="hint">' + dayLabel(d) + '</span></h2>' +
+      '<div class="grid g4" style="margin-bottom:4px">' +
+        '<div class="kpi"><div class="k">热量</div><div class="v">' + r0(K) + '<small>kcal</small></div>' +
+          '<div class="d">目标 ' + tK + ' kcal</div><div class="pb"><i class="' + kCls + '" style="width:' + pctOf(K, tK).toFixed(1) + '%"></i></div></div>' +
+        '<div class="kpi"><div class="k">蛋白质</div><div class="v">' + r0(P) + '<small>g</small></div>' +
+          '<div class="d">目标 ' + pMin + '–' + pMax + ' g</div><div class="pb"><i class="' + pCls + '" style="width:' + pctOf(P, pMax).toFixed(1) + '%"></i></div></div>' +
+        '<div class="kpi"><div class="k">热量余量</div><div class="v ' + (leftK >= 0 ? "up" : "down") + '">' +
+          (leftK >= 0 ? "+" : "") + r0(leftK) + '<small>kcal</small></div>' +
+          '<div class="d">' + (leftK >= 0 ? "还能吃这么多" : "已超出目标") + '</div></div>' +
+        '<div class="kpi"><div class="k">蛋白缺口</div><div class="v ' + (leftP <= 0 ? "up" : "down") + '">' +
+          (leftP > 0 ? r0(leftP) : "达标") + (leftP > 0 ? '<small>g</small>' : "") + '</div>' +
+          '<div class="d">' + (leftP > 0 ? "优先补这一项" : "蛋白已够") + '</div></div>' +
+      '</div>' +
+      '<div class="meal-block" style="margin-top:16px">' + dayList + '</div>' +
+      '<div class="note" style="margin-top:12px">' + esc(tip) + '</div>' +
+    '</div>' +
+
+    '<div class="card"><h2>自定义添加</h2>' +
+      '<div class="row" style="margin-bottom:12px">' +
+        '<div><label>食物名称</label><input type="text" id="m-name" placeholder="例如 鸡腿饭"></div>' +
+        '<div><label>蛋白 g / 份</label><input type="number" id="m-p" step="0.5" min="0" placeholder="30"></div>' +
+        '<div><label>热量 kcal / 份</label><input type="number" id="m-k" step="5" min="0" placeholder="650"></div>' +
+      '</div>' +
+      '<div class="row" style="margin-bottom:14px">' +
+        '<div><label>份数</label><input type="number" id="m-qty" step="0.5" min="0.5" value="1"></div>' +
+        '<div><label>餐次</label><select id="m-slot">' + slotOpts + '</select></div>' +
+        '<div><label>日期</label><input type="date" id="m-date2" value="' + d + '"></div>' +
+      '</div>' +
+      '<button class="btn" id="btn-addmeal">添加</button>' +
+    '</div>' +
+
+    '<div class="card"><h2>近 14 天 <span class="hint">只画有记录的日子 · 蛋白达标 ' + hitP + '/' + days.length +
+      ' 天 · 热量达标 ' + hitK + '/' + days.length + ' 天</span></h2>' +
+      '<div class="grid g2">' +
+        '<div><div class="macro"><span>平均蛋白</span><b>' + r0(avgP) + ' g</b></div>' +
+          chart(pPts, { unit:" g", target:pMin, title:"每日蛋白", h:170 }) + '</div>' +
+        '<div><div class="macro"><span>平均热量</span><b>' + r0(avgK) + ' kcal</b></div>' +
+          chart(kPts, { unit:" kcal", target:db.nutrition.kcalRest, title:"每日热量", h:170 }) + '</div>' +
+      '</div>' +
+      '<div class="note" style="margin-top:10px">虚线是参考线（蛋白 ' + pMin + ' g、热量按休息日 ' + db.nutrition.kcalRest + ' kcal）；训练日目标高 100 kcal。看趋势，别看单天。</div>' +
+    '</div>' +
+
+    '<div class="card"><h2>目标设置 <span class="hint">改完点保存，全站生效</span></h2>' +
+      '<div class="row" style="margin-bottom:12px">' +
+        '<div><label>训练日 kcal</label><input type="number" id="n-kt" value="' + db.nutrition.kcalTrain + '"></div>' +
+        '<div><label>休息日 kcal</label><input type="number" id="n-kr" value="' + db.nutrition.kcalRest + '"></div>' +
+        '<div><label>蛋白下限 g</label><input type="number" id="n-pmin" value="' + db.nutrition.proteinMin + '"></div>' +
+        '<div><label>蛋白上限 g</label><input type="number" id="n-pmax" value="' + db.nutrition.proteinMax + '"></div>' +
+      '</div>' +
+      '<button class="btn ghost" id="btn-ntarget">保存目标</button>' +
+    '</div>';
+
+  document.getElementById("m-date").addEventListener("change", function(){
+    mealDate = this.value || todayStr(); renderMeals();
+  });
+  document.getElementById("btn-copymeal").addEventListener("click", function(){ copyYesterdayMeals(mealDate); });
+  el.querySelectorAll("[data-food]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var f = FOODS[+b.getAttribute("data-food")];
+      addMeal({ date:mealDate, slot:slotNow(), name:f.n, protein:f.p, kcal:f.k, qty:1 });
+    });
+  });
+  el.querySelectorAll("[data-combo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var c = COMBOS[+b.getAttribute("data-combo")];
+      addMeal({ date:mealDate, slot:slotNow(), name:c.n, protein:c.p, kcal:c.k, qty:1 });
+    });
+  });
+  el.querySelectorAll("[data-delmeal]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = +b.getAttribute("data-delmeal");
+      db.meals = db.meals.filter(function(m){ return m.id !== id; });
+      save(); renderMeals(); renderOverview(); queuePush(); toast("已删除");
+    });
+  });
+  document.getElementById("btn-addmeal").addEventListener("click", function(){
+    var name = document.getElementById("m-name").value.trim();
+    var p = num(document.getElementById("m-p").value);
+    var k = num(document.getElementById("m-k").value);
+    var q = num(document.getElementById("m-qty").value);
+    var date = document.getElementById("m-date2").value || mealDate;
+    if(!name){ toast("先填食物名称"); return; }
+    if((p == null || p < 0) && (k == null || k < 0)){ toast("蛋白和热量至少填一个"); return; }
+    addMeal({ date:date, slot:document.getElementById("m-slot").value, name:name, protein:p || 0, kcal:k || 0, qty:q || 1 });
+    if(date !== mealDate){ mealDate = date; renderMeals(); }
+  });
+  document.getElementById("btn-ntarget").addEventListener("click", function(){
+    var a = num(document.getElementById("n-kt").value), b = num(document.getElementById("n-kr").value);
+    var c = num(document.getElementById("n-pmin").value), e = num(document.getElementById("n-pmax").value);
+    if(a) db.nutrition.kcalTrain = a;
+    if(b) db.nutrition.kcalRest = b;
+    if(c) db.nutrition.proteinMin = c;
+    if(e) db.nutrition.proteinMax = e;
+    if(db.nutrition.proteinMax < db.nutrition.proteinMin){
+      var t = db.nutrition.proteinMin; db.nutrition.proteinMin = db.nutrition.proteinMax; db.nutrition.proteinMax = t;
+    }
+    save(); render(); toast("目标已保存");
+  });
 }
 
 /* ============ 体重围度 ============ */
@@ -798,9 +1129,22 @@ function renderBackup(){
           d.body.forEach(function(b){ bk[b.date] = b; });
           db.body = Object.keys(bk).map(function(k){ return bk[k]; })
             .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+          if(Array.isArray(d.meals)){
+            var mk = {};
+            db.meals.forEach(function(m){ mk[m.id != null ? "i" + m.id : (m.date + "|" + (m.slot||"") + "|" + m.name + "|" + (m.kcal||0))] = m; });
+            d.meals.forEach(function(m){
+              if(!m || !m.date || !m.name) return;
+              mk[m.id != null ? "i" + m.id : (m.date + "|" + (m.slot||"") + "|" + m.name + "|" + (m.kcal||0))] = m;
+            });
+            db.meals = Object.keys(mk).map(function(k){ return mk[k]; })
+              .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+          }
+          if(d.nutrition) db.nutrition = Object.assign({}, db.nutrition, d.nutrition);
         }else{
           db.body = d.body;
           db.sessions = d.sessions;
+          db.meals = Array.isArray(d.meals) ? d.meals : [];
+          if(d.nutrition) db.nutrition = Object.assign({}, db.nutrition, d.nutrition);
         }
         if(d.profile) db.profile = Object.assign(db.profile, d.profile);
         save(); render(); toast(merge ? "已合并导入" : "已覆盖导入");
@@ -880,6 +1224,7 @@ function restoreSession(cb){
 
 function docNow(){
   return { profile: db.profile, sessions: db.sessions, body: db.body,
+           meals: db.meals || [], nutrition: db.nutrition,
            meta: { lastExport: db.meta.lastExport || null } };
 }
 
@@ -898,12 +1243,26 @@ function mergeDocs(local, cloud, cloudWins){
   (cloud.sessions || []).forEach(function(x){ putS(x, cloudWins); });
   (local.body || []).forEach(function(x){ putB(x, false); });
   (cloud.body || []).forEach(function(x){ putB(x, cloudWins); });
+  // 饮食：按 id 取并集（两边都保留，避免换设备后丢记录）
+  var M = {};
+  function putM(x){
+    if(!x || !x.date || !x.name) return;
+    var k = x.id != null ? ("i" + x.id) : (x.date + "|" + (x.slot || "") + "|" + x.name + "|" + (x.kcal || 0));
+    if(!M[k]) M[k] = x;
+  }
+  (local.meals || []).forEach(putM);
+  (cloud.meals || []).forEach(putM);
+  var nutLocal = local.nutrition || {}, nutCloud = cloud.nutrition || {};
+  var nutrition = cloudWins ? Object.assign({}, nutLocal, nutCloud) : Object.assign({}, nutCloud, nutLocal);
   return {
     profile: Object.assign({}, local.profile || {}, cloud.profile || {}),
     sessions: Object.keys(S).map(function(k){ return S[k]; })
       .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }),
     body: Object.keys(B).map(function(k){ return B[k]; })
-      .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); })
+      .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }),
+    meals: Object.keys(M).map(function(k){ return M[k]; })
+      .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }),
+    nutrition: nutrition
   };
 }
 
@@ -934,6 +1293,8 @@ function doSync(dir){
     var merged = mergeDocs(docNow(), cloud, cloudWins);
     db.sessions = merged.sessions;
     db.body = merged.body;
+    db.meals = merged.meals || [];
+    if(merged.nutrition) db.nutrition = merged.nutrition;
     if(merged.profile && merged.profile.startWeight != null) db.profile = merged.profile;
     save();
     return pushCloud(docNow()).then(function(){
@@ -1053,6 +1414,7 @@ var current = "overview";
 function render(){
   renderOverview();
   renderTrain();
+  renderMeals();
   renderBody();
   renderProgress();
   renderBackup();
@@ -1071,10 +1433,22 @@ function show(view){
   document.querySelectorAll("main > section").forEach(function(s){ s.classList.add("hidden"); });
   document.getElementById("view-" + view).classList.remove("hidden");
 }
+function showFromHash(){
+  var v = (location.hash || "").replace(/^#/, "");
+  if(!v || !document.getElementById("view-" + v)) return false;
+  show(v);
+  return true;
+}
 document.querySelectorAll(".tab").forEach(function(t){
-  t.addEventListener("click", function(){ show(t.getAttribute("data-view")); });
+  t.addEventListener("click", function(){
+    var v = t.getAttribute("data-view");
+    show(v);
+    try{ if(location.hash !== "#" + v) history.replaceState(null, "", "#" + v); }catch(e){}
+  });
 });
+window.addEventListener("hashchange", function(){ showFromHash(); });
 render();
+showFromHash();
 </script>
 </body>
 </html>
