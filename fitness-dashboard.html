@@ -1071,7 +1071,7 @@ function renderBackup(){
       '手机和电脑是两个浏览器，数据各存各的，<b>不会自动同步</b>。手动同步三步：<br>' +
       '① 在记训练的那台（手机）点「导出 data.json」；<br>' +
       '② 把文件传到另一台（微信文件传输助手 / 数据线都行）；<br>' +
-      '③ 在另一台的「导入 data.json」里选它，弹窗点「确定」＝<b>合并</b>（两边记录都不丢，同一天同一类型以文件为准），点「取消」＝覆盖。<br>' +
+      '③ 在另一台的「导入 data.json」里选它，弹窗点「确定」＝<b>合并</b>（两边记录都不丢，同一天同一类型以文件为准；饮食记录按条并集，不会重复也不会丢），点「取消」＝覆盖。<br>' +
       '建议固定「手机记，电脑看」：每周日手机上导出一次，发到电脑合并，电脑就有一份完整的备份。' +
     '</div></div>' +
     '<div class="card"><h2>导出</h2>' +
@@ -1080,7 +1080,7 @@ function renderBackup(){
         '<button class="btn ghost" id="btn-exp-csv">导出 体重.csv</button>' +
         '<button class="btn ghost" id="btn-import">导入 data.json</button>' +
       '</div>' +
-      '<div class="note" style="margin-top:12px">导出后浏览器会下载到「下载」文件夹，文件名带日期。把它移到 <b>fitness/</b> 里覆盖旧的 data.json 即可。' +
+      '<div class="note" style="margin-top:12px">导出后浏览器会下载到「下载」文件夹，文件名带日期。这个 json 里包含训练打卡、体重围度和<b>饮食记录</b>全部内容，移到 <b>fitness/</b> 里覆盖旧的 data.json 即可。' +
       (db.meta.lastExport ? '<br>上次导出：' + esc(db.meta.lastExport) : '') + '</div>' +
       '<input type="file" id="file-import" accept=".json,application/json" class="hidden">' +
     '</div>' +
