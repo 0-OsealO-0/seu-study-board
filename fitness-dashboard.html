@@ -203,6 +203,46 @@ tr:last-child td{border-bottom:0}
   .kpi .v{font-size:21px}
   .card{padding:13px 12px}
 }
+/* ---- 周计划页 ---- */
+.weekbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wknav{display:flex;align-items:center;gap:8px}
+.wknav button{background:var(--surface2);border:1px solid var(--line);color:var(--text);border-radius:9px;width:36px;height:36px;font-size:16px;cursor:pointer;min-height:36px;padding:0}
+.wknav button:hover:not([disabled]){border-color:var(--accent-dim)}
+.wknav button[disabled]{opacity:.35;cursor:default}
+.ptag{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.ptag.up{background:rgba(163,230,53,.14);color:var(--accent)}
+.ptag.dn{background:rgba(251,191,36,.14);color:var(--amber)}
+.ptag.eq{background:rgba(154,163,178,.14);color:var(--muted)}
+.pwhy{color:var(--muted);font-size:11.5px;line-height:1.45;display:block;margin-top:2px;font-weight:400}
+.ptab td:first-child{font-weight:600}
+.ptab td:nth-child(4){min-width:130px}
+.ptab .pw2{display:none}
+.pw{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cov{display:grid;gap:9px}
+.cov-row{display:grid;grid-template-columns:46px 1fr 66px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.covbar{height:7px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.covbar > i{display:block;height:100%;border-radius:99px;background:var(--accent);opacity:.9;transition:width .3s}
+.covbar > i.low{background:var(--amber);opacity:.85}
+.tagpick{display:flex;flex-wrap:wrap;gap:8px}
+.tagpick .chip{cursor:pointer;user-select:none}
+.tagpick .chip:hover{border-color:var(--muted)}
+.tagpick .chip.on{border-color:var(--accent-dim);color:var(--accent);background:rgba(163,230,53,.08)}
+details.rules summary{cursor:pointer;color:var(--muted);font-size:12.5px}
+details.rules summary:hover{color:var(--text)}
+details.rules ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.8}
+details.rules li{margin-bottom:4px}
+details.rules b{color:var(--text)}
+@media(max-width:620px){
+  .ptab{font-size:12px;table-layout:fixed;width:100%}
+  .ptab th,.ptab td{padding:8px 5px;word-break:break-word}
+  .ptab th:nth-child(1),.ptab td:nth-child(1){width:31%}
+  .ptab th:nth-child(2),.ptab td:nth-child(2){width:27%}
+  .ptab th:nth-child(3),.ptab td:nth-child(3){display:none}
+  .ptab th:nth-child(4),.ptab td:nth-child(4){width:42%;min-width:0}
+  .ptab .pw2{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:1px}
+  .pwhy{font-size:11px}
+  .cov-row{grid-template-columns:40px 1fr 58px}
+}
 </style>
 </head>
 <body>
@@ -218,6 +258,7 @@ tr:last-child td{border-bottom:0}
 
   <nav class="tabs">
     <button class="tab on" data-view="overview">总览</button>
+    <button class="tab" data-view="plan">周计划</button>
     <button class="tab" data-view="train">训练打卡</button>
     <button class="tab" data-view="meals">饮食</button>
     <button class="tab" data-view="body">体重围度</button>
@@ -228,6 +269,7 @@ tr:last-child td{border-bottom:0}
 
   <main>
     <section id="view-overview"></section>
+    <section id="view-plan" class="hidden"></section>
     <section id="view-train" class="hidden"></section>
     <section id="view-meals" class="hidden"></section>
     <section id="view-body" class="hidden"></section>
@@ -402,7 +444,7 @@ function niceStep(range, n){
 }
 function chart(pts, opt){
   opt = opt || {};
-  if(!pts.length) return '<div class="empty">还没有数据，去「体重围度」或「训练打卡」记第一条</div>';
+  if(!pts.length) return '<div class="empty">' + (opt.emptyText || "还没有数据，去「体重围度」或「训练打卡」记第一条") + '</div>';
   var w = 600, h = opt.h || 190, L = 44, R = 16, T = 16, B = 26;
   var extra = [];
   if(opt.target != null) extra.push(opt.target);
@@ -563,7 +605,7 @@ function renderOverview(){
     '</div>' +
 
     '<div class="card"><h2>本周计划 <span class="hint">打勾的表示已记录</span></h2>' +
-      '<div class="chips">' + chips + '</div></div>' +
+      '<div class="chips">' + chips + '</div>' + planBriefHTML() + '</div>' +
 
     '<div class="card"><h2>今日饮食 <span class="hint">' + (isTrainDay(today) ? "训练日" : "休息日") +
       ' · 目标 ' + kcalTarget(today) + ' kcal · 蛋白 ' + db.nutrition.proteinMin + '–' + db.nutrition.proteinMax + ' g</span></h2>' +
@@ -601,6 +643,12 @@ function renderOverview(){
     '<div class="card"><h2>这周该注意什么</h2><div class="note">' + esc(phaseTip) + '</div></div>' +
     (storageOK ? "" : '<div class="card warn"><div class="note"><b>注意：</b>这个浏览器不允许本地存储，数据只在当前页面有效。练完请立刻去「备份」导出。</div></div>');
 
+  var pb = document.getElementById("btn-goplan");
+  if(pb) pb.addEventListener("click", function(){
+    show("plan");
+    try{ history.replaceState(null, "", "#plan"); }catch(e){}
+    try{ window.scrollTo({ top:0, behavior:"smooth" }); }catch(e){ window.scrollTo(0,0); }
+  });
   var gb = document.getElementById("btn-gomeals");
   if(gb) gb.addEventListener("click", function(){
     show("meals");
@@ -608,6 +656,702 @@ function renderOverview(){
   });
 }
 
+/* ==================== 自适应周计划引擎 ==================== */
+/* 纯函数：输入 db + 周号，输出该周训练单。不写存储、不碰 DOM。
+   规则：
+   1. 双进阶：所有组都到区间上限且 RPE<=7 → 加负重 / 换更难变式；
+      到上限但 RPE>=8 → 守住；连续 2 次低于下限 → 退一阶或减重。
+   2. 上周没练够（<2 次正式训练）或睡眠 <6.5h → 本周只维持，不加量。
+   3. 薄弱环节：按近两周每个模式的实际组数对比最低有效量，缺的补 1 个动作（最多 2 个）。
+   4. 减量：第 7 周、或连续两周平均 RPE>=8.5、或睡眠连续 <6.5h → 组数减半。 */
+var ADPT = (function(){
+"use strict";
+
+/* ---- 动作阶梯：每个位置（slot）一串难度递增的做法 ----
+   kind: bw 徒手 / bag 书包 / db 哑铃水瓶 / machine 器械 / time 计时
+   prog: weight 加重（书包/哑铃/器械） / variant 换变式（徒手、计时） */
+var SLOT = {
+  /* ---------- A 日 ---------- */
+  a_squat: { day:"A", label:"深蹲", pat:"蹲", mg:["股四头","臀"], steps:[
+    { n:"深蹲",            alias:["徒手深蹲"], s:3, lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"抱书包深蹲",      s:3, lo:10, hi:12, unit:"次", kind:"bag", w:4, cap:12 },
+    { n:"慢速抱书包深蹲",  s:3, lo:8,  hi:10, unit:"次", kind:"bag", w:6, cap:14 },
+    { n:"高脚杯深蹲",      s:3, lo:8,  hi:10, unit:"次", kind:"db",  w:8, cap:20 },
+    { n:"保加利亚分腿蹲",  s:3, lo:8,  hi:10, unit:"次", kind:"bw", side:true }
+  ]},
+  a_push: { day:"A", label:"俯卧撑", pat:"推", mg:["胸","肩","肱三"], steps:[
+    { n:"俯卧撑",          alias:["桌沿俯卧撑","床沿俯卧撑"], s:3, lo:6, hi:12, unit:"次", kind:"bw", hint:"先扶床沿或桌沿，越低越难" },
+    { n:"地面俯卧撑",      s:3, lo:6, hi:10, unit:"次", kind:"bw" },
+    { n:"脚垫高俯卧撑",    s:3, lo:6, hi:10, unit:"次", kind:"bw" },
+    { n:"窄距俯卧撑",      s:3, lo:6, hi:10, unit:"次", kind:"bw" }
+  ]},
+  a_row: { day:"A", label:"单臂划船", pat:"拉", mg:["背","肱二"], steps:[
+    { n:"单臂划船",        alias:["书包单臂划船"], s:3, lo:10, hi:12, unit:"次", kind:"bag", w:4, cap:10, side:true, hint:"一手撑床，先收肩胛再拉" },
+    { n:"哑铃单臂划船",    s:3, lo:8,  hi:12, unit:"次", kind:"db", w:10, cap:22, side:true }
+  ]},
+  a_hip: { day:"A", label:"臀桥", pat:"铰链", mg:["臀","腘绳"], steps:[
+    { n:"臀桥",            s:3, lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"单腿臀桥",        s:3, lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"负重臀桥",        s:3, lo:10, hi:12, unit:"次", kind:"bag", w:6, cap:16 }
+  ]},
+  a_core: { day:"A", label:"平板支撑", pat:"核心", mg:["核心"], steps:[
+    { n:"平板支撑",        s:3, lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"平板支撑(抬手)",  s:3, lo:30, hi:40, unit:"秒", kind:"time" },
+    { n:"平板支撑(抬脚)",  s:3, lo:25, hi:35, unit:"秒", kind:"time" }
+  ]},
+  a_calf: { day:"A", label:"提踵", pat:"小腿", mg:["小腿"], steps:[
+    { n:"提踵",            s:2, lo:18, hi:20, unit:"次", kind:"bw" },
+    { n:"单腿提踵",        s:2, lo:12, hi:15, unit:"次", kind:"bw", side:true },
+    { n:"负重提踵",        s:2, lo:15, hi:20, unit:"次", kind:"bag", w:8, cap:20 }
+  ]},
+
+  /* ---------- B 日 ---------- */
+  b_lunge: { day:"B", label:"箭步蹲/分腿蹲", pat:"蹲", mg:["股四头","臀"], steps:[
+    { n:"箭步蹲",            alias:["分腿蹲","箭步蹲/分腿蹲"], s:3, lo:8, hi:10, unit:"次", kind:"bw", side:true },
+    { n:"抱书包箭步蹲",      s:3, lo:8, hi:10, unit:"次", kind:"bag", w:4, cap:12, side:true },
+    { n:"保加利亚分腿蹲",    s:3, lo:8, hi:10, unit:"次", kind:"bw", side:true },
+    { n:"负重保加利亚分腿蹲", s:3, lo:8, hi:10, unit:"次", kind:"bag", w:6, cap:14, side:true }
+  ]},
+  b_ohp: { day:"B", label:"站姿肩推", pat:"推", mg:["肩","肱三"], steps:[
+    { n:"站姿肩推",        alias:["站姿肩推(水瓶)"], s:3, lo:10, hi:12, unit:"次", kind:"db", w:3, cap:8 },
+    { n:"站姿肩推(书包)",  s:3, lo:8,  hi:10, unit:"次", kind:"bag", w:6, cap:14 },
+    { n:"坐姿哑铃肩推",    s:3, lo:8,  hi:10, unit:"次", kind:"db", w:8, cap:16 }
+  ]},
+  b_pull: { day:"B", label:"引体/反向划船", pat:"拉", mg:["背","肱二"], steps:[
+    { n:"引体/反向划船",   alias:["反向划船","桌下反向划船"], s:3, lo:8, hi:12, unit:"次", kind:"bw", hint:"先练桌下反向划船" },
+    { n:"悬垂",            s:3, lo:20, hi:30, unit:"秒", kind:"time" },
+    { n:"离心引体",        s:3, lo:3,  hi:5,  unit:"次", kind:"bw", hint:"跳上去，5 秒慢慢放下" },
+    { n:"弹力带辅助引体",  s:3, lo:5,  hi:8,  unit:"次", kind:"bw" },
+    { n:"引体向上",        s:3, lo:3,  hi:6,  unit:"次", kind:"bw" }
+  ]},
+  b_hip: { day:"B", label:"单腿臀桥", pat:"铰链", mg:["臀","腘绳"], steps:[
+    { n:"单腿臀桥",          s:3, lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"脚垫高单腿臀桥",    s:3, lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"单腿罗马尼亚硬拉",  s:3, lo:8,  hi:10, unit:"次", kind:"bag", w:4, cap:12, side:true }
+  ]},
+  b_anti: { day:"B", label:"死虫", pat:"核心", mg:["核心"], steps:[
+    { n:"死虫",            s:3, lo:8,  hi:8,  unit:"次", kind:"bw", side:true },
+    { n:"慢放死虫",        s:3, lo:8,  hi:8,  unit:"次", kind:"bw", side:true },
+    { n:"鸟狗",            s:3, lo:10, hi:12, unit:"次", kind:"bw", side:true }
+  ]},
+  b_side: { day:"B", label:"侧平板", pat:"核心", mg:["核心"], steps:[
+    { n:"侧平板",          s:2, lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"侧平板(抬腿)",    s:2, lo:20, hi:30, unit:"秒", kind:"time", side:true }
+  ]},
+
+  /* ---------- A' 日 ---------- */
+  c_squat: { day:"A'", label:"慢速深蹲", pat:"蹲", mg:["股四头","臀"], steps:[
+    { n:"慢速深蹲(3秒)",       alias:["慢速深蹲"], s:3, lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"慢速抱书包深蹲",      s:3, lo:8,  hi:10, unit:"次", kind:"bag", w:4, cap:12 },
+    { n:"高脚杯深蹲(3秒下)",   s:3, lo:8,  hi:10, unit:"次", kind:"db", w:8, cap:20 }
+  ]},
+  c_push: { day:"A'", label:"窄距/垫高俯卧撑", pat:"推", mg:["胸","肱三"], steps:[
+    { n:"窄距/垫高俯卧撑", alias:["窄距俯卧撑"], s:3, lo:6, hi:10, unit:"次", kind:"bw", hint:"手比肩窄，肘贴身" },
+    { n:"窄距俯卧撑",      s:3, lo:6, hi:10, unit:"次", kind:"bw" },
+    { n:"脚垫高窄距俯卧撑", s:3, lo:5, hi:8, unit:"次", kind:"bw" }
+  ]},
+  c_fly: { day:"A'", label:"俯身飞鸟", pat:"后肩", mg:["后肩","背"], steps:[
+    { n:"俯身飞鸟",        s:3, lo:12, hi:15, unit:"次", kind:"db", w:2.5, cap:8 },
+    { n:"俯身飞鸟(书包)",  s:3, lo:10, hi:12, unit:"次", kind:"bag", w:5, cap:12 },
+    { n:"俯身飞鸟停2秒",   s:3, lo:12, hi:15, unit:"次", kind:"db", w:3, cap:8 }
+  ]},
+  c_carry: { day:"A'", label:"农夫行走", pat:"核心", mg:["核心","握力"], steps:[
+    { n:"农夫行走",        alias:["农夫行走(书包)"], s:3, lo:30, hi:40, unit:"米", kind:"bag", w:6, cap:16, hint:"挺胸肩沉，走直线" },
+    { n:"农夫行走(两个水瓶)", s:3, lo:40, hi:50, unit:"米", kind:"db", w:3, cap:8 }
+  ]},
+  c_abs: { day:"A'", label:"卷腹/悬垂举腿", pat:"核心", mg:["核心"], steps:[
+    { n:"卷腹/悬垂举腿",   alias:["卷腹"], s:3, lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"卷腹(慢放)",      s:3, lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"屈膝悬垂举腿",    s:3, lo:8,  hi:10, unit:"次", kind:"bw" },
+    { n:"直腿悬垂举腿",    s:3, lo:6,  hi:10, unit:"次", kind:"bw" }
+  ]},
+  c_fin: { day:"A'", label:"靠墙静蹲/开合跳", pat:"蹲", mg:["股四头"], steps:[
+    { n:"靠墙静蹲/开合跳", alias:["靠墙静蹲","开合跳"], s:2, lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"靠墙静蹲",        s:2, lo:40, hi:60, unit:"秒", kind:"time" },
+    { n:"开合跳",          s:2, lo:40, hi:60, unit:"秒", kind:"time" },
+    { n:"深蹲跳",          s:2, lo:8,  hi:12, unit:"次", kind:"bw" }
+  ]},
+
+  /* ---------- 健身房 ---------- */
+  g_squat:   { day:"GYM", label:"高脚杯深蹲", pat:"蹲",   mg:["股四头","臀"], steps:[
+    { n:"高脚杯深蹲", s:3, lo:8, hi:10, unit:"次", kind:"db", w:8, cap:24 }]},
+  g_row:     { day:"GYM", label:"坐姿划船", pat:"拉",     mg:["背"], steps:[
+    { n:"坐姿划船", s:3, lo:10, hi:12, unit:"次", kind:"machine", w:20, cap:50 }]},
+  g_press:   { day:"GYM", label:"哑铃卧推", pat:"推",     mg:["胸","肱三"], steps:[
+    { n:"哑铃卧推", s:3, lo:8, hi:10, unit:"次", kind:"db", w:10, cap:30 }]},
+  g_pulldown:{ day:"GYM", label:"高位下拉", pat:"拉",     mg:["背"], steps:[
+    { n:"高位下拉", s:3, lo:10, hi:12, unit:"次", kind:"machine", w:20, cap:50 }]},
+  g_rdl:     { day:"GYM", label:"罗马尼亚硬拉", pat:"铰链", mg:["腘绳","臀"], steps:[
+    { n:"哑铃罗马尼亚硬拉", s:3, lo:10, hi:10, unit:"次", kind:"db", w:10, cap:30 }]}
+};
+
+var BASE_DAY = {
+  "A":  ["a_squat","a_push","a_row","a_hip","a_core","a_calf"],
+  "B":  ["b_lunge","b_ohp","b_pull","b_hip","b_anti","b_side"],
+  "A'": ["c_squat","c_push","c_fly","c_carry","c_abs","c_fin"],
+  "GYM":["g_squat","g_row","g_press","g_pulldown","g_rdl"]
+};
+
+/* 每周最低有效组数（按模式） */
+var COVER = { "蹲":6, "推":6, "拉":8, "铰链":4, "核心":4, "小腿":4, "后肩":2 };
+
+/* 补量动作库：候选按优先级排，同一周最多补 2 个 */
+var ACC = [
+  { pat:"铰链", pref:["A","A'"], it:{ n:"单腿罗马尼亚硬拉(书包)", s:3, lo:8, hi:10, unit:"次", kind:"bag", w:4, cap:12, side:true, mg:["腘绳","臀"] } },
+  { pat:"拉",   pref:["B","A'"], it:{ n:"桌下反向划船",           s:3, lo:8, hi:12, unit:"次", kind:"bw", mg:["背"] } },
+  { pat:"后肩", pref:["A'"],     it:{ n:"俯身飞鸟(补量)",         s:3, lo:12, hi:15, unit:"次", kind:"db", w:2.5, cap:8, mg:["后肩"] } },
+  { pat:"核心", pref:["A'","B"], it:{ n:"侧平板(补量)",           s:2, lo:20, hi:30, unit:"秒", kind:"time", side:true, mg:["核心"] } },
+  { pat:"小腿", pref:["A"],      it:{ n:"单腿提踵(补量)",         s:2, lo:12, hi:15, unit:"次", kind:"bw", side:true, mg:["小腿"] } },
+  { pat:"臀中肌", pref:["B","A'"], it:{ n:"蚌式",                 s:2, lo:12, hi:15, unit:"次", kind:"bw", side:true, mg:["臀中肌"] } }
+];
+
+/* 无法从日志推断、需要他自报的缺陷 */
+var TAGS = [
+  { k:"圆肩含胸", pat:"后肩", note:"每天加一次门框胸肌拉伸 30 秒 ×2，坐着别驼背" },
+  { k:"膝内扣",   pat:"臀中肌", note:"深蹲/箭步蹲时膝盖主动往外推，对着镜子做几次" },
+  { k:"腰容易塌", pat:"核心", note:"平板宁短不塌；农夫行走先把重量降下来" },
+  { k:"单腿不稳", pat:"小腿", note:"单腿动作扶一下墙，慢下慢上" },
+  { k:"引体拉不动", pat:"拉", note:"先停在离心引体，每周多控 1 秒就是进步" },
+  { k:"手腕不适", pat:null, note:"俯卧撑用俯卧撑架或握拳，别让手腕过度背伸" }
+];
+
+/* ---------- 小工具 ---------- */
+function txt(it){
+  var u = it.unit === "秒" ? "秒" : it.unit === "米" ? "米" : "";
+  var r = it.lo === it.hi ? String(it.lo) : (it.lo + "–" + it.hi);
+  return it.s + "×" + r + u + (it.side ? "/侧" : "");
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function stepIdx(slot, name){
+  for(var i=0;i<slot.steps.length;i++){
+    var st = slot.steps[i];
+    if(st.n === name) return i;
+    if(st.alias && st.alias.indexOf(name) >= 0) return i;
+  }
+  return -1;
+}
+function minOf(a){ var m = Infinity; for(var i=0;i<a.length;i++) if(a[i] < m) m = a[i]; return m; }
+function avg(a){ if(!a.length) return null; var s = 0; for(var i=0;i<a.length;i++) s += a[i]; return s / a.length; }
+
+/* 名字 → 模式/肌群 的索引，覆盖所有阶梯和补量动作 */
+var NAME2 = (function(){
+  var m = {};
+  for(var k in SLOT){
+    SLOT[k].steps.forEach(function(st){
+      m[st.n] = { pat:SLOT[k].pat, mg:st.mg || SLOT[k].mg, slot:k };
+      (st.alias || []).forEach(function(a){ m[a] = m[st.n]; });
+    });
+  }
+  ACC.forEach(function(a){
+    m[a.it.n] = { pat:a.pat, mg:a.it.mg || [], slot:null };
+  });
+  return m;
+})();
+
+/* 找某个位置在指定周之前的记录（只看前 4 周） */
+function entriesFor(db, slot, beforeWeek){
+  var out = [];
+  (db.sessions || []).forEach(function(s){
+    if(!s.date || s.type === "CARDIO") return;
+    if(slot.day && s.type !== slot.day) return;   // 同名动作（如「单腿臀桥」）只在它所属的日型里算
+    var w = weekOf(s.date);
+    if(w >= beforeWeek || w < beforeWeek - 4) return;
+    (s.entries || []).forEach(function(e){
+      var idx = stepIdx(slot, e.name);
+      if(idx < 0) return;
+      out.push({ date:s.date, week:w, step:idx, e:e, sess:s });
+    });
+  });
+  out.sort(function(a,b){ return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+  return out;
+}
+
+function sessionsOfWeek(db, w){
+  return (db.sessions || []).filter(function(s){ return s.date && weekOf(s.date) === w; });
+}
+
+/* ---------- 单个位置的一周安排 ---------- */
+function planSlot(db, slotKey, week, ctx){
+  var slot = SLOT[slotKey];
+  var hist = entriesFor(db, slot, week);
+  var prev = null, prev2 = null, last = hist[0] || null;
+  for(var i=0;i<hist.length;i++){
+    if(!prev && hist[i].week === week-1) prev = hist[i];
+    if(!prev2 && hist[i].week === week-2) prev2 = hist[i];
+  }
+  var si = prev ? prev.step : (last ? last.step : 0);
+  if(si >= slot.steps.length) si = slot.steps.length-1;
+  var st = slot.steps[si];
+
+  var sets = prev ? (prev.e.sets || []) : [];
+  var weight = prev ? (Number(prev.e.weight) || 0) : 0;
+  if(!weight) weight = st.w || 0;            // 徒手记 0 时回落到该阶默认负重
+  var rpe = prev ? prev.e.rpe : null;
+
+  var tag = "=", why = "", toStep = si, toWeight = weight, reduceSets = false;
+  var top = sets.length >= st.s && minOf(sets) >= st.hi;
+  var under = sets.length > 0 && minOf(sets) < st.lo;
+  var twoUnder = under && prev2 && prev2.step >= si && prev2.e.sets && prev2.e.sets.length && minOf(prev2.e.sets) < slot.steps[Math.min(prev2.step, si)].lo;
+
+  if(!prev){
+    why = last ? "上周没练这个动作，先维持找回感觉" : "第一次做，把动作做标准";
+  } else if(twoUnder){
+    if(si > 0){ toStep = si-1; toWeight = slot.steps[toStep].w || 0; tag = "↓"; why = "连续两周没到下限，退一阶重来"; }
+    else if((st.kind === "bag" || st.kind === "db") && weight > 0){ toWeight = Math.max(0, Math.round((weight-2.5)*2)/2); tag = "↓"; why = "连续两周没到下限，减 2.5kg"; }
+    else { tag = "↓"; why = "连续两周没到下限，组数减到 2 组，把质量做回来"; reduceSets = true; }
+  } else if(under){
+    why = "上周没做到区间下限，本周先补足次数，不加量";
+  } else if(top && (rpe === null || rpe <= 7)){
+    if(st.kind === "bag" || st.kind === "db" || st.kind === "machine"){
+      var inc = st.kind === "bag" ? 1 : 2.5;
+      var cap = st.cap || (st.w || 20);
+      if(weight + inc <= cap){ toWeight = Math.round((weight+inc)*2)/2; tag = "↑"; why = "全部到上限且 RPE≤7，加重到 " + toWeight + "kg"; }
+      else if(si < slot.steps.length-1){ toStep = si+1; toWeight = slot.steps[toStep].w || 0; tag = "↑"; why = "重量到顶，换更难变式：" + slot.steps[toStep].n; }
+      else { toWeight = Math.round((weight+inc)*2)/2; tag = "↑"; why = "已经很稳，再加 2.5kg"; }
+    } else if(si < slot.steps.length-1){
+      toStep = si+1; tag = "↑"; why = "全部到上限，换更难变式：" + slot.steps[toStep].n;
+    } else if(st.unit === "秒"){
+      tag = "↑"; why = "到时间上限，每组 +5 秒";
+    } else if(st.unit === "米"){
+      tag = "↑"; why = "到距离上限，每组 +5 米";
+    } else {
+      tag = "↑"; why = "到次数上限，加到每组 +2 次或放慢下放";
+    }
+  } else if(top && rpe >= 8){
+    why = "次数到了但 RPE 偏高，先守住这个重量，把 RPE 降到 7";
+  } else if(sets.length){
+    why = sets.length < st.s ? ("上周少做了 " + (st.s - sets.length) + " 组，本周先做满组数") : "守次数，往上限爬";
+  }
+
+  if(ctx.noProgress && tag === "↑"){
+    toStep = si; toWeight = weight;                  // 不换动作、不加重量
+    tag = "="; why = ctx.noProgressReason + "，本周先按上次的重量把动作做满";
+  }
+  if(ctx.deload && tag === "↑"){
+    toStep = si; toWeight = weight;
+    tag = "="; why = "减量周：动作不换，组数减半，把疲劳放掉";
+  }
+
+  var nst = slot.steps[toStep];
+  if(toStep !== si) toWeight = nst.w || 0;   // 换阶后负重跟到新阶的默认值
+  var s = nst.s;
+  var lo = nst.lo, hi = nst.hi;
+  if(tag === "↑" && toStep === si && nst.unit === "秒"){ lo += 5; hi += 5; }
+  if(tag === "↑" && toStep === si && nst.unit === "米"){ lo += 5; hi += 5; }
+  if(tag === "↑" && toStep === si && nst.unit === "次" && (nst.kind === "bw" || nst.kind === "time")){ hi += 2; }
+  if(ctx.deload) s = Math.max(2, Math.round(nst.s / 2));
+  else if(ctx.volumeCut && nst.s > 2) s = nst.s - 1;
+  else if(reduceSets && nst.s > 2) s = nst.s - 1;
+
+  return {
+    key: slotKey,
+    slot: slot.label,
+    name: nst.n,
+    pat: slot.pat,
+    mg: nst.mg || slot.mg,
+    s: s, lo: lo, hi: hi, unit: nst.unit, side: !!nst.side,
+    kind: nst.kind,
+    weight: toWeight,
+    target: txt({ s:s, lo:lo, hi:hi, unit:nst.unit, side:nst.side }),
+    tag: tag,
+    why: why,
+    hint: nst.hint || "",
+    from: prev ? prev.e.name : ""
+  };
+}
+
+/* ---------- 近两周各模式的实际组数 ---------- */
+function tally(db, week){
+  var buckets = {}, weeksWith = {};
+  for(var w = week-2; w <= week-1; w++){
+    sessionsOfWeek(db, w).forEach(function(s){
+      if(s.type === "GYM" || s.type === "CARDIO"){ /* 也算，GYM 是有效训练 */ }
+      weeksWith[w] = true;
+      (s.entries || []).forEach(function(e){
+        var meta = NAME2[e.name];
+        if(!meta) return;
+        var n = (e.sets || []).length;
+        if(!n) return;
+        buckets[meta.pat] = (buckets[meta.pat] || 0) + n;
+      });
+    });
+  }
+  var nw = Object.keys(weeksWith).length || 1;
+  var out = {};
+  for(var p in COVER) out[p] = { sets: Math.round((buckets[p] || 0) / nw), target: COVER[p], ok: (buckets[p] || 0) / nw >= COVER[p] * 0.85 };
+  return out;
+}
+
+function bodyAt(db, week){
+  var rows = (db.body || []).filter(function(b){ return b.date && weekOf(b.date) <= week && b.weight != null && b.weight !== ""; });
+  rows.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  if(!rows.length) return null;
+  var last = rows[0], prev = null;
+  for(var i=0;i<rows.length;i++){ if(weekOf(rows[i].date) <= week-2){ prev = rows[i]; break; } }
+  return { date:last.date, w:Number(last.weight), prev: prev ? Number(prev.weight) : null };
+}
+
+function proteinHits(db, week){
+  var days = {}, hit = 0, total = 0;
+  (db.meals || []).forEach(function(m){
+    if(!m.date || weekOf(m.date) !== week) return;
+    days[m.date] = (days[m.date] || 0) + (Number(m.protein) || 0);
+  });
+  for(var d in days){ total++; if(days[d] >= ((db.nutrition && db.nutrition.proteinMin) || 120)) hit++; }
+  return { hit:hit, days:total };
+}
+
+/* ---------- 生成一周 ---------- */
+function buildWeek(db, week, opts){
+  opts = opts || {};
+  week = Math.max(1, Math.min(WEEKS, week));
+  var prev = week - 1;
+
+  var prevSessions = sessionsOfWeek(db, prev);
+  var reqTypes = ["A","B","A'"];
+  var doneReq = reqTypes.filter(function(t){
+    return prevSessions.some(function(s){ return s.type === t; });
+  }).length;
+  var doneGym = prevSessions.some(function(s){ return s.type === "GYM"; });
+  var rpes = [], sleeps = [];
+  prevSessions.forEach(function(s){
+    if(s.sleep != null) sleeps.push(Number(s.sleep));
+    (s.entries || []).forEach(function(e){ if(e.rpe) rpes.push(Number(e.rpe)); });
+  });
+  var rpeAvg = avg(rpes), sleepAvg = avg(sleeps);
+
+  /* 减量判定 */
+  var prevPrev = sessionsOfWeek(db, week-2);
+  var rpes2 = [];
+  prevPrev.forEach(function(s){ (s.entries||[]).forEach(function(e){ if(e.rpe) rpes2.push(Number(e.rpe)); }); });
+  var rpePrevAvg = avg(rpes2);
+  var deload = false, deloadWhy = "";
+  if(week === 7){ deload = true; deloadWhy = "第 7 周固定减量"; }
+  else if(rpeAvg != null && rpePrevAvg != null && rpeAvg >= 8.5 && rpePrevAvg >= 8.5){ deload = true; deloadWhy = "连续两周 RPE 偏高"; }
+  else if(sleepAvg != null && sleepAvg < 6.3 && week > 2){ deload = true; deloadWhy = "连续睡眠不足"; }
+
+  var noProgress = false, noProgressReason = "";
+  if(doneReq < 2 && week > 1){ noProgress = true; noProgressReason = "上周只完成 " + doneReq + "/3 次正式训练"; }
+  else if(sleepAvg != null && sleepAvg < 6.5){ noProgress = true; noProgressReason = "上周平均睡眠 " + (Math.round(sleepAvg*10)/10) + " 小时"; }
+
+  var ctx = { deload:deload, volumeCut:false, noProgress:noProgress || deload, noProgressReason:noProgressReason };
+
+  /* 每天 */
+  var days = [];
+  WEEK_PLAN.forEach(function(p){
+    var keys = BASE_DAY[p.type] || [];
+    if(!keys.length) return;
+    var items = keys.map(function(k){ return planSlot(db, k, week, ctx); });
+    days.push({ dow:p.dow, type:p.type, label:p.label, items:items, optional:!p.required });
+  });
+
+  /* 薄弱环节 → 补量 */
+  var cov = tally(db, week);
+  var tags = (db.profile && db.profile.tags) || [];
+  var added = [];
+  /* 没练过就没有「薄弱」可言：第 1 周或此前完全没记录时，只按他自己勾的标签补 */
+  var hasHist = (db.sessions || []).some(function(s){ return s.date && weekOf(s.date) < week; });
+  var gaps = [];
+  if(hasHist){
+    gaps = Object.keys(COVER).filter(function(p){ return !cov[p].ok; });
+    gaps.sort(function(a,b){
+      return (COVER[b] * 0.85 - cov[b].sets) - (COVER[a] * 0.85 - cov[a].sets);
+    });
+    /* 推拉平衡：拉组数少于推 → 优先补拉（已有则提到最前，不重复） */
+    if(cov["拉"].sets < cov["推"].sets){
+      var li = gaps.indexOf("拉");
+      if(li >= 0) gaps.splice(li, 1);
+      gaps.unshift("拉");
+    }
+  }
+  tags.forEach(function(t){
+    var tg = TAGS.filter(function(x){ return x.k === t; })[0];
+    if(tg && tg.pat && gaps.indexOf(tg.pat) < 0) gaps.push(tg.pat);
+  });
+
+  gaps.forEach(function(pat){
+    if(added.length >= 2) return;
+    if(added.indexOf(pat) >= 0) return;
+    var day = null, cand = null;
+    ACC.filter(function(a){ return a.pat === pat; }).forEach(function(a){
+      if(cand) return;
+      var cbase = a.it.n.replace("(补量)", "");
+      a.pref.forEach(function(t){
+        if(day) return;
+        var d = days.filter(function(x){ return x.type === t; })[0];
+        if(!d || d.items.length >= 7) return;
+        var dup = d.items.some(function(it){
+          var n = String(it.name || "").replace("(补量)", "");
+          return n === cbase || n.indexOf(cbase) === 0 || cbase.indexOf(n) === 0;
+        });
+        if(dup) return;
+        day = d; cand = a;
+      });
+    });
+    if(!day || !cand) return;
+    var it = clone(cand.it);
+    var item = {
+      key:"acc_" + cand.it.n, slot:cand.it.n, name:it.n, pat:pat, mg:it.mg || [],
+      s:it.s, lo:it.lo, hi:it.hi, unit:it.unit, side:!!it.side, kind:it.kind,
+      weight:it.w || 0, target:txt(it), tag:"+", why:"上周 " + pat + " 组数偏少（" + cov[pat].sets + "/" + cov[pat].target + "），补 1 个动作",
+      hint:it.hint || "", from:""
+    };
+    day.items.splice(day.items.length - 1, 0, item);
+    added.push(pat);
+  });
+
+  /* 判读 */
+  var adv = [], hold = [], down = [];
+  days.forEach(function(d){ d.items.forEach(function(it){
+    if(it.tag === "↑") adv.push(it.name);
+    else if(it.tag === "↓") down.push(it.name);
+  }); });
+
+  var findings = [];
+  findings.push({ k:"完成度", v:doneReq + "/3", tone: doneReq >= 3 ? "ok" : doneReq >= 2 ? "warn" : "bad",
+    text:"上周正式训练 " + doneReq + "/3" + (doneGym ? "，健身房去了 1 次" : "，健身房没去") });
+  if(rpeAvg != null) findings.push({ k:"平均 RPE", v:(Math.round(rpeAvg*10)/10), tone: rpeAvg >= 8.5 ? "bad" : rpeAvg >= 8 ? "warn" : "ok",
+    text: rpeAvg >= 8.5 ? "偏高了，本周别再往上顶" : rpeAvg >= 8 ? "偏高，注意留余力" : "强度合适" });
+  if(sleepAvg != null) findings.push({ k:"睡眠", v:(Math.round(sleepAvg*10)/10) + "h", tone: sleepAvg < 6.5 ? "bad" : sleepAvg < 7 ? "warn" : "ok",
+    text: sleepAvg < 7 ? "低于 7 小时，先补觉再加量" : "够用" });
+  var bw = bodyAt(db, prev);
+  if(bw && bw.prev != null){
+    var dw = Math.round((bw.w - bw.prev) * 10) / 10;
+    findings.push({ k:"体重", v:(dw >= 0 ? "+" : "") + dw + "kg", tone: Math.abs(dw) <= 0.5 ? "ok" : "warn",
+      text: dw < -0.5 ? "掉得有点快，每天加一顿/一杯奶" : dw > 0.8 ? "涨太快，多半是水肿或吃多了" : "节奏正常" });
+  }
+  var ph = proteinHits(db, prev);
+  if(ph.days) findings.push({ k:"蛋白达标", v:ph.hit + "/" + ph.days, tone: ph.hit / ph.days >= 0.7 ? "ok" : "warn",
+    text: ph.hit / ph.days >= 0.7 ? "吃到位了" : "有几天没吃够，练完那顿先补蛋白" });
+
+  var phase = week <= 4 ? "适应期" : week <= 8 ? "建设期" : "强化期";
+  var rpeBand = week <= 4 ? "RPE 6–7，留 3–4 次余力" : week <= 8 ? "RPE 7–8，留 2 次余力" : "RPE 7–9，最后一组可以接近力竭";
+
+  return {
+    week: week,
+    phase: phase,
+    from: addDays(weekStart(week), 0),
+    to: addDays(weekStart(week), 6),
+    sourceWeek: prev,
+    summary: {
+      done:doneReq, doneGym:doneGym, rpe:rpeAvg, sleep:sleepAvg,
+      adv:adv, down:down, deload:deload, deloadWhy:deloadWhy,
+      noProgress:noProgress, noProgressReason:noProgressReason
+    },
+    days: days,
+    coverage: Object.keys(COVER).map(function(p){ return { pat:p, sets:cov[p].sets, target:cov[p].target, ok:cov[p].ok }; }),
+    added: added,
+    findings: findings,
+    rpeBand: deload ? "减量周：组数减半，重量不变" : rpeBand,
+    tags: tags,
+    allTags: TAGS.map(function(t){ return t.k; }),
+    tagNotes: tags.map(function(t){ var g = TAGS.filter(function(x){ return x.k === t; })[0]; return g ? g.note : ""; }).filter(Boolean)
+  };
+}
+
+/* ---------- 给「训练打卡」表单用 ---------- */
+function itemsFor(db, date, type){
+  if(!date || type === "CARDIO") return [];
+  var w = weekOf(date);
+  if(w < 1) w = 1;
+  var p = buildWeek(db, w);
+  var day = p.days.filter(function(d){ return d.type === type; })[0];
+  if(!day) return [];
+  return day.items.map(function(it){
+    return { name:it.name, target:it.target, unit:it.unit, weight:it.weight, tag:it.tag, why:it.why, hint:it.hint };
+  });
+}
+
+/* 编辑历史记录时按已存的动作名找目标 */
+function targetFor(db, date, type, name){
+  var items = itemsFor(db, date, type);
+  for(var i=0;i<items.length;i++) if(items[i].name === name) return items[i];
+  var meta = NAME2[name];
+  return { name:name, target:"", unit: meta ? "次" : "次", weight:0, tag:"", why:"", hint:"" };
+}
+
+return { buildWeek: buildWeek, itemsFor: itemsFor, targetFor: targetFor, SLOTS: SLOT, TAGS: TAGS, COVER: COVER };
+})();
+/* ==================== 自适应周计划引擎 END ==================== */
+
+/* ==================== 周计划页 ==================== */
+var planWeek = null;   /* null = 跟着今天走；点箭头后固定 */
+
+function planWeekDefault(){
+  var cw = Math.min(Math.max(weekOf(todayStr()), 1), WEEKS);
+  /* 周日把下周的计划先给你看 */
+  return (dowOf(todayStr()) === 0 && cw < WEEKS) ? cw + 1 : cw;
+}
+function ptagHTML(tag){
+  if(tag === "↑") return '<span class="ptag up">加量</span>';
+  if(tag === "↓") return '<span class="ptag dn">退阶</span>';
+  if(tag === "+") return '<span class="ptag up">补量</span>';
+  return '<span class="ptag eq">维持</span>';
+}
+function toneColor(tone){
+  return tone === "bad" ? "var(--amber)" : tone === "warn" ? "var(--amber)" : "var(--accent)";
+}
+
+function renderPlan(){
+  var el = document.getElementById("view-plan");
+  if(!el) return;
+  if(planWeek === null) planWeek = planWeekDefault();
+  planWeek = Math.max(1, Math.min(WEEKS, planWeek));
+
+  var p = ADPT.buildWeek(db, planWeek);
+  var sum = p.summary;
+  var hasHist = db.sessions.some(function(s){ return s.date && weekOf(s.date) < planWeek; });
+  var cw = Math.min(Math.max(weekOf(todayStr()), 1), WEEKS);
+  var isCur = planWeek === cw;
+
+  /* ---- 头部：周切换 ---- */
+  var head =
+    '<div class="card">' +
+      '<div class="weekbar">' +
+        '<div><h2 style="margin:0">第 ' + p.week + ' 周 · 自适应计划' +
+          '<span class="hint">' + esc(p.from.slice(5)) + ' – ' + esc(p.to.slice(5)) + ' · ' + esc(p.phase) + '</span></h2>' +
+          '<div class="note" style="margin-top:6px">' + (p.sourceWeek >= 1
+            ? '按第 ' + p.sourceWeek + ' 周的记录算的：完成 ' + sum.done + '/3 · 平均 RPE ' +
+              (sum.rpe == null ? "—" : (Math.round(sum.rpe*10)/10)) + ' · 睡眠 ' +
+              (sum.sleep == null ? "—" : (Math.round(sum.sleep*10)/10) + "h") +
+              (isCur ? '　（本周还没过完，改了记录会自动重算）' : '')
+            : '第 1 周，还没有可参考的记录，先按基础计划来') + '</div></div>' +
+        '<div class="wknav">' +
+          '<button data-wk="-1"' + (planWeek <= 1 ? ' disabled' : '') + '>‹</button>' +
+          '<span class="note">第 ' + p.week + ' / ' + WEEKS + ' 周</span>' +
+          '<button data-wk="1"' + (planWeek >= WEEKS ? ' disabled' : '') + '>›</button>' +
+          (isCur ? '' : '<button data-wk="0" style="width:auto;padding:0 12px;font-size:12px">回到本周</button>') +
+        '</div>' +
+      '</div>' +
+      (sum.deload ? '<div class="note warn" style="margin-top:12px;padding:10px 12px;border:1px solid;border-radius:10px">减量周：' +
+        esc(sum.deloadWhy || "第 7 周固定减量") + '。所有动作组数减半，重量不变，把疲劳放掉。</div>' : '') +
+      (sum.noProgress && !sum.deload ? '<div class="note" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px">' +
+        '本周不加量：' + esc(sum.noProgressReason) + '。动作和重量都跟上次一样，先把出勤和睡眠补上。</div>' : '') +
+    '</div>';
+
+  /* ---- 判读 ---- */
+  var kpis = p.findings.map(function(f){
+    return '<div class="kpi"><div class="k">' + esc(f.k) + '</div>' +
+      '<div class="v" style="color:' + toneColor(f.tone) + '">' + esc(String(f.v)) + '</div>' +
+      '<div class="d">' + esc(f.text) + '</div></div>';
+  }).join("");
+  var advN = sum.adv.length, dnN = sum.down.length;
+  var adjV = sum.deload ? "减量周" : (advN + " 项");
+  var adjD = sum.deload ? (sum.deloadWhy || "主动降量") : ("加量 " + advN + " · 退阶 " + dnN);
+  kpis += '<div class="kpi"><div class="k">本周调整</div>' +
+    '<div class="v" style="color:' + (sum.deload ? toneColor("warn") : toneColor(advN ? "ok" : "warn")) + '">' + esc(adjV) + '</div>' +
+    '<div class="d">' + esc(adjD) + (p.added.length ? " · 补 " + p.added.length + " 个薄弱项" : "") + '</div></div>';
+
+  var judge = hasHist
+    ? '<div class="card"><h2>上周怎么样 <span class="hint">这些是调整的依据</span></h2>' +
+      '<div class="grid g4">' + kpis + '</div></div>'
+    : '<div class="card"><h2>上周怎么样 <span class="hint">这周是起点</span></h2>' +
+      '<div class="note">还没有上周的记录可以用来调整，先按下面的基础计划练。从下周开始，这里会显示上周的完成度、平均 RPE 和睡眠，以及这周每个动作为什么加量、维持或退阶。</div></div>';
+
+  /* ---- 每天的计划 ---- */
+  var doneByType = {};
+  db.sessions.forEach(function(s){
+    if(s.date && weekOf(s.date) === planWeek) doneByType[s.type] = s;
+  });
+
+  var dayCards = p.days.map(function(d){
+    var rec = doneByType[d.type];
+    var rows = d.items.map(function(it){
+      var wtxt = it.weight ? (it.weight + " kg") : (it.kind === "time" ? "—" : "徒手");
+      var fromTxt = (it.from && it.from !== it.name) ? '<span class="pwhy">上周：' + esc(it.from) + '</span>' : '';
+      var hintTxt = it.hint ? '<span class="pwhy">' + esc(it.hint) + '</span>' : '';
+      return '<tr>' +
+        '<td>' + esc(it.name) + fromTxt + hintTxt + '</td>' +
+        '<td>' + esc(it.target) + '<span class="pw2">' + esc(wtxt) + '</span></td>' +
+        '<td class="pw">' + esc(wtxt) + '</td>' +
+        '<td>' + ptagHTML(it.tag) + (it.why ? '<span class="pwhy">' + esc(it.why) + '</span>' : '') + '</td>' +
+        '</tr>';
+    }).join("");
+    return '<div class="card">' +
+      '<h2>' + esc(d.label) + (d.optional ? ' <span class="hint">可选</span>' : '') +
+        (rec ? ' <span class="hint" style="color:var(--accent)">已记录</span>' : '<span class="hint">还没记录</span>') +
+        '<span class="hint">' + esc(p.rpeBand) + '</span></h2>' +
+      '<table class="ptab"><thead><tr><th>动作</th><th>组 × 次</th><th>负重</th><th>调整</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table>' +
+      '</div>';
+  }).join("");
+
+  /* ---- 薄弱环节覆盖度 ---- */
+  var covHTML = p.coverage.map(function(c){
+    var pct = Math.min(100, Math.round(c.sets / c.target * 100));
+    return '<div class="cov-row"><span>' + esc(c.pat) + '</span>' +
+      '<div class="covbar"><i class="' + (c.ok ? "" : "low") + '" style="width:' + pct + '%"></i></div>' +
+      '<span>' + c.sets + '/' + c.target + ' 组</span></div>';
+  }).join("");
+  var cov = hasHist
+    ? '<div class="card"><h2>本周各模式组数 <span class="hint">对比近两周实际做了多少，缺的已经补进上面</span></h2>' +
+      '<div class="cov">' + covHTML + '</div>' +
+      '<div class="note" style="margin-top:12px">拉（背）的目标最高，因为这是最容易落下、也最影响体态的一块。</div></div>'
+    : '<div class="card"><h2>本周各模式组数 <span class="hint">先记录，才有数据</span></h2>' +
+      '<div class="note">这周是起点，还没有上周记录可比。先按上面的计划练满，从下周开始这里会显示蹲 / 推 / 拉 / 铰链 / 核心 / 小腿 / 后肩七类各做了多少组，偏少的那类会自动补进计划。</div>' +
+      '<div class="cov" style="margin-top:12px">' + covHTML + '</div></div>';
+
+  /* ---- 个人标签 ---- */
+  var tagPick = '<div class="card"><h2>我的情况 <span class="hint">勾上的会针对性调动作或加拉伸</span></h2>' +
+    '<div class="tagpick">' + p.allTags.map(function(t){
+      var on = p.tags.indexOf(t) >= 0;
+      return '<span class="chip' + (on ? ' on' : '') + '" data-tag="' + esc(t) + '">' + (on ? '✓ ' : '') + esc(t) + '</span>';
+    }).join("") + '</div>' +
+    (p.tagNotes.length ? '<div class="note" style="margin-top:12px">' + p.tagNotes.map(esc).join('<br>') + '</div>' : '') +
+    '</div>';
+
+  /* ---- 规则说明 ---- */
+  var rules = '<div class="card"><details class="rules"><summary>这套计划是怎么调出来的（点开）</summary><ul>' +
+    '<li><b>加量</b>：所有组都做到次数上限、且 RPE ≤ 7（还有 3 次余力）→ 下周加重；书包 +1kg，哑铃 +2.5kg；到顶了就换更难变式。</li>' +
+    '<li><b>维持</b>：到了上限但 RPE ≥ 8，或者上周没做到下限 → 重量不动，先把次数做满。</li>' +
+    '<li><b>退阶</b>：连续两周都没到下限 → 退一阶或减 2.5kg；已经在最低阶就把组数减到 2 组。</li>' +
+    '<li><b>不加量</b>：上周正式训练少于 2 次，或平均睡眠 < 6.5h → 整周不加量，动作重量照旧。</li>' +
+    '<li><b>减量</b>：第 7 周，或连续两周 RPE ≥ 8.5 平均、睡眠 < 6.3h → 组数减半，重量不变。</li>' +
+    '<li><b>补薄</b>：按近两周实际组数对比目标，缺口最大的补 1 个动作，一周最多补 2 个；拉落后于推时优先补拉。</li>' +
+    '<li>组数最多 3 组（表单就 3 格），加量靠负重、次数和补动作。</li>' +
+    '<li>这套计划是算出来的，不单独存：改了上周的记录，这一周的计划会跟着变。</li>' +
+    '</ul></details></div>';
+
+  el.innerHTML = head + judge + dayCards + cov + tagPick + rules;
+
+  /* ---- 交互 ---- */
+  el.querySelectorAll("[data-wk]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var v = b.getAttribute("data-wk");
+      planWeek = v === "0" ? planWeekDefault() : planWeek + Number(v);
+      planWeek = Math.max(1, Math.min(WEEKS, planWeek));
+      renderPlan();
+      try{ window.scrollTo({ top:0, behavior:"smooth" }); }catch(e){ window.scrollTo(0,0); }
+    });
+  });
+  el.querySelectorAll("[data-tag]").forEach(function(c){
+    c.addEventListener("click", function(){
+      var t = c.getAttribute("data-tag");
+      if(!db.profile.tags) db.profile.tags = [];
+      var i = db.profile.tags.indexOf(t);
+      if(i >= 0) db.profile.tags.splice(i, 1); else db.profile.tags.push(t);
+      save(); renderPlan(); toast(i >= 0 ? "已取消 " + t : "已记下 " + t + "，计划会针对性调整");
+    });
+  });
+}
+
+/* 总览页「本周计划」卡里的一句话摘要 */
+function planBriefHTML(){
+  var p = ADPT.buildWeek(db, Math.min(Math.max(weekOf(todayStr()), 1), WEEKS));
+  var s = p.summary;
+  var bits = [];
+  if(s.deload) bits.push("减量周 · 组数减半");
+  else if(s.noProgress) bits.push("本周不加量（" + s.noProgressReason + "）");
+  else {
+    if(s.adv.length) bits.push(s.adv.length + " 个动作加量");
+    if(s.down.length) bits.push(s.down.length + " 个动作退阶");
+    if(!s.adv.length && !s.down.length) bits.push("动作重量都不变，先守住");
+  }
+  if(p.added.length) bits.push("补 " + p.added.length + " 个薄弱项");
+  return '<div class="note" style="margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">' +
+    '<span>' + (bits.length ? bits.join(" · ") : "还没有记录，先练一次就会开始调") + '</span>' +
+    '<button class="btn ghost" id="btn-goplan" style="padding:7px 12px;min-height:38px;font-size:12.5px">看本周动作明细 →</button></div>';
+}
 /* ============ 训练打卡 ============ */
 function renderTrain(){
   var el = document.getElementById("view-train");
@@ -645,8 +1389,13 @@ function renderTrain(){
     '</div>' +
     '<div class="card"><h2>历史记录 <span class="hint">共 ' + hist.length + ' 条</span></h2>' + histHTML + '</div>';
 
-  buildForm(ptype);
-  document.getElementById("f-type").addEventListener("change", function(){ buildForm(this.value); });
+  buildForm(ptype, todayStr());
+  document.getElementById("f-type").addEventListener("change", function(){
+    buildForm(this.value, (document.getElementById("f-date") || {}).value || todayStr());
+  });
+  document.getElementById("f-date").addEventListener("change", function(){
+    buildForm(document.getElementById("f-type").value, this.value);
+  });
   document.getElementById("btn-save").addEventListener("click", saveSession);
   el.querySelectorAll("[data-edit]").forEach(function(b){
     b.addEventListener("click", function(){
@@ -664,19 +1413,38 @@ function renderTrain(){
   });
 }
 
-function buildForm(type){
-  var t = TPL[type] || TPL.A;
-  var html = t.ex.map(function(ex, i){
-    return '<div class="ex-row" data-name="' + esc(ex[0]) + '" data-unit="' + ex[2] + '">' +
-      '<div class="ex-head"><span class="ex-name">' + esc(ex[0]) + '</span>' +
-      '<span class="ex-target">' + esc(ex[1]) + '</span></div>' +
+function buildForm(type, date, sess){
+  date = date || (document.getElementById("f-date") || {}).value || todayStr();
+  var src = null;
+  try{ src = (type === "CARDIO") ? null : ADPT.itemsFor(db, date, type); }catch(e){ src = null; }
+  var isHist = !!(sess && sess.length);
+  if(isHist){
+    /* 编辑历史：按当初记的名字显示，别被重算后的新名字盖掉 */
+    src = sess.map(function(e){
+      var t = null;
+      try{ t = ADPT.targetFor(db, date, type, e.name); }catch(err){ t = null; }
+      return { name: e.name, target: (t && t.target) || "", unit: e.unit || "次",
+               weight: e.weight || 0, tag: "", why: "", hint: (t && t.hint) || "" };
+    });
+  } else if(!src || !src.length){
+    var t = TPL[type] || TPL.A;
+    src = t.ex.map(function(ex){
+      return { name: ex[0], target: ex[1], unit: ex[2], weight: 0, tag: "", why: "", hint: "" };
+    });
+  }
+  var html = src.map(function(ex){
+    var why = ex.why ? '<div class="pwhy" style="margin:-2px 0 8px">' +
+      (ex.tag === "↑" ? "↑ " : ex.tag === "↓" ? "↓ " : ex.tag === "+" ? "+ " : "") + esc(ex.why) + '</div>' : '';
+    return '<div class="ex-row" data-name="' + esc(ex.name) + '" data-unit="' + esc(ex.unit) + '">' +
+      '<div class="ex-head"><span class="ex-name">' + esc(ex.name) + '</span>' +
+      '<span class="ex-target">' + esc(ex.target || "") + '</span></div>' + why +
       '<div class="sets">' +
         '<div><div class="lbl">第1组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
         '<div><div class="lbl">第2组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
         '<div><div class="lbl">第3组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
         (type === "CARDIO"
           ? '<div><div class="lbl">负重</div><input type="number" class="in-w" value="0" min="0" readonly></div>'
-          : '<div><div class="lbl">负重kg</div><input type="number" class="in-w" inputmode="decimal" min="0" placeholder="0"></div>') +
+          : '<div><div class="lbl">负重kg</div><input type="number" class="in-w" inputmode="decimal" min="0" placeholder="0" value="' + (ex.weight ? ex.weight : "") + '"></div>') +
         '<div><div class="lbl">RPE</div><select class="in-rpe"><option value="">—</option>' +
           '<option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>' +
       '</div></div>';
@@ -689,7 +1457,7 @@ function fillForm(s){
   document.getElementById("f-type").value = s.type;
   document.getElementById("f-sleep").value = (s.sleep === null || s.sleep === undefined) ? "" : s.sleep;
   document.getElementById("f-mood").value = (s.mood === null || s.mood === undefined) ? "" : String(s.mood);
-  buildForm(s.type);
+  buildForm(s.type, s.date, s.entries);
   document.querySelectorAll("#form-rows .ex-row").forEach(function(row){
     var name = row.getAttribute("data-name");
     var e = s.entries.filter(function(x){ return x.name === name; })[0];
@@ -771,6 +1539,92 @@ function copyYesterdayMeals(d){
   });
   save(); render(); queuePush();
   toast("已复制昨天 " + src.length + " 条到 " + mmdd(d));
+}
+
+/* ---- 外卖截图识别：把对话里返回的清单解析成条目 ---- */
+var IMP_SKIP_RE = /^(合计|总计|小计|共|优惠|配送费|打包费|红包|实付|满减|备注|订单号|餐具|时间|地址)/;
+
+function impCleanName(s){
+  return String(s).replace(/^[\s\-–—:：·、]+/, "").replace(/\s+/g, " ").trim();
+}
+
+function parseMealText(txt){
+  var items = [], skip = [];
+  String(txt || "").split(/\r?\n/).forEach(function(raw){
+    var s = String(raw).trim();
+    if(!s || s.charAt(0) === "#") return;
+    s = s.replace(/^[-*•·\s]+/, "").replace(/^\d+[.)、]\s*/, "");
+    if(!s || IMP_SKIP_RE.test(s)) return;
+
+    var slot = "", p = null, k = null, q = 1, name = "";
+    // 有竖线/制表符就按列解析：第一列是菜名（列里的数字属于名称，如「可乐 330ml」）
+    var cols = s.split(/\s*[|｜\t]\s*/).map(function(x){ return x.trim(); }).filter(function(x){ return x !== ""; });
+
+    if(cols.length >= 3){
+      name = impCleanName(cols[0]);
+      var vals = [];
+      for(var i = 1; i < cols.length; i++){
+        var c = cols[i];
+        var mn = c.match(/\d+(?:\.\d+)?/);
+        if(mn){ vals.push(parseFloat(mn[0])); continue; }
+        if(MEAL_SLOTS.indexOf(c) >= 0 || /^(早|午|晚|加餐|夜宵)/.test(c)){ slot = c; continue; }
+        name = (name + " " + c).trim();
+      }
+      if(vals.length >= 2){
+        p = vals[0]; k = vals[1]; if(vals.length >= 3) q = vals[2];
+      } else if(vals.length === 1){
+        var hf = FOODS.filter(function(f){ return f.n === name || f.n.indexOf(name) >= 0 || name.indexOf(f.n) >= 0; })[0];
+        if(!hf){ skip.push(s); return; }
+        if(vals[0] > 100){ k = vals[0]; p = hf.p; } else { p = vals[0]; k = hf.k; }
+      }
+    } else {
+      MEAL_SLOTS.forEach(function(m){ if(s.indexOf(m) >= 0) slot = m; });
+      var nums = (s.match(/\d+(?:\.\d+)?/g) || []).map(Number);
+      var nm = s.replace(/\d+(?:\.\d+)?/g, " ")
+                  .replace(/(蛋白质|蛋白|热量|能量|大卡|千卡|千焦|kcal|kj|g|克|份|早餐|午餐|晚餐|加餐|夜宵)/gi, " ")
+                  .replace(/[|｜,，;；:：\/·、()（）]+/g, " ").replace(/\s+/g, " ").trim();
+      if(nums.length >= 2){
+        p = nums[0]; k = nums[1]; if(nums.length >= 3) q = nums[2];
+      } else if(nums.length === 1){
+        var h1 = FOODS.filter(function(f){ return f.n === nm || f.n.indexOf(nm) >= 0 || nm.indexOf(f.n) >= 0; })[0];
+        if(!h1){ skip.push(s); return; }            // 只有一个数字又对不上食物库，分不清是蛋白还是热量
+        if(nums[0] > 100){ k = nums[0]; p = h1.p; } else { p = nums[0]; k = h1.k; }
+        nm = h1.n;
+      } else {
+        var hit = FOODS.filter(function(f){ return f.n === nm || f.n.indexOf(nm) >= 0 || nm.indexOf(f.n) >= 0; })[0];
+        if(!hit){ skip.push(s); return; }
+        p = hit.p; k = hit.k; nm = hit.n;           // 用食物库里的标准名
+      }
+      name = nm;
+    }
+
+    if(!name){ skip.push(s); return; }
+    if(p == null && k == null){
+      var h2 = FOODS.filter(function(f){ return f.n === name || f.n.indexOf(name) >= 0 || name.indexOf(f.n) >= 0; })[0];
+      if(!h2){ skip.push(s); return; }
+      p = h2.p; k = h2.k;
+    }
+    p = (p == null || p < 0) ? 0 : p;
+    k = (k == null || k < 0) ? 0 : k;
+    if(q == null || q <= 0 || q > 20) q = 1;
+    if(p > 200 || k > 3000){ skip.push(s + "（数值像识别错了）"); return; }
+    items.push({ name:name, protein:p, kcal:k, qty:q, slot:slot });
+  });
+  return { items:items, skip:skip };
+}
+
+function addManyMeals(items, date, defSlot){
+  var n = 0;
+  items.forEach(function(it){
+    var q = num(it.qty); if(q == null || q <= 0) q = 1;
+    db.meals.push({ id: Date.now() + Math.floor(Math.random() * 100000) + n, date:date,
+                    slot: it.slot || defSlot || slotNow(),
+                    name: it.name, protein: num(it.protein) || 0, kcal: num(it.kcal) || 0, qty: q });
+    n++;
+  });
+  db.meals.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+  save(); render(); queuePush();
+  toast("已添加 " + n + " 条");
 }
 
 function renderMeals(){
@@ -893,13 +1747,28 @@ function renderMeals(){
       '<button class="btn" id="btn-addmeal">添加</button>' +
     '</div>' +
 
+    '<div class="card"><h2>外卖截图 → 批量导入 <span class="hint">截图发对话，我认完你贴回来</span></h2>' +
+      '<div class="note" style="margin-bottom:12px">三步：① 把外卖 App 的订单截图发到 DSH 对话里；② 把我回复的那段清单整段复制，贴进下面；③ 点「解析」核对，再点「确认添加」。<br>' +
+      '每行一条，格式 <b>菜名 | 蛋白 | 热量</b>（份数、餐次可省，写了餐次就按餐次归位）。只有菜名也能加 —— 会自动对上食物库里的标准值。' +
+      '行首带 <b>#</b> 的行忽略，合计/配送费这类会自动跳过。</div>' +
+      '<label>粘贴识别结果</label>' +
+      '<textarea id="m-imp" rows="4" placeholder="黄焖鸡米饭 | 38 | 750&#10;可乐 330ml | 0 | 140 | 午餐&#10;鸡蛋"></textarea>' +
+      '<div class="row" style="margin:12px 0">' +
+        '<div><label>没写餐次的算到</label><select id="m-imp-slot">' + slotOpts + '</select></div>' +
+        '<div><label>日期</label><input type="date" id="m-imp-date" value="' + d + '"></div>' +
+      '</div>' +
+      '<div class="row"><button class="btn ghost" id="btn-imp-parse">解析</button>' +
+        '<button class="btn hidden" id="btn-imp-add">确认添加</button></div>' +
+      '<div id="m-imp-prev"></div>' +
+    '</div>' +
+
     '<div class="card"><h2>近 14 天 <span class="hint">只画有记录的日子 · 蛋白达标 ' + hitP + '/' + days.length +
       ' 天 · 热量达标 ' + hitK + '/' + days.length + ' 天</span></h2>' +
       '<div class="grid g2">' +
         '<div><div class="macro"><span>平均蛋白</span><b>' + r0(avgP) + ' g</b></div>' +
-          chart(pPts, { unit:" g", target:pMin, title:"每日蛋白", h:170 }) + '</div>' +
+          chart(pPts, { unit:" g", target:pMin, title:"每日蛋白", h:170, emptyText:"还没有饮食记录，上面点一下或粘贴一段就能开始" }) + '</div>' +
         '<div><div class="macro"><span>平均热量</span><b>' + r0(avgK) + ' kcal</b></div>' +
-          chart(kPts, { unit:" kcal", target:db.nutrition.kcalRest, title:"每日热量", h:170 }) + '</div>' +
+          chart(kPts, { unit:" kcal", target:db.nutrition.kcalRest, title:"每日热量", h:170, emptyText:"还没有饮食记录，上面点一下或粘贴一段就能开始" }) + '</div>' +
       '</div>' +
       '<div class="note" style="margin-top:10px">虚线是参考线（蛋白 ' + pMin + ' g、热量按休息日 ' + db.nutrition.kcalRest + ' kcal）；训练日目标高 100 kcal。看趋势，别看单天。</div>' +
     '</div>' +
@@ -947,6 +1816,41 @@ function renderMeals(){
     if((p == null || p < 0) && (k == null || k < 0)){ toast("蛋白和热量至少填一个"); return; }
     addMeal({ date:date, slot:document.getElementById("m-slot").value, name:name, protein:p || 0, kcal:k || 0, qty:q || 1 });
     if(date !== mealDate){ mealDate = date; renderMeals(); }
+  });
+  var impItems = [];
+  document.getElementById("btn-imp-parse").addEventListener("click", function(){
+    var t = document.getElementById("m-imp").value;
+    var prev = document.getElementById("m-imp-prev");
+    var addBtn = document.getElementById("btn-imp-add");
+    if(!t.trim()){ toast("先粘贴识别结果"); return; }
+    var r = parseMealText(t);
+    impItems = r.items;
+    if(!r.items.length){
+      prev.innerHTML = '<div class="note">没解析出条目。每行至少给两个数字（蛋白、热量），或者菜名能在食物库里对上。</div>';
+      addBtn.classList.add("hidden");
+      return;
+    }
+    var rows = r.items.map(function(it){
+      return '<div class="meal-row"><span class="nm">' + esc(it.name) + '</span><span class="v">' +
+        it.protein + ' g · ' + it.kcal + ' kcal' + (it.qty !== 1 ? ' × ' + it.qty : '') +
+        (it.slot ? ' · ' + it.slot : '') + '</span></div>';
+    }).join("");
+    prev.innerHTML = '<div class="meal-block" style="margin-top:14px"><div class="meal-head">' +
+      '<span>待添加 ' + r.items.length + ' 条</span><span>' + r0(sumOf(r.items, "protein")) + ' g · ' +
+      r0(sumOf(r.items, "kcal")) + ' kcal</span></div>' + rows + '</div>' +
+      (r.skip.length ? '<div class="note">跳过 ' + r.skip.length + ' 行：' + esc(r.skip.join(" / ")).slice(0, 140) + '</div>' : '');
+    addBtn.classList.remove("hidden");
+  });
+  document.getElementById("btn-imp-add").addEventListener("click", function(){
+    if(!impItems.length){ toast("先点解析"); return; }
+    var date = document.getElementById("m-imp-date").value || mealDate;
+    var slot = document.getElementById("m-imp-slot").value;
+    mealDate = date;
+    addManyMeals(impItems, date, slot);
+    impItems = [];
+    var ta = document.getElementById("m-imp"); if(ta) ta.value = "";
+    var pv = document.getElementById("m-imp-prev"); if(pv) pv.innerHTML = "";
+    var ab = document.getElementById("btn-imp-add"); if(ab) ab.classList.add("hidden");
   });
   document.getElementById("btn-ntarget").addEventListener("click", function(){
     var a = num(document.getElementById("n-kt").value), b = num(document.getElementById("n-kr").value);
@@ -1419,6 +2323,7 @@ function renderSync(){
 /* ============ 路由 ============ */
 var current = "overview";
 function render(){
+  renderPlan();
   renderOverview();
   renderTrain();
   renderMeals();
