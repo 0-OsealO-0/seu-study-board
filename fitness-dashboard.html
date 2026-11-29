@@ -166,6 +166,10 @@ tr:last-child td{border-bottom:0}
 .meal-row .v b{color:var(--text);font-weight:600}
 .meal-row .del{padding:2px 8px;min-height:0}
 .macro{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
+.slotpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+.slotpick .sp-lb{font-size:12px;color:var(--muted);flex:0 0 auto}
+.slotpick .sp-tip{font-size:11.5px;color:var(--muted);flex:1 1 140px}
+.slotpick .chip{padding:6px 14px;font-size:13px}
 .macro b{color:var(--text)}
 
 /* ===== 手机端 ===== */
@@ -390,6 +394,7 @@ function defaultDB(){
     body: [{ date:"2026-11-27", weight:68, waist:"", chest:"", arm:"", thigh:"", note:"起始" }],
     sessions: [],
     meals: [],
+    mealDel: [],                                  // 删过的饮食记录 id，防止云端旧副本把它带回来
     nutrition: { kcalTrain:2700, kcalRest:2600, proteinMin:120, proteinMax:135 },
     meta: { lastExport:null }
   };
@@ -410,6 +415,7 @@ function loadDB(){
     base.body = Array.isArray(d.body) ? d.body : base.body;
     base.sessions = Array.isArray(d.sessions) ? d.sessions : [];
     base.meals = Array.isArray(d.meals) ? d.meals : [];
+    base.mealDel = Array.isArray(d.mealDel) ? d.mealDel : [];
     base.nutrition = Object.assign(base.nutrition, d.nutrition || {});
     base.meta = Object.assign(base.meta, d.meta || {});
   } catch(e){}
@@ -1517,6 +1523,19 @@ function isTrainDay(d){
 }
 function kcalTarget(d){ return isTrainDay(d) ? db.nutrition.kcalTrain : db.nutrition.kcalRest; }
 function slotNow(){ var h = new Date().getHours(); return h < 10 ? "早餐" : h < 15 ? "午餐" : h < 21 ? "晚餐" : "加餐"; }
+// 当前要记到哪一餐：优先用你手动选的（当天有效），否则按时间猜
+function currentSlot(){
+  var meta = db.meta || {};
+  if(meta.slotPick && meta.slotPickDay === fd(new Date()) && MEAL_SLOTS.indexOf(meta.slotPick) >= 0) return meta.slotPick;
+  return slotNow();
+}
+function setSlot(s){
+  if(MEAL_SLOTS.indexOf(s) < 0) return;
+  db.meta.slotPick = s;
+  db.meta.slotPickDay = fd(new Date());
+  save(); renderMeals(); renderOverview();
+  if(typeof toast === "function") toast("接下来点的都记到「" + s + "」");
+}
 function dayLabel(s){ return mmdd(s) + " " + DOW_CN[pd(s).getDay()]; }
 function r0(v){ return Math.round(v); }
 function pctOf(v, max){ return Math.max(0, Math.min(100, max > 0 ? v / max * 100 : 0)); }
@@ -1527,7 +1546,17 @@ function addMeal(o){
                   name:o.name, protein:num(o.protein) || 0, kcal:num(o.kcal) || 0, qty:q });
   db.meals.sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
   save(); render(); queuePush();
-  toast("已加 " + o.name);
+  toast("已加 " + (o.slot || slotNow()) + " · " + o.name);
+}
+
+// 删除：本地立刻生效，同时记墓碑，防止云端旧副本在合并时把它并回来
+function delMeal(id){
+  id = +id;
+  db.meals = (db.meals || []).filter(function(m){ return m.id !== id; });
+  db.mealDel = Array.isArray(db.mealDel) ? db.mealDel : [];
+  if(db.mealDel.indexOf(id) < 0) db.mealDel.push(id);
+  if(db.mealDel.length > 800) db.mealDel = db.mealDel.slice(-800);
+  save();
 }
 
 function copyYesterdayMeals(d){
@@ -1639,6 +1668,12 @@ function renderMeals(){
   var pCls = P < pMin ? "low" : (P > pMax + 15 ? "over" : "");
   var kCls = K < tK - 300 ? "low" : (K > tK + 350 ? "over" : "");
 
+  var curSlot = currentSlot();
+  var slotPicked = !!(db.meta.slotPick && db.meta.slotPickDay === todayStr());
+  var slotChips = MEAL_SLOTS.map(function(s){
+    return '<button class="chip' + (s === curSlot ? " on" : "") + '" data-slot="' + s + '">' + s + '</button>';
+  }).join("");
+
   var foodHtml = FOODS.map(function(f, i){
     return '<button class="food" data-food="' + i + '"><b>' + esc(f.n) + '</b><span>' +
       (f.p ? f.p + 'g 蛋白 · ' : '') + f.k + ' kcal</span></button>';
@@ -1649,7 +1684,7 @@ function renderMeals(){
   }).join("");
 
   var slotOpts = MEAL_SLOTS.map(function(s){
-    return '<option value="' + s + '"' + (s === slotNow() ? " selected" : "") + '>' + s + '</option>';
+    return '<option value="' + s + '"' + (s === currentSlot() ? " selected" : "") + '>' + s + '</option>';
   }).join("");
 
   var blocks = MEAL_SLOTS.map(function(slot){
@@ -1711,9 +1746,14 @@ function renderMeals(){
         '<div><label>日期</label><input type="date" id="m-date" value="' + d + '"></div>' +
         '<div style="align-self:flex-end"><button class="btn ghost" id="btn-copymeal">复制昨天</button></div>' +
       '</div>' +
+      '<div class="slotpick">' +
+        '<span class="sp-lb">这一顿记到</span>' +
+        '<div class="tagpick">' + slotChips + '</div>' +
+        '<span class="sp-tip">' + (slotPicked ? '已按你选的记' : '按时间默认算「' + curSlot + '」，可以改') + '</span>' +
+      '</div>' +
       '<div class="foods">' + foodHtml + '</div>' +
       '<div class="combos">' + comboHtml + '</div>' +
-      '<div class="note" style="margin-top:12px">数值是常见份量的<b>估算值</b>（比如「食堂一荤两素」按 33g 蛋白算），按你实际吃的量加减即可。点一下就记到当前日期，餐次按时间自动判断（现在算「' + slotNow() + '」），要改就删掉重记或用下面的自定义。</div>' +
+      '<div class="note" style="margin-top:12px">数值是常见份量的<b>估算值</b>（比如「食堂一荤两素」按 33g 蛋白算），按你实际吃的量加减即可。点食物按钮就记到上面选的那一餐、日期就是上面的日期；记错了点该条的「删」，删掉后不会自己回来。</div>' +
     '</div>' +
 
     '<div class="card"><h2>今日合计 <span class="hint">' + dayLabel(d) + '</span></h2>' +
@@ -1787,23 +1827,26 @@ function renderMeals(){
     mealDate = this.value || todayStr(); renderMeals();
   });
   document.getElementById("btn-copymeal").addEventListener("click", function(){ copyYesterdayMeals(mealDate); });
+  el.querySelectorAll("[data-slot]").forEach(function(b){
+    b.addEventListener("click", function(){ setSlot(b.getAttribute("data-slot")); });
+  });
   el.querySelectorAll("[data-food]").forEach(function(b){
     b.addEventListener("click", function(){
       var f = FOODS[+b.getAttribute("data-food")];
-      addMeal({ date:mealDate, slot:slotNow(), name:f.n, protein:f.p, kcal:f.k, qty:1 });
+      addMeal({ date:mealDate, slot:currentSlot(), name:f.n, protein:f.p, kcal:f.k, qty:1 });
     });
   });
   el.querySelectorAll("[data-combo]").forEach(function(b){
     b.addEventListener("click", function(){
       var c = COMBOS[+b.getAttribute("data-combo")];
-      addMeal({ date:mealDate, slot:slotNow(), name:c.n, protein:c.p, kcal:c.k, qty:1 });
+      addMeal({ date:mealDate, slot:currentSlot(), name:c.n, protein:c.p, kcal:c.k, qty:1 });
     });
   });
   el.querySelectorAll("[data-delmeal]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = +b.getAttribute("data-delmeal");
-      db.meals = db.meals.filter(function(m){ return m.id !== id; });
-      save(); renderMeals(); renderOverview(); queuePush(); toast("已删除");
+      delMeal(id);
+      renderMeals(); renderOverview(); queuePush(); toast("已删除");
     });
   });
   document.getElementById("btn-addmeal").addEventListener("click", function(){
@@ -2041,10 +2084,17 @@ function renderBackup(){
           db.body = Object.keys(bk).map(function(k){ return bk[k]; })
             .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
           if(Array.isArray(d.meals)){
+            // 先合并墓碑：本地删过的、文件里标过的，都不再进来
+            var tset = {};
+            (db.mealDel || []).forEach(function(x){ tset[x] = 1; });
+            (Array.isArray(d.mealDel) ? d.mealDel : []).forEach(function(x){ tset[x] = 1; });
+            db.mealDel = Object.keys(tset).map(function(k){ return +k; })
+              .filter(function(n){ return !isNaN(n); });
             var mk = {};
             db.meals.forEach(function(m){ mk[m.id != null ? "i" + m.id : (m.date + "|" + (m.slot||"") + "|" + m.name + "|" + (m.kcal||0))] = m; });
             d.meals.forEach(function(m){
               if(!m || !m.date || !m.name) return;
+              if(m.id != null && tset[m.id]) return;
               mk[m.id != null ? "i" + m.id : (m.date + "|" + (m.slot||"") + "|" + m.name + "|" + (m.kcal||0))] = m;
             });
             db.meals = Object.keys(mk).map(function(k){ return mk[k]; })
@@ -2055,6 +2105,7 @@ function renderBackup(){
           db.body = d.body;
           db.sessions = d.sessions;
           db.meals = Array.isArray(d.meals) ? d.meals : [];
+          db.mealDel = Array.isArray(d.mealDel) ? d.mealDel : [];
           if(d.nutrition) db.nutrition = Object.assign({}, db.nutrition, d.nutrition);
         }
         if(d.profile) db.profile = Object.assign(db.profile, d.profile);
@@ -2135,7 +2186,7 @@ function restoreSession(cb){
 
 function docNow(){
   return { profile: db.profile, sessions: db.sessions, body: db.body,
-           meals: db.meals || [], nutrition: db.nutrition,
+           meals: db.meals || [], mealDel: db.mealDel || [], nutrition: db.nutrition,
            meta: { lastExport: db.meta.lastExport || null } };
 }
 
@@ -2155,14 +2206,22 @@ function mergeDocs(local, cloud, cloudWins){
   (local.body || []).forEach(function(x){ putB(x, false); });
   (cloud.body || []).forEach(function(x){ putB(x, cloudWins); });
   // 饮食：按 id 取并集（两边都保留，避免换设备后丢记录）
+  // 删过的 id 记在 mealDel 里（墓碑），云端旧副本带回来也会被挡掉
+  var T = {};
+  (local.mealDel || []).forEach(function(x){ T[x] = 1; });
+  (cloud.mealDel || []).forEach(function(x){ T[x] = 1; });
   var M = {};
   function putM(x){
     if(!x || !x.date || !x.name) return;
+    if(x.id != null && T[x.id]) return;
     var k = x.id != null ? ("i" + x.id) : (x.date + "|" + (x.slot || "") + "|" + x.name + "|" + (x.kcal || 0));
     if(!M[k]) M[k] = x;
   }
   (local.meals || []).forEach(putM);
   (cloud.meals || []).forEach(putM);
+  var tombstones = Object.keys(T).map(function(k){ return +k; })
+    .filter(function(n){ return !isNaN(n); });
+  if(tombstones.length > 800) tombstones = tombstones.slice(-800);
   var nutLocal = local.nutrition || {}, nutCloud = cloud.nutrition || {};
   var nutrition = cloudWins ? Object.assign({}, nutLocal, nutCloud) : Object.assign({}, nutCloud, nutLocal);
   return {
@@ -2173,6 +2232,7 @@ function mergeDocs(local, cloud, cloudWins){
       .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }),
     meals: Object.keys(M).map(function(k){ return M[k]; })
       .sort(function(a,b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); }),
+    mealDel: tombstones,
     nutrition: nutrition
   };
 }
@@ -2205,6 +2265,7 @@ function doSync(dir){
     db.sessions = merged.sessions;
     db.body = merged.body;
     db.meals = merged.meals || [];
+    if(merged.mealDel) db.mealDel = merged.mealDel;
     if(merged.nutrition) db.nutrition = merged.nutrition;
     if(merged.profile && merged.profile.startWeight != null) db.profile = merged.profile;
     save();
