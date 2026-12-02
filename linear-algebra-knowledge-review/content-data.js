@@ -170,6 +170,86 @@ window.LINEAR_REVIEW_SECTIONS = [
       "Schmidt 正交化",
       "正交矩阵"
     ]
+  },
+  {
+    "number": "4.1",
+    "title": "相似矩阵",
+    "lead": "先定义矩阵之间的相似关系，再强调相似保秩、保行列式、保特征多项式这些不变量，最后说明为什么要把矩阵化对角——因为对角阵的幂最好算。",
+    "map": [
+      "相似的定义",
+      "相似的性质",
+      "相似的必要条件",
+      "迹",
+      "反例",
+      "对角化的动机"
+    ]
+  },
+  {
+    "number": "4.2",
+    "title": "特征值与特征向量",
+    "lead": "用特征多项式把「A 作用后只伸缩不转向」的向量找出来，得到特征值与特征向量，并给出迹、行列式、多项式、逆与相似不变量的全部关系。",
+    "map": [
+      "特征值与特征向量",
+      "特征多项式",
+      "特征子空间",
+      "判定定理",
+      "和与积",
+      "多项式与逆",
+      "相似不变量"
+    ]
+  },
+  {
+    "number": "4.3",
+    "title": "可相似对角化的条件",
+    "lead": "把「能否对角化」翻译成「能不能凑够 n 个线性无关特征向量」，再用代数重数与几何重数给出可操作的判据。",
+    "map": [
+      "等价条件",
+      "求 P 的步骤",
+      "互异特征值无关",
+      "拼接无关",
+      "代数与几何重数",
+      "重数判据"
+    ]
+  },
+  {
+    "number": "4.4",
+    "title": "化零多项式与最小多项式",
+    "lead": "哈密尔顿-凯莱定理给出第一个化零多项式，最小多项式把它压到最低次；最小多项式是否有重根，正好判定能不能对角化。",
+    "map": [
+      "哈密尔顿-凯莱",
+      "化零多项式",
+      "最小多项式",
+      "四条性质",
+      "因式形式",
+      "准对角 lcm",
+      "无重根判据",
+      "降次计算"
+    ]
+  },
+  {
+    "number": "4.5",
+    "title": "若尔当标准形",
+    "lead": "不能对角化时，用若尔当块把矩阵拆到最细，得到不计块次序唯一的若尔当标准形，并给出块个数的秩公式。",
+    "map": [
+      "若尔当块",
+      "若尔当形",
+      "幂零矩阵",
+      "存在性",
+      "唯一性与块个数",
+      "相似判据"
+    ]
+  },
+  {
+    "number": "4.6",
+    "title": "实对称矩阵的相似对角化",
+    "lead": "实对称矩阵是最好的一类矩阵：特征值全实、不同特征值的特征向量正交，因此一定可以用正交矩阵对角化。",
+    "map": [
+      "实特征值",
+      "正交特征向量",
+      "正交对角化",
+      "四步流程",
+      "典型例题"
+    ]
   }
 ];
 
@@ -4792,6 +4872,1564 @@ window.LINEAR_REVIEW_CHAPTERS = [
           "把 Schmidt 的系数与「投影系数」混为一谈；看到 $|Q|=-1$ 就判定不是正交阵。"
         ],
         "source": "课件 14，第 15-17、28 页"
+      }
+    ]
+  },
+  {
+    "number": "4.1",
+    "title": "相似矩阵",
+    "lead": "先定义矩阵之间的相似关系，再强调相似保秩、保行列式、保特征多项式这些不变量，最后说明为什么要把矩阵化对角——因为对角阵的幂最好算。",
+    "map": [
+      "相似的定义",
+      "相似的性质",
+      "相似的必要条件",
+      "迹",
+      "反例",
+      "对角化的动机"
+    ],
+    "entries": [
+      {
+        "id": "la-def-similar",
+        "type": "definition",
+        "label": "定义 4.1.1",
+        "title": "相似矩阵",
+        "statement": [
+          "设 $A,B$ 都是 $n$ 阶方阵，若存在**可逆**矩阵 $P$，使",
+          "$$P^{-1}AP=B,$$",
+          "则称 $A$ 与 $B$ 相似，记作 $A\\sim B$；$P$ 称为把 $A$ 变成 $B$ 的相似变换矩阵。"
+        ],
+        "conditions": [
+          "$A,B$ 必须同阶（都是 $n$ 阶方阵）。",
+          "$P$ 必须可逆，否则 $P^{-1}$ 不存在，定义失效。"
+        ],
+        "conclusion": [
+          "相似刻画的是「同一个线性变换在不同基下的矩阵」之间的关系：换基不改变变换本身。",
+          "对角化的目标就是找一个 $P$，使 $P^{-1}AP$ 是对角阵。"
+        ],
+        "derivation": [
+          "从换基公式 $B=P^{-1}AP$ 抽象出「存在可逆 $P$」这一共同特征，就得到相似的定义。"
+        ],
+        "pitfalls": [
+          "把方向写反成 $PAP^{-1}$（两者互为相似，方向写反不改变相似关系，但计算 $P$ 时会错）。",
+          "忘记 $P$ 可逆这一条，用不可逆矩阵去「相似」，结论全错。"
+        ],
+        "source": "第四章课件 第 5 页"
+      },
+      {
+        "id": "la-prop-similar-relations",
+        "type": "property",
+        "label": "性质 4.1.2",
+        "title": "相似关系的运算性质",
+        "statement": [
+          "(1) 反身性：$A\\sim A$；",
+          "(2) 对称性：$A\\sim B\\Rightarrow B\\sim A$；",
+          "(3) 传递性：$A\\sim B,\\ B\\sim C\\Rightarrow A\\sim C$；",
+          "(4) 若 $A\\sim B$，$f(x)$ 是多项式，则 $f(A)\\sim f(B)$；",
+          "(5) 若 $A\\sim B$，则 $A^{k}\\sim B^{k}$（$k$ 为正整数）；",
+          "(6) 若 $A\\sim B$ 且 $A$ 可逆，则 $B$ 可逆且 $A^{-1}\\sim B^{-1}$。"
+        ],
+        "conditions": [
+          "$A,B,C$ 为同阶方阵；$f(x)$ 为任意多项式。"
+        ],
+        "conclusion": [
+          "相似是等价关系，可以「接力」使用：链式 $A\\sim B\\sim C$ 可一路传下去。",
+          "(4)(5)(6) 说明相似能穿过多项式、幂、逆这些运算，这是后面用相似算 $A^{k}$ 的依据。"
+        ],
+        "derivation": [
+          "(4)(5) 由 $B=P^{-1}AP$ 得 $B^{k}=P^{-1}A^{k}P$，再对多项式线性组合。",
+          "(6) 由 $B^{-1}=P^{-1}A^{-1}P$ 直接看出。"
+        ],
+        "pitfalls": [
+          "相似不保持矩阵的每个元素，也不保持「对称」「正定」以外的所有结构，只保整体不变量。"
+        ],
+        "source": "第四章课件 第 6 页"
+      },
+      {
+        "id": "la-thm-similar-invariants",
+        "type": "theorem",
+        "label": "定理 4.1.3",
+        "title": "相似矩阵的三个必要条件",
+        "statement": [
+          "若 $A\\sim B$，则",
+          "(1) $r(A)=r(B)$；",
+          "(2) $|A|=|B|$；",
+          "(3) $|\\lambda E-A|=|\\lambda E-B|$（特征多项式相同）。"
+        ],
+        "conditions": [
+          "$A,B$ 同阶，且 $A\\sim B$。"
+        ],
+        "conclusion": [
+          "于是 $A\\sim B\\Rightarrow \\operatorname{tr}(A)=\\operatorname{tr}(B)$，且两者的特征值（含重数）完全相同。",
+          "这三条是判定「**不相似**」的利器：只要有一项对不上，就立刻断言不相似。"
+        ],
+        "derivation": [
+          "(1) $P^{-1},P$ 都可逆，乘可逆矩阵不改变秩。",
+          "(2) $|P^{-1}AP|=|P^{-1}||A||P|=|A|$。",
+          "(3) $|\\lambda E-P^{-1}AP|=|P^{-1}(\\lambda E-A)P|=|P^{-1}||\\lambda E-A||P|=|\\lambda E-A|$。"
+        ],
+        "pitfalls": [
+          "定理只是必要条件：三项全相同也不能断言相似（见例 4.1.6）。",
+          "特征多项式相同推特征值相同，但特征向量一般不同。"
+        ],
+        "source": "第四章课件 第 7-10 页"
+      },
+      {
+        "id": "la-def-trace",
+        "type": "definition",
+        "label": "定义 4.1.4",
+        "title": "矩阵的迹",
+        "statement": [
+          "设 $A=(a_{ij})_{n\\times n}$，称主对角线元素之和",
+          "$$\\operatorname{tr}(A)=a_{11}+a_{22}+\\dots+a_{nn}=\\sum_{i=1}^{n}a_{ii}$$",
+          "为矩阵 $A$ 的迹。"
+        ],
+        "conditions": [
+          "只对方阵定义迹。"
+        ],
+        "conclusion": [
+          "迹是相似不变量：$\\operatorname{tr}(P^{-1}AP)=\\operatorname{tr}(A)$。",
+          "迹等于全部特征值之和，这是后面「不给矩阵也能求迹」的桥梁。"
+        ],
+        "derivation": [
+          "由特征多项式 $\\lambda^{n}-\\operatorname{tr}(A)\\lambda^{n-1}+\\dots$ 的系数识别出迹。"
+        ],
+        "pitfalls": [
+          "迹是数，不是矩阵；非方阵没有迹。"
+        ],
+        "source": "第四章课件 第 11 页"
+      },
+      {
+        "id": "la-prop-trace",
+        "type": "property",
+        "label": "性质 4.1.5",
+        "title": "迹的运算性质",
+        "statement": [
+          "(1) $\\operatorname{tr}(A+B)=\\operatorname{tr}(A)+\\operatorname{tr}(B)$；",
+          "(2) $\\operatorname{tr}(kA)=k\\operatorname{tr}(A)$；",
+          "(3) $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$（$A$ 为 $m\\times n$，$B$ 为 $n\\times m$）；",
+          "(4) 若 $\\lambda_{1},\\dots,\\lambda_{n}$ 为 $A$ 的全部特征值，则 $\\operatorname{tr}(A)=\\sum\\lambda_{i}$。"
+        ],
+        "conditions": [
+          "(3) 只要求 $AB$ 与 $BA$ 都有意义，不要求 $A,B$ 同阶或可交换。"
+        ],
+        "conclusion": [
+          "(3) 是「乘积的迹与次序无关」：$\\operatorname{tr}(ABC)=\\operatorname{tr}(BCA)=\\operatorname{tr}(CAB)$（循环置换不变）。",
+          "由 (4) 与 $|A|=\\prod\\lambda_{i}$，可以不求特征向量、只凭特征值反推 $\\operatorname{tr}(A)$ 与 $|A|$。"
+        ],
+        "derivation": [
+          "(3) 用定义展开：$\\operatorname{tr}(AB)=\\sum_{i}\\sum_{j}a_{ij}b_{ji}=\\operatorname{tr}(BA)$。"
+        ],
+        "pitfalls": [
+          "$\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$ 不表示 $AB=BA$，两件事完全不同。",
+          "$\\operatorname{tr}(ABC)\\neq\\operatorname{tr}(ACB)$ 一般不成立，只能循环移位。"
+        ],
+        "source": "第四章课件 第 11-12 页"
+      },
+      {
+        "id": "la-example-not-similar",
+        "type": "example",
+        "label": "例 4.1.6",
+        "title": "必要条件全同但不相似的例子",
+        "statement": [
+          "取 $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，$B=E$。则",
+          "$$|\\lambda E-A|=(\\lambda-1)^{2}=|\\lambda E-E|,\\quad r(A)=r(E)=2,\\quad \\operatorname{tr}(A)=\\operatorname{tr}(E)=2,\\quad |A|=|E|=1,$$",
+          "但 $A$ 与 $E$ **不相似**。"
+        ],
+        "conditions": [
+          "这是一个反例，用于说明定理 4.1.3 的三条只是必要条件。"
+        ],
+        "conclusion": [
+          "相似比「特征多项式 + 秩 + 迹 + 行列式」都相同要严格得多。"
+        ],
+        "derivation": [
+          "若 $P^{-1}AP=E$，则 $A=PEP^{-1}=E$，与 $A\\neq E$ 矛盾，故不相似。",
+          "更本质的原因：$A$ 只有一维特征子空间（$r(E-A)=1$），而 $E$ 的特征子空间是 $\\mathbb{R}^{2}$ 本身。"
+        ],
+        "pitfalls": [
+          "看到特征多项式相同就写「相似」，是本章最常见的误判。"
+        ],
+        "source": "第四章课件 第 13 页"
+      },
+      {
+        "id": "la-remark-similar-scalar",
+        "type": "property",
+        "label": "注 4.1.7",
+        "title": "相似于纯量阵与相似于零矩阵",
+        "statement": [
+          "(1) 若 $P^{-1}AP=aE$，则 $A=aE$；",
+          "(2) 若 $A\\sim O$，则 $A=O$。"
+        ],
+        "conditions": [
+          "(1) 中 $a$ 为任意常数，$E$ 为单位矩阵。"
+        ],
+        "conclusion": [
+          "纯量阵 $aE$ 只与它自己相似：$aE$ 与任何矩阵交换，于是 $A=P(aE)P^{-1}=aE$。",
+          "由此可得：主对角线全为 $a$、但含有非零非对角元的上三角矩阵一定**不能**对角化（见 4.3 例）。"
+        ],
+        "derivation": [
+          "$A=P(aE)P^{-1}=aPEP^{-1}=aE$。"
+        ],
+        "pitfalls": [
+          "把 $P^{-1}AP=aE$ 误读成「$A$ 与 $aE$ 只差一个相似变换」却不是它本身——其实 $A$ 必须恰等于 $aE$。"
+        ],
+        "source": "第四章课件 第 13 页"
+      },
+      {
+        "id": "la-method-diagonalize-motive",
+        "type": "method",
+        "label": "方法 4.1.8",
+        "title": "相似对角化的动机：把幂运算变成数乘",
+        "statement": [
+          "若存在可逆 $P$ 与对角阵 $\\Lambda=\\operatorname{diag}(\\lambda_{1},\\dots,\\lambda_{n})$ 使 $P^{-1}AP=\\Lambda$，则",
+          "$$A=P\\Lambda P^{-1},\\qquad A^{k}=P\\Lambda^{k}P^{-1}=P\\operatorname{diag}(\\lambda_{1}^{k},\\dots,\\lambda_{n}^{k})P^{-1}.$$"
+        ],
+        "conditions": [
+          "$A$ 必须可相似对角化（4.3 会给判据）。"
+        ],
+        "conclusion": [
+          "矩阵幂的难题被拆成「求 $P$」+「算 $n$ 个数的幂」+「乘回去」三步。",
+          "斐波那契递推 $x_{n}=Ax_{n-1}$ 的通项公式就是这样得到的：$x_{n}=A^{n-1}x_{1}=P\\Lambda^{n-1}P^{-1}x_{1}$。"
+        ],
+        "derivation": [
+          "由 $A=P\\Lambda P^{-1}$ 逐次相乘，中间 $P^{-1}P$ 全部抵消。"
+        ],
+        "pitfalls": [
+          "$\\Lambda^{k}$ 只能对对角阵逐个元素取幂；一般矩阵没有 $A^{k}$ 元素逐个取幂的公式。"
+        ],
+        "source": "第四章课件 第 14 页"
+      }
+    ]
+  },
+  {
+    "number": "4.2",
+    "title": "特征值与特征向量",
+    "lead": "用特征多项式把「A 作用后只伸缩不转向」的向量找出来，得到特征值与特征向量，并给出迹、行列式、多项式、逆与相似不变量的全部关系。",
+    "map": [
+      "特征值与特征向量",
+      "特征多项式",
+      "特征子空间",
+      "判定定理",
+      "和与积",
+      "多项式与逆",
+      "相似不变量"
+    ],
+    "entries": [
+      {
+        "id": "la-def-eigenvalue",
+        "type": "definition",
+        "label": "定义 4.2.1",
+        "title": "特征值与特征向量",
+        "statement": [
+          "设 $A$ 为 $n$ 阶方阵，若存在数 $\\lambda$ 和非零向量 $\\xi$，使",
+          "$$A\\xi=\\lambda\\xi,$$",
+          "则称 $\\lambda$ 为 $A$ 的特征值，$\\xi$ 为 $A$ 的属于（对应于）$\\lambda$ 的特征向量。"
+        ],
+        "conditions": [
+          "$\\xi\\neq 0$ 是硬条件：零向量对任何 $\\lambda$ 都满足 $A\\xi=\\lambda\\xi$，不排除就没有意义。",
+          "$\\lambda$ 可以是复数；实矩阵也可能有复特征值。"
+        ],
+        "conclusion": [
+          "特征向量必须绑定一个特征值：不能说「$\\xi$ 是特征向量」而不说属于哪个 $\\lambda$。",
+          "$A\\xi=\\lambda\\xi$ 等价于 $(\\lambda E-A)\\xi=0$，于是特征向量是齐次方程组的非零解。"
+        ],
+        "derivation": [
+          "把 $A\\xi=\\lambda\\xi$ 移项：$A\\xi-\\lambda\\xi=(A-\\lambda E)\\xi=0$，即 $(\\lambda E-A)\\xi=0$。"
+        ],
+        "pitfalls": [
+          "把零向量当特征向量写进答案。",
+          "忽略「$\\lambda$ 与 $\\xi$ 成对出现」：同一个 $\\xi$ 不可能属于两个不同特征值（除非 $\\xi=0$）。"
+        ],
+        "source": "第四章课件 第 18 页"
+      },
+      {
+        "id": "la-def-characteristic-poly",
+        "type": "definition",
+        "label": "定义 4.2.2",
+        "title": "特征多项式与特征方程",
+        "statement": [
+          "设 $A$ 为 $n$ 阶方阵，$|\\lambda E-A|$ 是 $\\lambda$ 的 $n$ 次多项式，称为 $A$ 的**特征多项式**；",
+          "$$|\\lambda E-A|=0$$",
+          "称为 $A$ 的**特征方程**，其根就是 $A$ 的全部特征值（按重数计）。"
+        ],
+        "conditions": [
+          "$A$ 必须是方阵，否则 $|\\lambda E-A|$ 无定义。"
+        ],
+        "conclusion": [
+          "特征方程是 $n$ 次的，所以在复数范围内恰有 $n$ 个根（计重数）。",
+          "求特征值 = 解特征方程；这一步只做行列式展开，不需要特征向量。"
+        ],
+        "derivation": [
+          "由 $(\\lambda E-A)x=0$ 有非零解 $\\Leftrightarrow$ 系数行列式为零，得到特征方程。"
+        ],
+        "pitfalls": [
+          "写成 $|A-\\lambda E|$ 时要注意 $|A-\\lambda E|=(-1)^{n}|\\lambda E-A|$，根相同但多项式差符号。"
+        ],
+        "source": "第四章课件 第 20 页"
+      },
+      {
+        "id": "la-def-eigenspace",
+        "type": "definition",
+        "label": "定义 4.2.3",
+        "title": "特征子空间",
+        "statement": [
+          "设 $\\lambda_{0}$ 是 $A$ 的特征值，称齐次方程组 $(\\lambda_{0}E-A)x=0$ 的解空间",
+          "$$V_{\\lambda_{0}}=\\{x\\mid Ax=\\lambda_{0}x\\}=\\{x\\mid(\\lambda_{0}E-A)x=0\\}$$",
+          "为 $A$ 的属于 $\\lambda_{0}$ 的特征子空间。"
+        ],
+        "conditions": [
+          "$\\lambda_{0}$ 必须是 $A$ 的特征值，否则 $V_{\\lambda_{0}}=\\{0\\}$，不含特征向量。"
+        ],
+        "conclusion": [
+          "$V_{\\lambda_{0}}$ 去掉零向量，就是全部属于 $\\lambda_{0}$ 的特征向量。",
+          "$\\dim V_{\\lambda_{0}}=n-r(\\lambda_{0}E-A)$，称为 $\\lambda_{0}$ 的**几何重数**（4.3 的核心概念）。"
+        ],
+        "derivation": [
+          "特征向量的定义式中「非零解」提示我们看齐次方程组的解空间，而解空间的正规名称就是特征子空间。"
+        ],
+        "pitfalls": [
+          "把特征子空间维数直接写成特征值的重数——二者只是满足「几何重数 ≤ 代数重数」。"
+        ],
+        "source": "第四章课件 第 20 页"
+      },
+      {
+        "id": "la-thm-eigen-criterion",
+        "type": "theorem",
+        "label": "定理 4.2.4",
+        "title": "特征值、特征向量的判定",
+        "statement": [
+          "$\\lambda_{0}$ 是 $A$ 的特征值 $\\iff |\\lambda_{0}E-A|=0$；",
+          "$\\xi$ 是 $A$ 的属于 $\\lambda_{0}$ 的特征向量 $\\iff \\xi$ 是 $(\\lambda_{0}E-A)x=0$ 的非零解。"
+        ],
+        "conditions": [
+          "$A$ 为 $n$ 阶方阵；判特征向量时 $\\xi\\neq 0$。"
+        ],
+        "conclusion": [
+          "把「求特征值」归结为解代数方程，把「求特征向量」归结为解齐次线性方程组。",
+          "几何含义：$\\lambda_{0}$ 是特征值 $\\iff$ 存在非零向量被 $A$ 作用后只改变长度（伸缩 $\\lambda_{0}$ 倍）。"
+        ],
+        "derivation": [
+          "$A\\xi=\\lambda_{0}\\xi,\\ \\xi\\neq 0\\iff (\\lambda_{0}E-A)\\xi=0$ 有非零解 $\\iff r(\\lambda_{0}E-A)<n\\iff|\\lambda_{0}E-A|=0$。"
+        ],
+        "pitfalls": [
+          "求出 $\\lambda_{0}$ 后忘了再解方程组，把特征值当成特征向量交卷。"
+        ],
+        "source": "第四章课件 第 23 页"
+      },
+      {
+        "id": "la-cor-eigen-a-transpose",
+        "type": "corollary",
+        "label": "推论 4.2.5",
+        "title": "$A$ 与 $A^{T}$ 有相同的特征值",
+        "statement": [
+          "对任意方阵 $A$，$A$ 与 $A^{T}$ 的特征多项式相同，因而特征值完全相同：",
+          "$$|\\lambda E-A^{T}|=|(\\lambda E-A)^{T}|=|\\lambda E-A|.$$"
+        ],
+        "conditions": [
+          "只对方阵；只保证特征值相同，特征向量一般不同。"
+        ],
+        "conclusion": [
+          "需要判断「某数是不是特征值」时，可以对 $A$ 或 $A^{T}$ 中更好算的那个动行列式。"
+        ],
+        "derivation": [
+          "转置不改变行列式：$|M^{T}|=|M|$，取 $M=\\lambda E-A$ 即可。"
+        ],
+        "pitfalls": [
+          "由特征值相同误推特征向量相同，或误推 $A\\sim A^{T}$（相似需要额外条件）。"
+        ],
+        "source": "第四章课件 第 30 页"
+      },
+      {
+        "id": "la-thm-charpoly-expansion",
+        "type": "theorem",
+        "label": "定理 4.2.6",
+        "title": "特征多项式的展开式",
+        "statement": [
+          "设 $A$ 为 $n$ 阶方阵，则",
+          "$$|\\lambda E-A|=\\lambda^{n}-\\operatorname{tr}(A)\\lambda^{n-1}+\\dots+(-1)^{n}|A|,$$",
+          "即它是首项系数为 $1$ 的 $n$ 次多项式，$\\lambda^{n-1}$ 的系数是 $-\\operatorname{tr}(A)$，常数项是 $(-1)^{n}|A|$。"
+        ],
+        "conditions": [
+          "$n\\ge 1$；$A$ 为方阵。"
+        ],
+        "conclusion": [
+          "只需算出 $\\operatorname{tr}(A)$ 与 $|A|$，就能立刻写出特征多项式的一次项与常数项系数。",
+          "当 $\\lambda=0$ 时，$|0\\cdot E-A|=|-A|=(-1)^{n}|A|$，与常数项一致，可用来验算。"
+        ],
+        "derivation": [
+          "按行列式定义展开：主对角线上取 $n$ 个 $\\lambda$ 的项给出 $\\lambda^{n}$；取 $n-1$ 个 $\\lambda$ 的项合计给出 $-\\operatorname{tr}(A)\\lambda^{n-1}$；全不取 $\\lambda$ 的项为 $|-A|=(-1)^{n}|A|$。"
+        ],
+        "pitfalls": [
+          "把 $\\operatorname{tr}(A)$ 的符号记反：$\\lambda^{n-1}$ 的系数是 $-\\operatorname{tr}(A)$，对应 $\\sum\\lambda_{i}=\\operatorname{tr}(A)$。"
+        ],
+        "source": "第四章课件 第 27 页"
+      },
+      {
+        "id": "la-cor-eigen-sum-product",
+        "type": "corollary",
+        "label": "推论 4.2.7",
+        "title": "特征值之和与积",
+        "statement": [
+          "设 $\\lambda_{1},\\dots,\\lambda_{n}$ 为 $A$ 的全部特征值（按重数计），则",
+          "$$\\lambda_{1}+\\lambda_{2}+\\dots+\\lambda_{n}=\\operatorname{tr}(A),\\qquad \\lambda_{1}\\lambda_{2}\\cdots\\lambda_{n}=|A|.$$"
+        ],
+        "conditions": [
+          "特征值按重数计算，否则等式不成立。"
+        ],
+        "conclusion": [
+          "推论 2：$A$ 可逆 $\\iff A$ 的特征值全不为零（因为 $|A|=\\prod\\lambda_{i}\\neq 0$）。",
+          "实用价值：已知部分特征值时，可用和与积反求剩下的，或用 $\\operatorname{tr}$、$|A|$ 验算。"
+        ],
+        "derivation": [
+          "由韦达定理作用于特征多项式 $\\lambda^{n}-\\operatorname{tr}(A)\\lambda^{n-1}+\\dots+(-1)^{n}|A|$ 即得。"
+        ],
+        "pitfalls": [
+          "只对「二重根算两个」才成立；把互异特征值个数当成 $n$ 会算错。"
+        ],
+        "source": "第四章课件 第 29 页"
+      },
+      {
+        "id": "la-prop-poly-eigen",
+        "type": "proposition",
+        "label": "命题 4.2.8",
+        "title": "多项式矩阵 $f(A)$ 的特征值",
+        "statement": [
+          "设 $\\xi$ 是 $A$ 的属于 $\\lambda$ 的特征向量，$f(x)$ 为多项式，则 $\\xi$ 是 $f(A)$ 的属于 $f(\\lambda)$ 的特征向量。",
+          "特别地：$A^{k}$ 的特征值是 $\\lambda^{k}$，$f(A)$ 的特征值是 $f(\\lambda)$，特征向量都不变。"
+        ],
+        "conditions": [
+          "$f(x)$ 为多项式，$\\xi\\neq 0$ 且属于 $\\lambda$。"
+        ],
+        "conclusion": [
+          "同一条特征向量链可以把 $A$ 的所有多项式特征值一起算出来。",
+          "推论：若 $f(A)=O$，则对 $A$ 的每个特征值 $\\lambda$ 都有 $f(\\lambda)=0$（见推论 4.2.9）。"
+        ],
+        "derivation": [
+          "$A^{2}\\xi=A(\\lambda\\xi)=\\lambda^{2}\\xi$，归纳得 $A^{k}\\xi=\\lambda^{k}\\xi$，再线性组合。"
+        ],
+        "pitfalls": [
+          "$f(A)$ 的特征向量与 $A$ 的相同，但**不同多项式可能给出相同的特征值**，不能反推 $f$ 的形式。"
+        ],
+        "source": "第四章课件 第 33-36 页"
+      },
+      {
+        "id": "la-cor-annihilating-roots",
+        "type": "corollary",
+        "label": "推论 4.2.9",
+        "title": "化零多项式的根包含全部特征值",
+        "statement": [
+          "若多项式 $f(x)$ 满足 $f(A)=O$，则 $A$ 的每个特征值 $\\lambda$ 都满足 $f(\\lambda)=0$。"
+        ],
+        "conditions": [
+          "$f(A)=O$ 中的 $O$ 是与 $A$ 同阶的零矩阵。"
+        ],
+        "conclusion": [
+          "要找 $A$ 的特征值，可以先找一个化零多项式，再把它的根筛出来（4.4 的最小多项式就是最省的那一个）。",
+          "例如 $A^{2}=A$ ⇒ $\\lambda^{2}=\\lambda$ ⇒ 特征值只能是 $0$ 或 $1$。"
+        ],
+        "derivation": [
+          "由命题 4.2.8，$f(A)\\xi=f(\\lambda)\\xi$；左边为 $0$，$\\xi\\neq 0$，故 $f(\\lambda)=0$。"
+        ],
+        "pitfalls": [
+          "反过来不成立：$f(\\lambda)=0$ 推不出 $f(A)=O$（如 $A=E$ 时 $f(\\lambda)=(\\lambda-1)(\\lambda-2)$ 的根有 2，但 $f(A)\\neq O$）。"
+        ],
+        "source": "第四章课件 第 36 页"
+      },
+      {
+        "id": "la-prop-inverse-eigen",
+        "type": "proposition",
+        "label": "命题 4.2.10",
+        "title": "$A^{-1}$ 与 $A^{*}$ 的特征值",
+        "statement": [
+          "设 $A$ 可逆，$\\xi$ 是 $A$ 的属于 $\\lambda$ 的特征向量（$\\lambda\\neq 0$），则",
+          "(1) $\\xi$ 是 $A^{-1}$ 的属于 $\\lambda^{-1}$ 的特征向量；",
+          "(2) $\\xi$ 是 $A^{*}$ 的属于 $\\lambda^{-1}|A|$ 的特征向量。"
+        ],
+        "conditions": [
+          "$A$ 可逆，从而所有特征值非零；$\\xi\\neq 0$。"
+        ],
+        "conclusion": [
+          "$A^{-1}$ 的特征值是 $A$ 的特征值的倒数；$A^{*}$ 的特征值是 $|A|/\\lambda$。",
+          "$A^{k}$（$k$ 为负整数）的特征值是 $\\lambda^{k}$，与命题 4.2.8 合起来覆盖所有整数次幂。"
+        ],
+        "derivation": [
+          "(1) 由 $A\\xi=\\lambda\\xi$ 两边左乘 $A^{-1}$ 得 $\\xi=\\lambda A^{-1}\\xi$，即 $A^{-1}\\xi=\\lambda^{-1}\\xi$。",
+          "(2) 由 $A^{*}=|A|A^{-1}$ 与 (1) 直接得到。"
+        ],
+        "pitfalls": [
+          "$A$ 不可逆时 $\\lambda^{-1}$ 无意义，结论失效。",
+          "$A^{*}$ 的特征值是 $|A|/\\lambda$ 而不是 $1/\\lambda$。"
+        ],
+        "source": "第四章课件 第 37-38 页"
+      },
+      {
+        "id": "la-thm-similar-same-charpoly",
+        "type": "theorem",
+        "label": "定理 4.2.11",
+        "title": "相似矩阵的特征多项式相同",
+        "statement": [
+          "若 $A\\sim B$，则 $|\\lambda E-A|=|\\lambda E-B|$，从而 $A$ 与 $B$ 的特征值、迹、行列式、秩都相同。"
+        ],
+        "conditions": [
+          "$A\\sim B$ 指存在可逆 $P$ 使 $P^{-1}AP=B$。"
+        ],
+        "conclusion": [
+          "这是判断「不相似」最常用的工具：特征多项式不同，一定不相似。",
+          "但特征多项式相同**不能**推出相似（例 4.1.6），所以它只是必要条件。"
+        ],
+        "derivation": [
+          "$|\\lambda E-P^{-1}AP|=|P^{-1}(\\lambda E-A)P|=|P^{-1}||\\lambda E-A||P|=|\\lambda E-A|$。"
+        ],
+        "pitfalls": [
+          "把「特征多项式相同」当作相似的充分条件，是 4.3 判断对角化时最容易犯的错。"
+        ],
+        "source": "第四章课件 第 39 页"
+      },
+      {
+        "id": "la-example-eigen-translate",
+        "type": "example",
+        "label": "例 4.2.12",
+        "title": "由不可逆矩阵反求特征值、迹与行列式",
+        "statement": [
+          "设 $A$ 为 $3$ 阶方阵，已知 $E-A$、$E+A$、$2E-3A$ 都不可逆，求 $\\operatorname{tr}(A)$ 与 $|A|$。",
+          "$E-A$ 不可逆 ⇒ $|E-A|=0$ ⇒ $1$ 是特征值；$E+A$ 不可逆 ⇒ $|- E-A|=0$ ⇒ $-1$ 是特征值；$2E-3A$ 不可逆 ⇒ $2E-3A=-3\\left(A-\\frac{2}{3}E\\right)$ 不可逆 ⇒ $\\frac{2}{3}$ 是特征值。",
+          "$$\\operatorname{tr}(A)=1+(-1)+\\frac{2}{3}=\\frac{2}{3},\\qquad |A|=1\\cdot(-1)\\cdot\\frac{2}{3}=-\\frac{2}{3}.$$"
+        ],
+        "conditions": [
+          "$A$ 为 3 阶方阵，三个已知条件恰好确定三个特征值。"
+        ],
+        "conclusion": [
+          "「某矩阵不可逆」= 「某数是特征值」，这是本章出场率最高的翻译。",
+          "三个特征值都已知时，不用求特征向量就能得 $\\operatorname{tr}$ 与 $|A|$。"
+        ],
+        "derivation": [
+          "$2E-3A$ 不可逆 $\\iff |-3(A-\\frac23 E)|=0\\iff|A-\\frac23E|=0\\iff\\frac23$ 是特征值（$3$ 阶时 $(-3)^{3}\\neq 0$）。"
+        ],
+        "pitfalls": [
+          "把 $2E-3A$ 的特征值当成 $2-3\\lambda$ 后解 $2-3\\lambda=0$ 得 $\\lambda=2/3$——方法对，但要记住「不可逆 ⇒ 有零特征值」。",
+          "只算出特征值就停手，忘了题目要的是 $\\operatorname{tr}$ 与 $|A|$。"
+        ],
+        "source": "第四章课件 第 48-51 页"
+      }
+    ]
+  },
+  {
+    "number": "4.3",
+    "title": "可相似对角化的条件",
+    "lead": "把「能否对角化」翻译成「能不能凑够 n 个线性无关特征向量」，再用代数重数与几何重数给出可操作的判据。",
+    "map": [
+      "等价条件",
+      "求 P 的步骤",
+      "互异特征值无关",
+      "拼接无关",
+      "代数与几何重数",
+      "重数判据"
+    ],
+    "entries": [
+      {
+        "id": "la-thm-diagonalizable-criterion",
+        "type": "theorem",
+        "label": "定理 4.3.1",
+        "title": "可相似对角化的等价条件",
+        "statement": [
+          "$n$ 阶方阵 $A$ 相似于对角阵 $\\iff A$ 有 $n$ 个线性无关的特征向量。",
+          "具体地，若 $\\xi_{1},\\dots,\\xi_{n}$ 线性无关且 $A\\xi_{i}=\\lambda_{i}\\xi_{i}$，令 $P=(\\xi_{1},\\dots,\\xi_{n})$，则",
+          "$$P^{-1}AP=\\operatorname{diag}(\\lambda_{1},\\lambda_{2},\\dots,\\lambda_{n}),$$",
+          "其中 $\\lambda_{i}$ 的顺序必须与 $\\xi_{i}$ 在 $P$ 中的列序一一对应。"
+        ],
+        "conditions": [
+          "$A$ 为 $n$ 阶方阵；$P$ 可逆等价于这 $n$ 个特征向量线性无关。"
+        ],
+        "conclusion": [
+          "把「能否对角化」这个结构问题，降成了「能不能凑够 $n$ 个线性无关特征向量」这个计数问题。",
+          "对角阵 $\\Lambda$ 由特征值排成，$P$ 由对应的特征向量按同序排成。"
+        ],
+        "derivation": [
+          "必要性：$P^{-1}AP=\\Lambda\\Rightarrow AP=P\\Lambda$，比较第 $i$ 列得 $A\\xi_{i}=\\lambda_{i}\\xi_{i}$，且 $P$ 可逆给出无关性。",
+          "充分性：按列排出的 $P$ 可逆，且 $AP=P\\Lambda$，两边左乘 $P^{-1}$ 即得。"
+        ],
+        "pitfalls": [
+          "$\\Lambda$ 中特征值的顺序与 $P$ 中列向量顺序错位，是全程最高频的扣分点。",
+          "用线性相关的特征向量拼 $P$，$P$ 不可逆，结论无效。"
+        ],
+        "source": "第四章课件 第 58 页"
+      },
+      {
+        "id": "la-method-find-p",
+        "type": "method",
+        "label": "方法 4.3.2",
+        "title": "求相似变换矩阵 $P$ 与 $\\Lambda$ 的四步",
+        "statement": [
+          "第一步：解 $|\\lambda E-A|=0$，求出全部特征值（重数标注清楚）；",
+          "第二步：对每个特征值 $\\lambda_{i}$ 解 $(\\lambda_{i}E-A)x=0$，求出基础解系；",
+          "第三步：若所有基础解系所含向量个数之和等于 $n$，则 $A$ 可对角化；否则不可对角化；",
+          "第四步：把各基础解系按对应特征值的顺序排成 $P$，对角元按同序写成 $\\Lambda$。"
+        ],
+        "conditions": [
+          "按此流程可同时判定「是否可对角化」并给出 $P$、$\\Lambda$。"
+        ],
+        "conclusion": [
+          "基础解系总个数 $<n$ ⇒ 不可对角化；$=n$ ⇒ 可对角化。"
+        ],
+        "derivation": [
+          "基础解系个数就是 $\\dim V_{\\lambda_{i}}=n-r(\\lambda_{i}E-A)$，相加得 $n$ 即凑够无关特征向量。"
+        ],
+        "pitfalls": [
+          "只求出特征值就写 $P$，跳过解方程组；或不同特征值的基础解系混在一起排错顺序。"
+        ],
+        "source": "第四章课件 第 59-60 页"
+      },
+      {
+        "id": "la-thm-distinct-eigen-independent",
+        "type": "theorem",
+        "label": "定理 4.3.3",
+        "title": "互异特征值的特征向量线性无关",
+        "statement": [
+          "设 $\\lambda_{1},\\dots,\\lambda_{s}$ 是 $A$ 的互异特征值，$\\xi_{i}$ 是属于 $\\lambda_{i}$ 的特征向量，则在 $\\xi_{i}\\neq 0$ 时 $\\xi_{1},\\dots,\\xi_{s}$ 线性无关。"
+        ],
+        "conditions": [
+          "特征值必须两两不同；每个 $\\xi_{i}$ 必须非零且属于对应的 $\\lambda_{i}$。"
+        ],
+        "conclusion": [
+          "这条定理是「$n$ 个互异特征值 ⇒ 可对角化」的直接来源。"
+        ],
+        "derivation": [
+          "对 $s$ 归纳。设 $k_{1}\\xi_{1}+\\dots+k_{s}\\xi_{s}=0$，两边乘 $A$ 得 $k_{1}\\lambda_{1}\\xi_{1}+\\dots+k_{s}\\lambda_{s}\\xi_{s}=0$。",
+          "用第一式乘 $\\lambda_{s}$ 相减，消去 $\\xi_{s}$，得 $s-1$ 个互异特征值的零组合；由归纳假设系数全为 $0$，回代得 $k_{s}=0$。"
+        ],
+        "pitfalls": [
+          "定理只对互异特征值成立；同一特征值的两个特征向量可能线性相关，不能套用。"
+        ],
+        "source": "第四章课件 第 61 页"
+      },
+      {
+        "id": "la-thm-combine-independent",
+        "type": "theorem",
+        "label": "定理 4.3.4",
+        "title": "各组特征向量拼接后仍线性无关",
+        "statement": [
+          "设 $\\lambda_{1},\\dots,\\lambda_{s}$ 互异，对每个 $\\lambda_{i}$ 取一组属于它的线性无关特征向量，则把这些组**拼接**在一起得到的向量组仍线性无关。"
+        ],
+        "conditions": [
+          "组内前提是线性无关；块与块之间靠特征值互异。"
+        ],
+        "conclusion": [
+          "于是「总无关特征向量个数」等于各 $\\dim V_{\\lambda_{i}}$ 之和，可对角化的计数就有了依据。"
+        ],
+        "derivation": [
+          "设拼接组的零组合为 $0$，令 $v_{i}$ 为属于 $\\lambda_{i}$ 的那一块之和，则 $v_{1}+\\dots+v_{s}=0$。",
+          "两边乘 $A$ 得 $\\lambda_{1}v_{1}+\\dots+\\lambda_{s}v_{s}=0$；两式相减消去 $v_{1}$，再对 $\\lambda$ 归纳得 $v_{1}=\\dots=v_{s}=0$；最后由块内无关得所有系数为 $0$。"
+        ],
+        "pitfalls": [
+          "「拼接无关」需要块与块的特征值不同；同一特征值拆成两块拼接，可能相关。"
+        ],
+        "source": "第四章课件 第 66 页"
+      },
+      {
+        "id": "la-cor-n-distinct-diagonalizable",
+        "type": "corollary",
+        "label": "推论 4.3.5",
+        "title": "$n$ 个互异特征值必可对角化",
+        "statement": [
+          "$n$ 阶方阵 $A$ 若有 $n$ 个互不相同的特征值，则 $A$ 一定可以相似对角化。",
+          "例：$A=\\begin{pmatrix}1&2&3\\\\0&4&5\\\\0&0&6\\end{pmatrix}$，特征值 $1,4,6$ 互异，故 $A\\sim\\operatorname{diag}(1,4,6)$。"
+        ],
+        "conditions": [
+          "特征值必须全部互异；上三角矩阵的特征值就是主对角元，一眼可读。"
+        ],
+        "conclusion": [
+          "这是判断可对角化最快的路子：特征值互异，直接结束，不必验算几何重数。"
+        ],
+        "derivation": [
+          "由定理 4.3.3，$n$ 个互异特征值给出 $n$ 个线性无关特征向量，再用定理 4.3.1。"
+        ],
+        "pitfalls": [
+          "特征值有重根时，本条失效，必须回到「几何重数 = 代数重数」。"
+        ],
+        "source": "第四章课件 第 68-70 页"
+      },
+      {
+        "id": "la-def-multiplicity",
+        "type": "definition",
+        "label": "定义 4.3.6",
+        "title": "代数重数与几何重数",
+        "statement": [
+          "设 $\\lambda_{i}$ 是 $A$ 的特征值，它在特征多项式中的重数 $k_{i}$ 称为 $\\lambda_{i}$ 的**代数重数**；",
+          "特征子空间的维数 $\\dim V_{\\lambda_{i}}=n-r(\\lambda_{i}E-A)$ 称为 $\\lambda_{i}$ 的**几何重数**。"
+        ],
+        "conditions": [
+          "代数重数从特征多项式来，几何重数从方程组 $ (\\lambda_{i}E-A)x=0$ 的基础解系来。"
+        ],
+        "conclusion": [
+          "恒有 $1\\le$ 几何重数 $\\le$ 代数重数。",
+          "可对角化的关键：每个特征值的几何重数必须**顶满**代数重数。"
+        ],
+        "derivation": [
+          "几何重数就是基础解系中向量的个数，而基础解系个数 $=n-r(\\lambda_{i}E-A)$。"
+        ],
+        "pitfalls": [
+          "把代数重数直接当成几何重数用，于是把不可对角化的矩阵判成可对角化。",
+          "不等式方向写反成「几何重数 ≥ 代数重数」。"
+        ],
+        "source": "第四章课件 第 86 页"
+      },
+      {
+        "id": "la-thm-multiplicity-criterion",
+        "type": "theorem",
+        "label": "定理 4.3.7",
+        "title": "可对角化的重数判据",
+        "statement": [
+          "$n$ 阶复矩阵 $A$ 可相似对角化 $\\iff A$ 的每个特征值的几何重数都等于它的代数重数。",
+          "等价写法：",
+          "$$r(\\lambda_{1}E-A)+r(\\lambda_{2}E-A)+\\dots+r(\\lambda_{s}E-A)=(s-1)n,$$",
+          "其中 $\\lambda_{1},\\dots,\\lambda_{s}$ 是 $A$ 的全部互异特征值。"
+        ],
+        "conditions": [
+          "$s$ 为互异特征值的个数；每个 $r$ 都是 $n$ 阶方阵的秩。"
+        ],
+        "conclusion": [
+          "这是判断可对角化最标准、最可操作的判据：只需算特征值、算秩。",
+          "若某个 $\\lambda_{i}$ 的几何重数 $<k_{i}$，$A$ 一定不可对角化。"
+        ],
+        "derivation": [
+          "各 $\\dim V_{\\lambda_{i}}=n-r(\\lambda_{i}E-A)$ 之和为 $n$ $\\iff$ 每个都取到上界 $k_{i}$。"
+        ],
+        "pitfalls": [
+          "把「秩之和」的公式与「秩的比较」搞混：可对角化要求的是**恰好等于** $(s-1)n$，不是小于。"
+        ],
+        "source": "第四章课件 第 88 页"
+      },
+      {
+        "id": "la-example-scalar-diagonal",
+        "type": "example",
+        "label": "例 4.3.8",
+        "title": "对角元全相等且可对角化 ⇒ 纯量阵",
+        "statement": [
+          "设 $A$ 为上三角矩阵，主对角线元素全为 $a$。若 $A$ 可对角化，则 $A=aE$。"
+        ],
+        "conditions": [
+          "$A$ 上三角、对角元全为 $a$、且 $A$ 可相似对角化。"
+        ],
+        "conclusion": [
+          "所以「对角元全相等但含非零非对角元」的上三角矩阵一定**不可**对角化。",
+          "这与注 4.1.7 呼应：相似于 $aE$ 的矩阵只能等于 $aE$。"
+        ],
+        "derivation": [
+          "上三角 ⇒ 特征值全为 $a$ ⇒ 若可对角化则 $A\\sim aE$ ⇒（注 4.1.7）$A=aE$。"
+        ],
+        "pitfalls": [
+          "只根据「对角元全相等」就判不可对角化——还要看是否等于纯量阵（等于 $aE$ 时可对角化）。"
+        ],
+        "source": "第四章课件 第 96-100 页"
+      },
+      {
+        "id": "la-example-diagonal-parameter",
+        "type": "example",
+        "label": "例 4.3.9",
+        "title": "由可对角化反求参数（走秩等于 $n-$ 重数）",
+        "statement": [
+          "设 $3$ 是 $3$ 阶方阵 $A$ 的二重特征值，且已知 $A$ 可相似对角化，求参数 $a,b$。",
+          "因为可对角化 ⇒ $3$ 的几何重数 = 代数重数 $=2$ ⇒ $r(3E-A)=3-2=1$，解出 $(a,b)=(2,-2)$。"
+        ],
+        "conditions": [
+          "$3$ 必须是二重特征值；$A$ 必须可对角化。"
+        ],
+        "conclusion": [
+          "这一类「含参可对角化」题永远走：几何重数 $=k$ ⇒ $r(\\lambda E-A)=n-k$。"
+        ],
+        "derivation": [
+          "$\\dim V_{3}=n-r(3E-A)$，令其等于重数 $2$，得 $r(3E-A)=1$，再解方程。"
+        ],
+        "pitfalls": [
+          "把「$A$ 可对角化」直接当成「$r(3E-A)=0$」，忘记二重根要减 $2$。",
+          "算完秩不回头核对是否与特征值条件同时成立。"
+        ],
+        "source": "第四章课件 第 96-100 页"
+      },
+      {
+        "id": "la-pitfall-necessity-not-sufficient",
+        "type": "pitfall",
+        "label": "易错 4.3.10",
+        "title": "必要条件不能当充分条件",
+        "statement": [
+          "「特征多项式相同」「秩相同」「迹相同」「行列式相同」都**不是**相似或可对角化的充分条件。",
+          "反例仍是 $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 与 $E$：所有必要条件全相同，但 $A$ 不可对角化（只有一维特征子空间）。"
+        ],
+        "conditions": [
+          "判断相似或可对角化时，只能用：$n$ 个线性无关特征向量；或几何重数 = 代数重数。"
+        ],
+        "conclusion": [
+          "看到「必要条件全满足」不等于「相似」，一定还要验几何重数。"
+        ],
+        "derivation": [
+          "必要条件来自相似变换的不变量；充分性需要「特征子空间维数够」，这是不变量无法保证的。"
+        ],
+        "pitfalls": [
+          "在证明题里用必要条件当充分条件，会写出看似完整但逻辑断裂的证明。"
+        ],
+        "source": "第四章课件 第 87 页"
+      }
+    ]
+  },
+  {
+    "number": "4.4",
+    "title": "化零多项式与最小多项式",
+    "lead": "哈密尔顿-凯莱定理给出第一个化零多项式，最小多项式把它压到最低次；最小多项式是否有重根，正好判定能不能对角化。",
+    "map": [
+      "哈密尔顿-凯莱",
+      "化零多项式",
+      "最小多项式",
+      "四条性质",
+      "因式形式",
+      "准对角 lcm",
+      "无重根判据",
+      "降次计算"
+    ],
+    "entries": [
+      {
+        "id": "la-thm-hamilton-cayley",
+        "type": "theorem",
+        "label": "定理 4.4.1",
+        "title": "哈密尔顿-凯莱定理",
+        "statement": [
+          "设 $A$ 为 $n$ 阶方阵，$c(\\lambda)=|\\lambda E-A|$ 为它的特征多项式，则",
+          "$$c(A)=O,$$",
+          "即每个方阵都满足自己的特征方程。"
+        ],
+        "conditions": [
+          "$c(A)$ 指把多项式中的 $\\lambda$ 换成 $A$、常数项乘 $E$ 得到的矩阵多项式。"
+        ],
+        "conclusion": [
+          "任何 $n$ 阶方阵的幂都可以降到 $n-1$ 次以下：$A^{n}$ 可由 $E,A,\\dots,A^{n-1}$ 线性表示。",
+          "这是 4.4 全部讨论的起点，也是算 $A^{100}$ 一类题目的理论依据。"
+        ],
+        "derivation": [
+          "设 $B(\\lambda)$ 为 $\\lambda E-A$ 的伴随矩阵，则 $B(\\lambda)(\\lambda E-A)=c(\\lambda)E$。",
+          "把 $B(\\lambda)$ 按 $\\lambda$ 的幂写成 $B_{0}\\lambda^{n-1}+\\dots+B_{n-1}$，比较两边 $\\lambda$ 各次幂的系数得一串矩阵等式；把它们分别右乘 $A$ 的相应幂并相加，两端大部分项互相抵消，剩下 $c(A)=O$。"
+        ],
+        "pitfalls": [
+          "以为 $c(A)=O$ 意味着 $c(\\lambda)$ 是最小化零多项式——不一定，最小多项式可能次数更低。"
+        ],
+        "source": "第四章课件 第 106-110 页"
+      },
+      {
+        "id": "la-def-annihilating-poly",
+        "type": "definition",
+        "label": "定义 4.4.2",
+        "title": "化零多项式",
+        "statement": [
+          "设 $f(x)$ 是多项式，若 $f(A)=O$，则称 $f(x)$ 为矩阵 $A$ 的化零多项式。"
+        ],
+        "conditions": [
+          "零多项式不算化零多项式的讨论对象（恒为零，没有信息量）。",
+          "由哈密尔顿-凯莱定理，特征多项式 $c(\\lambda)$ 一定是一个化零多项式。"
+        ],
+        "conclusion": [
+          "化零多项式一定存在，因此「次数最低的化零多项式」也有意义（定义 4.4.3）。"
+        ],
+        "derivation": [
+          "任何方阵都满足自己的特征方程，故 $c(A)=O$，化零多项式非空。"
+        ],
+        "pitfalls": [
+          "把「$f(\\lambda)$ 是特征值的根」与「$f(A)=O$」混为一谈；后者强得多。"
+        ],
+        "source": "第四章课件 第 112-113 页"
+      },
+      {
+        "id": "la-def-minimal-poly",
+        "type": "definition",
+        "label": "定义 4.4.3",
+        "title": "最小多项式",
+        "statement": [
+          "$A$ 的次数最低的、首项系数为 $1$ 的化零多项式，称为 $A$ 的**最小多项式**，记作 $m_{A}(\\lambda)$。"
+        ],
+        "conditions": [
+          "首项系数规定为 $1$，否则同乘常数会有无穷多个。「次数最低」优先于其他条件。"
+        ],
+        "conclusion": [
+          "$\\deg m_{A}\\le n$，且 $m_{A}$ 整除 $c$（定理 4.4.4）。",
+          "最小多项式是「最省」的化零多项式，用它做带余除法算 $f(A)$ 次数最低。"
+        ],
+        "derivation": [
+          "化零多项式集合非空（$c$ 属于它），取其中次数最低且首一者即可。"
+        ],
+        "pitfalls": [
+          "忘记「首一」限定，导致写出 $2m_{A}$ 这样的非标准形式。"
+        ],
+        "source": "第四章课件 第 118-119 页"
+      },
+      {
+        "id": "la-thm-minimal-properties",
+        "type": "theorem",
+        "label": "定理 4.4.4",
+        "title": "最小多项式的四条基本性质",
+        "statement": [
+          "(1) $m_{A}(\\lambda)$ 整除 $A$ 的任一化零多项式（特别地 $m_{A}\\mid c$）；",
+          "(2) 最小多项式唯一；",
+          "(3) $m_{A}(\\lambda_{0})=0\\iff c(\\lambda_{0})=0$，即 $m_{A}$ 与 $c$ 的根集相同；",
+          "(4) 若 $A\\sim B$，则 $m_{A}(\\lambda)=m_{B}(\\lambda)$。"
+        ],
+        "conditions": [
+          "(3) 说明最小多项式的根恰好是 $A$ 的全部特征值（重数可能不同）。"
+        ],
+        "conclusion": [
+          "$m_{A}$ 与 $c$ 只差每个因子的指数：根相同，指数可能更小。",
+          "最小多项式也是相似不变量，可与特征多项式一起作为「不相似」的判据。"
+        ],
+        "derivation": [
+          "(1) 用带余除法 $f=q m_{A}+r$，代入 $A$ 得 $r(A)=O$；若 $r\\neq 0$ 则与最小性矛盾，故 $r=0$。",
+          "(3) 若 $m_{A}(\\lambda_{0})=0$，取属于 $\\lambda_{0}$ 的特征向量代入得 $\\lambda_{0}$ 是特征值；反之 4.2 推论 4.2.9 说明化零多项式的根包含全部特征值。"
+        ],
+        "pitfalls": [
+          "由 $m_{A}\\mid c$ 反推 «$m_{A}=c$»——一般不对，$m_{A}$ 可能真的小于 $c$。"
+        ],
+        "source": "第四章课件 第 122-130 页"
+      },
+      {
+        "id": "la-formula-minimal-form",
+        "type": "formula",
+        "label": "公式 4.4.5",
+        "title": "最小多项式的因式形式",
+        "statement": [
+          "若 $c(\\lambda)=(\\lambda-\\lambda_{1})^{k_{1}}(\\lambda-\\lambda_{2})^{k_{2}}\\cdots(\\lambda-\\lambda_{s})^{k_{s}}$，则",
+          "$$m_{A}(\\lambda)=(\\lambda-\\lambda_{1})^{l_{1}}(\\lambda-\\lambda_{2})^{l_{2}}\\cdots(\\lambda-\\lambda_{s})^{l_{s}},\\qquad 1\\le l_{i}\\le k_{i}.$$"
+        ],
+        "conditions": [
+          "$\\lambda_{i}$ 互异，$k_{i}$ 为代数重数，$l_{i}$ 由矩阵结构决定。"
+        ],
+        "conclusion": [
+          "求最小多项式 = 求每个 $l_{i}$：从 $1$ 开始往上试，找到使 $(A-\\lambda_{i}E)^{l_{i}}$ 在对应块上为零的最小指数。",
+          "当所有 $l_{i}=1$ 时 $m_{A}$ 无重根（4.6 的判据）。"
+        ],
+        "derivation": [
+          "由定理 4.4.4(1)(3)：$m_{A}$ 的根集与 $c$ 相同、且整除 $c$，故指数只能介于 $1$ 与 $k_{i}$。"
+        ],
+        "pitfalls": [
+          "把 $l_{i}$ 直接写成 $k_{i}$（只有当 $m_{A}=c$ 时才成立）。"
+        ],
+        "source": "第四章课件 第 128-130 页"
+      },
+      {
+        "id": "la-thm-block-lcm",
+        "type": "theorem",
+        "label": "定理 4.4.6",
+        "title": "准对角矩阵的最小多项式",
+        "statement": [
+          "若 $A=\\operatorname{diag}(A_{1},A_{2},\\dots,A_{t})$ 为准对角矩阵，则",
+          "$$m_{A}(\\lambda)=\\left[m_{A_{1}}(\\lambda),m_{A_{2}}(\\lambda),\\dots,m_{A_{t}}(\\lambda)\\right],$$",
+          "其中 $[\\cdot,\\cdot]$ 表示最小公倍式。"
+        ],
+        "conditions": [
+          "各 $A_{i}$ 为方阵，$A$ 是它们的分块对角拼接。"
+        ],
+        "conclusion": [
+          "分块越多，最小多项式往往越「小」：例如 $\\operatorname{diag}(J_{2}(a),J_{2}(a))$ 的 $m_{A}=(\\lambda-a)^{2}$，而 $c=(\\lambda-a)^{4}$。",
+          "若各块的最小多项式两两互素，则 $m_{A}$ 就是它们的乘积。"
+        ],
+        "derivation": [
+          "化零要求每个块都被化零，故 $m_{A}$ 必须是所有 $m_{A_{i}}$ 的公倍式，取最小公倍式即最小。"
+        ],
+        "pitfalls": [
+          "把最小公倍式写成乘积：有公共因子时乘积会偏大。"
+        ],
+        "source": "第四章课件 第 131-137 页"
+      },
+      {
+        "id": "la-thm-diagonalizable-squarefree",
+        "type": "theorem",
+        "label": "定理 4.4.7",
+        "title": "可对角化的最小多项式判据（无重根）",
+        "statement": [
+          "$n$ 阶复矩阵 $A$ 可相似对角化 $\\iff m_{A}(\\lambda)$ 没有重根，",
+          "即 $m_{A}(\\lambda)=(\\lambda-\\lambda_{1})(\\lambda-\\lambda_{2})\\cdots(\\lambda-\\lambda_{s})$，其中 $\\lambda_{1},\\dots,\\lambda_{s}$ 互异。"
+        ],
+        "conditions": [
+          "$A$ 为复矩阵（复特征值情形同样适用）。"
+        ],
+        "conclusion": [
+          "这是判断可对角化最省力的判据：只要能猜出（或算出）最小多项式，看有没有重根即可。",
+          "例：$A^{2}=A$ ⇒ $m_{A}\\mid\\lambda^{2}-\\lambda=\\lambda(\\lambda-1)$ 无重根 ⇒ $A$ 可对角化。"
+        ],
+        "derivation": [
+          "若 $m_{A}$ 有重根，考查幂零部分 $(A-\\lambda_{i}E)$ 的零空间维数，会小于代数重数，导致几何重数 $<$ 代数重数。",
+          "反之若可对角化，$A$ 的特征子空间之和为全空间，则 $\\prod(\\lambda-\\lambda_{i})$ 已能化零 $A$，故 $m_{A}$ 就是它，无重根。"
+        ],
+        "pitfalls": [
+          "判据要求「没有重根」，不是「次数等于 1」；$m_{A}$ 可以有几个互异的一次因子相乘。"
+        ],
+        "source": "第四章课件 第 161-165 页"
+      },
+      {
+        "id": "la-method-compute-fa",
+        "type": "method",
+        "label": "方法 4.4.8",
+        "title": "用带余除法降次计算 $f(A)$",
+        "statement": [
+          "设 $m_{A}(\\lambda)$ 的次数为 $t$，对 $f(\\lambda)$ 作带余除法",
+          "$$f(\\lambda)=q(\\lambda)m_{A}(\\lambda)+r(\\lambda),\\qquad \\deg r<t,$$",
+          "则 $f(A)=r(A)$。"
+        ],
+        "conditions": [
+          "$m_{A}$ 必须是最小多项式（或任一化零多项式，但最小多项式次数最低、最省）。"
+        ],
+        "conclusion": [
+          "高次幂、矩阵多项式都化成「次数 $<t$ 的多项式在 $A$ 处取值」，再乘加即可。",
+          "用 $m_{A}$ 比用 $c(\\lambda)$ 更省：$t\\le n$，余式次数更低。"
+        ],
+        "derivation": [
+          "$m_{A}(A)=O$ ⇒ $q(A)m_{A}(A)=O$ ⇒ $f(A)=r(A)$。"
+        ],
+        "pitfalls": [
+          "余式次数必须严格小于 $t$，写错次数会导致待定系数个数不对。",
+          "代入 $A$ 时忘记把常数项乘以 $E$。"
+        ],
+        "source": "第四章课件 第 146-150 页"
+      },
+      {
+        "id": "la-example-a100",
+        "type": "example",
+        "label": "例 4.4.9",
+        "title": "$A^{100}$ 的降次计算",
+        "statement": [
+          "设 $A=\\begin{pmatrix}1&-2&-2\\\\1&0&-3\\\\1&-1&-2\\end{pmatrix}$，则",
+          "$$c(\\lambda)=|\\lambda E-A|=\\lambda^{3}+\\lambda^{2}-\\lambda-1=(\\lambda-1)(\\lambda+1)^{2}.$$",
+          "设 $\\lambda^{100}=q(\\lambda)c(\\lambda)+a\\lambda^{2}+b\\lambda+c$，代入 $\\lambda=1$ 得 $a+b+c=1$，代入 $\\lambda=-1$ 得 $a-b+c=1$，求导后代入 $\\lambda=-1$ 得 $-100=-2a+b$，解得 $a=50,\\ b=0,\\ c=-49$，故",
+          "$$A^{100}=50A^{2}-49E.$$"
+        ],
+        "conditions": [
+          "$c(\\lambda)$（或最小多项式）已知；$A$ 的具体元素用于最后代入。"
+        ],
+        "conclusion": [
+          "$A^{100}$ 化成 $A^{2}$ 与 $E$ 的组合，避免了一百次矩阵乘法。"
+        ],
+        "derivation": [
+          "先算 $A^{2}$ 及各次幂验证 $c(A)=O$；再用带余除法把 $\\lambda^{100}$ 化为二次余式。",
+          "重根 $-1$ 处需要额外的导数条件（$λ^{100}$ 与余式的一阶导数在 $-1$ 处相等）。"
+        ],
+        "pitfalls": [
+          "重根处只代值不代入导数条件，会少一个方程、解不出三个系数。"
+        ],
+        "source": "第四章课件 第 155-160 页"
+      },
+      {
+        "id": "la-example-idempotent",
+        "type": "example",
+        "label": "例 4.4.10",
+        "title": "幂等矩阵可对角化",
+        "statement": [
+          "若 $A^{2}=A$，则 $A$ 可相似对角化；进一步 $A\\sim\\operatorname{diag}(E_{r},O)$，其中 $r=r(A)$。"
+        ],
+        "conditions": [
+          "$A$ 为方阵，$A^{2}=A$（幂等）。"
+        ],
+        "conclusion": [
+          "幂等矩阵的特征值只能是 $0$ 或 $1$，且可对角化。",
+          "配合「同秩 + 可对角化 ⇒ 相似」，可由 $r(A)=r(A^{2})$ 判定幂等矩阵与 $\\operatorname{diag}(E_{r},O)$ 相似。"
+        ],
+        "derivation": [
+          "$A^{2}-A=O$ ⇒ $m_{A}\\mid\\lambda(\\lambda-1)$ 无重根 ⇒ 可对角化；对角元只能是 $0,1$，$1$ 的个数为 $r(A)$。"
+        ],
+        "pitfalls": [
+          "由 $A^{2}=A$ 直接写 $A=E$ 或 $A=O$，忽略了中间情形 $\\operatorname{diag}(E_{r},O)$。"
+        ],
+        "source": "第四章课件 第 151-154 页"
+      },
+      {
+        "id": "la-example-matrix-equation",
+        "type": "example",
+        "label": "例 4.4.11",
+        "title": "矩阵方程 $X^{2}-5X+6E=O$",
+        "statement": [
+          "解矩阵方程 $X^{2}-5X+6E=O$：",
+          "$$X^{2}-5X+6E=(X-2E)(X-3E)=O.$$",
+          "因 $f(\\lambda)=\\lambda^{2}-5\\lambda+6=(\\lambda-2)(\\lambda-3)$ 无重根，故 $X$ 可对角化，",
+          "$$X=A\\operatorname{diag}(2,\\dots,2,3,\\dots,3)A^{-1}$$",
+          "（$2$ 与 $3$ 的个数任取，$A$ 为任意可逆矩阵）。"
+        ],
+        "conditions": [
+          "方程右端为零矩阵；$X$ 为与 $E$ 同阶方阵。"
+        ],
+        "conclusion": [
+          "矩阵方程的解可以用「可对角化 + 对角元是多项式的根」成套写出。",
+          "与数量方程不同，矩阵方程的解有无穷多个（因为 $A$ 任意、重数任意）。"
+        ],
+        "derivation": [
+          "$f(X)=O$ ⇒ $m_{X}\\mid f$ 无重根 ⇒ $X$ 可对角化，且对角元都是 $f$ 的根（$2$ 或 $3$）。"
+        ],
+        "pitfalls": [
+          "把矩阵方程当数量方程解出 $X=2$ 或 $X=3$，漏掉 $X$ 与 $E$ 同阶的矩阵解。",
+          "$X$ 与 $E$ 不一定交换，不能用因式分解直接约去 $(X-2E)$ 或 $(X-3E)$。"
+        ],
+        "source": "第四章课件 第 143-145 页"
+      }
+    ]
+  },
+  {
+    "number": "4.5",
+    "title": "若尔当标准形",
+    "lead": "不能对角化时，用若尔当块把矩阵拆到最细，得到不计块次序唯一的若尔当标准形，并给出块个数的秩公式。",
+    "map": [
+      "若尔当块",
+      "若尔当形",
+      "幂零矩阵",
+      "存在性",
+      "唯一性与块个数",
+      "相似判据"
+    ],
+    "entries": [
+      {
+        "id": "la-def-jordan-block",
+        "type": "definition",
+        "label": "定义 4.5.1",
+        "title": "若尔当块",
+        "statement": [
+          "$k$ 阶矩阵",
+          "$$J_{k}(a)=\\begin{pmatrix}a&1&0&\\cdots&0\\\\0&a&1&\\cdots&0\\\\\\vdots&&\\ddots&\\ddots&\\vdots\\\\0&\\cdots&0&a&1\\\\0&\\cdots&0&0&a\\end{pmatrix}$$",
+          "称为 $k$ 阶若尔当块：主对角线全为 $a$，上次对角线全为 $1$，其余为 $0$。"
+        ],
+        "conditions": [
+          "$k\\ge 1$；$k=1$ 时 $J_{1}(a)=(a)$，就是一阶矩阵。"
+        ],
+        "conclusion": [
+          "$J_{k}(a)=aE+J_{k}(0)$，其中 $J_{k}(0)$ 是幂零块。",
+          "换个写法（把 $1$ 放到次对角线）得到的矩阵与 $J_{k}(a)$ 互为转置，两者相似，不影响标准形理论。"
+        ],
+        "derivation": [
+          "从「不可对角化的最小单元」抽象出来：只有一个特征值 $a$、几何重数为 $1$ 的 $k$ 阶矩阵。"
+        ],
+        "pitfalls": [
+          "把 $1$ 放到主对角线以外的错误位置（如第一行第一列以外的角落）。",
+          "以为若尔当块一定可对角化——只有 $k=1$ 时才是对角阵。"
+        ],
+        "source": "第四章课件 第 163、179 页"
+      },
+      {
+        "id": "la-def-jordan-form",
+        "type": "definition",
+        "label": "定义 4.5.2",
+        "title": "若尔当形矩阵",
+        "statement": [
+          "由若干若尔当块组成的分块对角矩阵",
+          "$$J=\\operatorname{diag}(J_{k_{1}}(a_{1}),J_{k_{2}}(a_{2}),\\dots,J_{k_{t}}(a_{t}))$$",
+          "称为若尔当形矩阵。若 $A\\sim J$，称 $J$ 为 $A$ 的若尔当标准形。"
+        ],
+        "conditions": [
+          "各块可以有不同的阶数 $k_{i}$ 与不同的对角元 $a_{i}$。"
+        ],
+        "conclusion": [
+          "对角阵是「所有块都为一阶」的若尔当形，所以若尔当标准形是可对角化的推广。",
+          "块的次序不计：调换块的位置得到的矩阵与原矩阵相似。"
+        ],
+        "derivation": [
+          "把「不能对角化」的矩阵拆成尽可能小的不可分块，再拼成分块对角阵。"
+        ],
+        "pitfalls": [
+          "忘记「不计块次序」：判两个若尔当形是否相同时不能因次序不同就判不同。"
+        ],
+        "source": "第四章课件 第 179 页"
+      },
+      {
+        "id": "la-def-nilpotent",
+        "type": "definition",
+        "label": "定义 4.5.3",
+        "title": "幂零矩阵与幂零指数",
+        "statement": [
+          "若存在正整数 $k$ 使 $A^{k}=O$，称 $A$ 为幂零矩阵；使 $A^{k}=O$ 成立的最小正整数 $k$ 称为 $A$ 的幂零指数。",
+          "$k$ 阶块 $J_{k}(0)$ 是幂零矩阵，幂零指数恰为 $k$。"
+        ],
+        "conditions": [
+          "只对方阵定义；$A^{k}=O$ 对某个 $k$ 成立即可，不要求对所有 $k$。"
+        ],
+        "conclusion": [
+          "复矩阵幂零 $\\iff$ 特征值全为 $0$（若尔当块都是 $J_{k}(0)$，都幂零，拼接后仍幂零）。",
+          "幂零指数等于最大若尔当块的阶数。"
+        ],
+        "derivation": [
+          "$J_{k}(0)$ 每平方一次，非零对角线条数减少一条：$J_{k}(0)^{k}=O$，而 $J_{k}(0)^{k-1}\\neq O$。"
+        ],
+        "pitfalls": [
+          "把幂零指数误算成块的个数或「阶数 $-1$」。"
+        ],
+        "source": "第四章课件 第 170-173 页"
+      },
+      {
+        "id": "la-thm-jordan-existence",
+        "type": "theorem",
+        "label": "定理 4.5.4",
+        "title": "若尔当标准形的存在性",
+        "statement": [
+          "任意 $n$ 阶复矩阵 $A$ 都相似于一个若尔当形矩阵，即存在可逆 $P$ 使 $P^{-1}AP=J$。"
+        ],
+        "conditions": [
+          "$A$ 为复矩阵（实矩阵在复数域上同样成立，只是可能要用复特征值）。"
+        ],
+        "conclusion": [
+          "若尔当标准形是「相似分类」的最终答案：每个矩阵都相似于唯一的若尔当形（不计块次序）。",
+          "可对角化的矩阵，其若尔当块全是一阶的。"
+        ],
+        "derivation": [
+          "对特征值逐个考察 $A-\\lambda E$ 的幂零部分，把它拆成若干循环子空间，每个循环子空间对应一个若尔当块。"
+        ],
+        "pitfalls": [
+          "以为存在性意味着只需写出块，不必算 $P$；实际题目常要求相似变换矩阵。"
+        ],
+        "source": "第四章课件 第 174 页"
+      },
+      {
+        "id": "la-thm-jordan-unique",
+        "type": "theorem",
+        "label": "定理 4.5.5",
+        "title": "唯一性与若尔当块的个数公式",
+        "statement": [
+          "若尔当标准形在不计块次序的意义下唯一。",
+          "属于特征值 $\\lambda_{0}$ 的 $k$ 阶若尔当块的个数为",
+          "$$N_{k}(\\lambda_{0})=r(B^{k-1})-2r(B^{k})+r(B^{k+1}),\\qquad B=A-\\lambda_{0}E,\\ B^{0}=E.$$"
+        ],
+        "conditions": [
+          "$B=A-\\lambda_{0}E$；规定 $B^{0}=E$；$k\\ge 1$。"
+        ],
+        "conclusion": [
+          "只要算出各次幂的秩，块的阶数分布就唯一确定。",
+          "$N_{1}(\\lambda_{0})=\\dim V_{\\lambda_{0}}=n-r(B)$，即一阶块的个数就是几何重数。"
+        ],
+        "derivation": [
+          "把 $A$ 限制在属于 $\\lambda_{0}$ 的广义特征子空间上，$B$ 成为幂零矩阵；幂零矩阵的秩满足「每乘一次 $B$ 至少掉一个单位的块」关系，两次差分即得 $k$ 阶块的个数。"
+        ],
+        "pitfalls": [
+          "公式里的秩是 $B^{k-1},B^{k},B^{k+1}$ 三个，少算一个就得不到唯一结果。",
+          "把 $B^{0}$ 当成零矩阵（正确的是单位矩阵 $E$）。"
+        ],
+        "source": "第四章课件 第 189 页"
+      },
+      {
+        "id": "la-thm-jordan-similar",
+        "type": "theorem",
+        "label": "定理 4.5.6",
+        "title": "相似的最终判据",
+        "statement": [
+          "$A\\sim B\\iff A$ 与 $B$ 的若尔当标准形相同（不计块的次序）。"
+        ],
+        "conditions": [
+          "$A,B$ 为同阶复矩阵。"
+        ],
+        "conclusion": [
+          "这是相似问题的完整答案：特征多项式、秩、迹只是必要条件，若尔当形才是充分且必要的。",
+          "实际判断只需比较两件事：各特征值的块数与各块的阶数。"
+        ],
+        "derivation": [
+          "存在性给出 $A\\sim J_{A}$、$B\\sim J_{B}$；由相似传递性与唯一性即得。"
+        ],
+        "pitfalls": [
+          "只比特征多项式或秩就判定相似；必须比若尔当形的完整块结构。"
+        ],
+        "source": "第四章课件 第 191 页"
+      },
+      {
+        "id": "la-method-jordan-compute",
+        "type": "method",
+        "label": "方法 4.5.7",
+        "title": "求若尔当标准形的流程",
+        "statement": [
+          "第一步：求特征值 $\\lambda_{1},\\dots,\\lambda_{s}$ 及各自的代数重数；",
+          "第二步：对每个特征值算 $r(A-\\lambda_{i}E)$，得到一阶块个数 $n-r(A-\\lambda_{i}E)$；",
+          "第三步：继续算 $r((A-\\lambda_{i}E)^{2}),\\ r((A-\\lambda_{i}E)^{3}),\\dots$，用个数公式定出各阶块的个数；",
+          "第四步：按块数与阶数写出 $J$（块次序任取）。"
+        ],
+        "conditions": [
+          "计算量取决于最大块的阶数；代数重数之和应等于 $n$。"
+        ],
+        "conclusion": [
+          "若所有一阶块个数之和等于 $n$，则 $A$ 可对角化，$J$ 就是对角阵。"
+        ],
+        "derivation": [
+          "个数公式只是「秩的差分」，所以关键步骤是把各次幂的秩算准。"
+        ],
+        "pitfalls": [
+          "只算一阶块个数就写 $J$：二阶及以上的块还没定出来。"
+        ],
+        "source": "第四章课件 第 183-190 页"
+      },
+      {
+        "id": "la-example-jordan-two-blocks",
+        "type": "example",
+        "label": "例 4.5.8",
+        "title": "$J_{1}(a)\\oplus J_{2}(a)$ 的典型例子",
+        "statement": [
+          "设 $A=\\begin{pmatrix}a&0&2\\\\0&a&3\\\\0&0&a\\end{pmatrix}$，$c(\\lambda)=(\\lambda-a)^{3}$。计算得",
+          "$$A\\sim J=\\operatorname{diag}(J_{1}(a),J_{2}(a)).$$"
+        ],
+        "conditions": [
+          "$a$ 为任意常数；$A$ 为上三角、对角元全为 $a$，但含非零非对角元。"
+        ],
+        "conclusion": [
+          "尽管特征值只有 $a$ 且 $A$ 有三重特征值，$A$ 仍不可对角化（若 $A$ 可对角化就只能是 $aE$，而 $A\\neq aE$）。",
+          "其若尔当形由一个一阶块和一个二阶块组成，而不是三个一阶块。"
+        ],
+        "derivation": [
+          "$A-aE=\\begin{pmatrix}0&0&2\\\\0&0&3\\\\0&0&0\\end{pmatrix}$，$r(A-aE)=1$，故一阶块个数为 $3-1=2$。",
+          "再用个数公式确认二阶块 $N_{2}=r(B)-2r(B^{2})+r(B^{3})=1-0+0=1$，合计 $1+2=3$ 阶，与 $n$ 一致。"
+        ],
+        "pitfalls": [
+          "看到「$(\\lambda-a)^{3}$」就认为是三个一阶块，忽略非零非对角元的影响。"
+        ],
+        "source": "第四章课件 第 191-192 页"
+      },
+      {
+        "id": "la-example-jordan-parameter",
+        "type": "example",
+        "label": "例 4.5.9",
+        "title": "含参三阶矩阵的若尔当形讨论",
+        "statement": [
+          "设 $A=\\begin{pmatrix}1-a&a&0\\\\-a&1+a&b\\\\0&0&1\\end{pmatrix}$，特征值为 $1$（三重），若要尔当形为 $E$ 则 $a=b=0$。",
+          "若 $a=1,\\ b=2$，算出 $r(A-E)=2$，此时 $A\\sim J_{3}(1)$（一个三阶块）。"
+        ],
+        "conditions": [
+          "三阶矩阵、特征值 $1$ 三重，只可能有三种若尔当形：$J_{1}\\oplus J_{1}\\oplus J_{1}=E$、$J_{2}\\oplus J_{1}$、$J_{3}$。"
+        ],
+        "conclusion": [
+          "三种情形分别由 $r(A-E)=0,\\ 1,\\ 2$ 区分，这是三阶题的固定套路。",
+          "「若尔当形为 $E$」等价于 $A=E$（因 $A\\sim E\\Rightarrow A=E$），由此解出参数。"
+        ],
+        "derivation": [
+          "$N_{1}=n-r(A-E)$：$r=0$ 得 $3$ 个一阶块；$r=1$ 得 $2$ 个（$J_{2}\\oplus J_{1}$）；$r=2$ 得 $1$ 个（$J_{3}$）。"
+        ],
+        "pitfalls": [
+          "把 $r(A-E)=2$ 解释成「两个二阶块」，忽略阶数要相加等于 $n=3$。"
+        ],
+        "source": "第四章课件 第 181-182 页"
+      }
+    ]
+  },
+  {
+    "number": "4.6",
+    "title": "实对称矩阵的相似对角化",
+    "lead": "实对称矩阵是最好的一类矩阵：特征值全实、不同特征值的特征向量正交，因此一定可以用正交矩阵对角化。",
+    "map": [
+      "实特征值",
+      "正交特征向量",
+      "正交对角化",
+      "四步流程",
+      "典型例题"
+    ],
+    "entries": [
+      {
+        "id": "la-prop-symmetric-real-eigen",
+        "type": "property",
+        "label": "性质 4.6.1",
+        "title": "实对称矩阵的特征值全为实数",
+        "statement": [
+          "设 $A$ 为 $n$ 阶实对称矩阵，则 $A$ 的特征值全为实数。"
+        ],
+        "conditions": [
+          "$A$ 必须是实矩阵且对称（$A^{T}=A$）。"
+        ],
+        "conclusion": [
+          "这保证了研究实对称矩阵时不必进入复数域，特征向量也可取实向量。",
+          "由「特征值全为实数」+「可正交对角化」，实对称矩阵是一类「最好」的矩阵。"
+        ],
+        "derivation": [
+          "设 $A\\xi=\\lambda\\xi$，$\\xi\\neq 0$，则 $\\bar{\\xi}^{T}A\\xi=\\lambda\\bar{\\xi}^{T}\\xi$。",
+          "左端 $=\\overline{\\xi^{T}A^{T}\\xi}=\\overline{(A\\xi)^{T}\\xi}$ 为实数（对称性用在此处），右端 $\\bar{\\xi}^{T}\\xi>0$ 也为实数，故 $\\lambda$ 为实数。"
+        ],
+        "pitfalls": [
+          "忽略「实对称」前提，把结论套到一般实矩阵（如旋转矩阵，特征值为复数）。"
+        ],
+        "source": "第四章课件 第 195 页"
+      },
+      {
+        "id": "la-prop-symmetric-orthogonal",
+        "type": "property",
+        "label": "性质 4.6.2",
+        "title": "实对称矩阵不同特征值的特征向量正交",
+        "statement": [
+          "设 $A$ 为实对称矩阵，$\\lambda_{1}\\neq\\lambda_{2}$，$A\\xi_{1}=\\lambda_{1}\\xi_{1}$，$A\\xi_{2}=\\lambda_{2}\\xi_{2}$，则 $\\langle\\xi_{1},\\xi_{2}\\rangle=0$。"
+        ],
+        "conditions": [
+          "必须实对称；两个特征值必须不同。"
+        ],
+        "conclusion": [
+          "不同特征值对应的特征向量自动正交，不需要再做 Schmidt 正交化。",
+          "同一特征值内部的向量不保证正交，仍要自己正交化（见例 4.6.5）。"
+        ],
+        "derivation": [
+          "$\\lambda_{2}\\langle\\xi_{1},\\xi_{2}\\rangle=\\langle\\xi_{1},A\\xi_{2}\\rangle=\\langle A\\xi_{1},\\xi_{2}\\rangle=\\lambda_{1}\\langle\\xi_{1},\\xi_{2}\\rangle$。",
+          "移项得 $(\\lambda_{1}-\\lambda_{2})\\langle\\xi_{1},\\xi_{2}\\rangle=0$，由 $\\lambda_{1}\\neq\\lambda_{2}$ 得内积为 $0$。"
+        ],
+        "pitfalls": [
+          "把「不同特征值正交」误用成「所有特征向量都正交」；一般矩阵不同特征值的特征向量只是线性无关。"
+        ],
+        "source": "第四章课件 第 197-198 页"
+      },
+      {
+        "id": "la-thm-symmetric-orthogonal-diagonal",
+        "type": "theorem",
+        "label": "定理 4.6.3",
+        "title": "实对称矩阵可正交对角化",
+        "statement": [
+          "设 $A$ 为 $n$ 阶实对称矩阵，则存在正交矩阵 $Q$，使",
+          "$$Q^{-1}AQ=Q^{T}AQ=\\Lambda=\\operatorname{diag}(\\lambda_{1},\\dots,\\lambda_{n}),$$",
+          "其中 $\\lambda_{i}$ 是 $A$ 的（实）特征值。"
+        ],
+        "conditions": [
+          "$A$ 实对称；$Q$ 必须是正交矩阵（$Q^{T}Q=E$），不只是可逆。"
+        ],
+        "conclusion": [
+          "这是本章最强的结论：实对称矩阵一定可正交对角化，且特征值全实、特征向量可选取为正交单位组。",
+          "于是实对称矩阵与对角阵在正交相似意义下等价，这是第五章二次型标准化的基础。"
+        ],
+        "derivation": [
+          "由性质 4.6.1 与 4.6.2，每个特征子空间取标准正交基，再拼接即为 $\\mathbb{R}^{n}$ 的标准正交基；以之为列得正交阵 $Q$。"
+        ],
+        "pitfalls": [
+          "把「$Q^{-1}AQ=\\Lambda$」中的 $Q$ 写成任意可逆矩阵；定理要求的是正交阵，此时 $Q^{-1}=Q^{T}$。"
+        ],
+        "source": "第四章课件 第 199 页"
+      },
+      {
+        "id": "la-method-orthogonal-diagonalize",
+        "type": "method",
+        "label": "方法 4.6.4",
+        "title": "正交对角化的四步",
+        "statement": [
+          "第一步：解 $|\\lambda E-A|=0$，求出全部实特征值；",
+          "第二步：对每个特征值解 $(\\lambda E-A)x=0$，取基础解系；",
+          "第三步：在**同一特征值内部**做 Schmidt 正交化（不同特征值之间已自动正交）；",
+          "第四步：全部单位化，按列排成 $Q$，写出 $\\Lambda$（对角元顺序与 $Q$ 的列序一致）。"
+        ],
+        "conditions": [
+          "$A$ 必须是实对称矩阵；否则第二步得到的向量未必能张满全空间。"
+        ],
+        "conclusion": [
+          "做完后必须验证 $Q^{T}Q=E$ 与 $Q^{T}AQ=\\Lambda$，这是两道自检。"
+        ],
+        "derivation": [
+          "由性质 4.6.2（跨特征值正交）与 Schmidt 正交化（特征值内部正交）拼出标准正交基。"
+        ],
+        "pitfalls": [
+          "只在其中一个特征值内部正交化，另一组不管；或先单位化再正交化（顺序错）。"
+        ],
+        "source": "第四章课件 第 200-205 页"
+      },
+      {
+        "id": "la-example-symmetric-3x3",
+        "type": "example",
+        "label": "例 4.6.5",
+        "title": "三阶实对称矩阵的正交对角化",
+        "statement": [
+          "设 $A=\\begin{pmatrix}1&2&2\\\\2&1&2\\\\2&2&1\\end{pmatrix}$，则 $\\lambda_{1}=5$，$\\lambda_{2}=\\lambda_{3}=-1$。",
+          "$\\lambda=5$ 时 $\\xi_{1}=(1,1,1)^{T}$；$\\lambda=-1$ 时 $\\xi_{2}=(-1,1,0)^{T}$，$\\xi_{3}=(-1,0,1)^{T}$，二者不正交。",
+          "Schmidt：$p_{2}=\\xi_{2}$，$p_{3}=\\xi_{3}-\\frac{\\langle\\xi_{3},p_{2}\\rangle}{\\langle p_{2},p_{2}\\rangle}p_{2}=\\left(-\\frac12,-\\frac12,1\\right)^{T}$。",
+          "单位化：$q_{1}=\\frac{1}{\\sqrt3}(1,1,1)^{T}$，$q_{2}=\\frac{1}{\\sqrt2}(-1,1,0)^{T}$，$q_{3}=\\frac{1}{\\sqrt6}(-1,-1,2)^{T}$，$Q=(q_{1},q_{2},q_{3})$ 满足 $Q^{T}AQ=\\operatorname{diag}(5,-1,-1)$。"
+        ],
+        "conditions": [
+          "$A$ 实对称；二重特征值 $-1$ 内部必须正交化。"
+        ],
+        "conclusion": [
+          "跨特征值自动正交（$\\langle\\xi_{1},\\xi_{2}\\rangle=0$），只有同特征值的部分需要 Schmidt。"
+        ],
+        "derivation": [
+          "$|\\lambda E-A|=(\\lambda-5)(\\lambda+1)^{2}$；各自解方程组取基础解系；再正交化、单位化。"
+        ],
+        "pitfalls": [
+          "$q_{3}$ 的符号与系数容易算错，代回验证 $\\langle q_{3},q_{2}\\rangle=0$、$\\|q_{3}\\|=1$。"
+        ],
+        "source": "第四章课件 第 206-208 页"
+      },
+      {
+        "id": "la-example-all-ones",
+        "type": "example",
+        "label": "例 4.6.6",
+        "title": "全 1 矩阵的特征值",
+        "statement": [
+          "设 $A$ 为各元素均为 $1$ 的 $n$ 阶矩阵，则特征值为 $\\lambda=n$（一重）与 $\\lambda=0$（$n-1$ 重）。",
+          "$n=3$ 时：属于 $3$ 的特征向量为 $(1,1,1)^{T}$；属于 $0$ 的特征子空间是 $x_{1}+x_{2}+x_{3}=0$ 的平面。"
+        ],
+        "conditions": [
+          "矩阵元素全为 $1$，阶数为 $n$。"
+        ],
+        "conclusion": [
+          "$r(A)=1$ 给出零空间维数 $n-1$，即刻得到 $0$ 的代数与几何重数都是 $n-1$。",
+          "迹 $\\operatorname{tr}(A)=n$ 与特征值之和一致，可作验算。"
+        ],
+        "derivation": [
+          "$Ax$ 的每个分量都是 $x_{1}+\\dots+x_{n}$；令其为 $\\lambda x_{i}$，若 $\\lambda\\neq0$ 则所有 $x_{i}$ 相等，得 $\\lambda=n$；否则 $\\sum x_{i}=0$，得 $\\lambda=0$。"
+        ],
+        "pitfalls": [
+          "把 $0$ 的重数写成 $n$，忘了 $\\lambda=n$ 那一重。"
+        ],
+        "source": "第四章课件 第 210 页"
+      },
+      {
+        "id": "la-example-construct-a",
+        "type": "example",
+        "label": "例 4.6.7",
+        "title": "由特征值与特征向量反求 $A$",
+        "statement": [
+          "已知 $A$ 为实对称矩阵，$|\\lambda E-A|=(\\lambda-1)^{2}(\\lambda-10)$，且 $A\\alpha_{3}=10\\alpha_{3}$，$\\alpha_{3}=(1,2,-2)^{T}$，求 $A$。",
+          "属于 $1$ 的特征向量与 $\\alpha_{3}$ 正交，解 $x_{1}+2x_{2}-2x_{3}=0$ 取 $\\alpha_{1}=(2,1,2)^{T}$、$\\alpha_{2}=(-2,2,1)^{T}$，正交化单位化得正交阵 $Q$，再由",
+          "$$A=Q\\operatorname{diag}(1,1,10)Q^{T}=\\begin{pmatrix}2&2&-2\\\\2&5&-4\\\\-2&-4&5\\end{pmatrix}.$$"
+        ],
+        "conditions": [
+          "$A$ 实对称；已知全部特征值（含重数）与一个特征向量。"
+        ],
+        "conclusion": [
+          "实对称矩阵可以由「特征值 + 一组标准正交特征向量」唯一确定：$A=Q\\Lambda Q^{T}$。"
+        ],
+        "derivation": [
+          "实对称 ⇒ 可正交对角化 ⇒ $A=Q\\Lambda Q^{T}$，其中 $Q$ 的列是标准正交特征向量；$\\alpha_{1},\\alpha_{2}$ 由正交性解出。"
+        ],
+        "pitfalls": [
+          "试图逐元素猜 $A$；或忘记 $Q$ 必须正交（只做正交化不单位化，$A=Q\\Lambda Q^{T}$ 就不成立）。"
+        ],
+        "source": "第四章课件 第 212-215 页"
+      },
+      {
+        "id": "la-example-poly-equation",
+        "type": "example",
+        "label": "例 4.6.8",
+        "title": "由矩阵多项式方程确定实对称矩阵",
+        "statement": [
+          "设 $A$ 为实对称矩阵，且 $A^{3}+2A^{2}+2A+E=O$，证明 $A=-E$。",
+          "对特征值 $\\lambda$（必为实数）有 $\\lambda^{3}+2\\lambda^{2}+2\\lambda+1=(\\lambda+1)(\\lambda^{2}+\\lambda+1)=0$；而 $\\lambda^{2}+\\lambda+1=(\\lambda+\\frac12)^{2}+\\frac34>0$，故 $\\lambda=-1$。",
+          "特征值全为 $-1$ 且 $A$ 可对角化 ⇒ $A\\sim-E$ ⇒ $A=-E$。"
+        ],
+        "conditions": [
+          "$A$ 实对称；方程左端为 $A$ 的多项式。"
+        ],
+        "conclusion": [
+          "实对称 + 多项式方程 ⇒ 特征值只能是实根，再配合可对角化锁定 $A$。"
+        ],
+        "derivation": [
+          "实对称 ⇒ 特征值实 ⇒ 多项式方程的实根只能是 $-1$；可对角化 ⇒ $A$ 相似于对角阵 $-E$ ⇒ $A=-E$。"
+        ],
+        "pitfalls": [
+          "忽略「实对称」这一前提：一般矩阵可能有复根 $\\frac{-1\\pm\\sqrt3 i}{2}$，结论不成立。"
+        ],
+        "source": "第四章课件 第 222 页"
+      },
+      {
+        "id": "la-example-rank-one-sum",
+        "type": "example",
+        "label": "例 4.6.9",
+        "title": "秩 1 对称阵之和的行列式",
+        "statement": [
+          "设 $A=p\\alpha\\alpha^{T}+q\\beta\\beta^{T}$，其中 $\\alpha,\\beta$ 是 $\\mathbb{R}^{n}$ 中标准正交的向量，$p,q$ 为常数，则 $A$ 的特征值为 $p,q,0,\\dots,0$（$0$ 共 $n-2$ 重），且",
+          "$$|A^{2}-A+3E|=3^{\\,n-2}(p^{2}-p+3)(q^{2}-q+3).$$"
+        ],
+        "conditions": [
+          "$\\alpha,\\beta$ 标准正交；$n\\ge 2$。"
+        ],
+        "conclusion": [
+          "$\\alpha\\alpha^{T}$、$\\beta\\beta^{T}$ 都是秩 $1$ 的对称矩阵，以 $\\alpha,\\beta$ 的特征向量为特征向量，特征值分别 $1,0$ 与 $0,1$。",
+          "多项式矩阵的行列式 = 各特征值的多项式之积，可直接算出。"
+        ],
+        "derivation": [
+          "$A\\alpha=p\\alpha$，$A\\beta=q\\beta$，$A$ 在 $\\{\\alpha,\\beta\\}^{\\perp}$ 上为零，故特征值为 $p,q,0,\\dots,0$。",
+          "$A^{2}-A+3E$ 的特征值为 $p^{2}-p+3$、$q^{2}-q+3$ 与 $3$（$n-2$ 个），相乘即得。"
+        ],
+        "pitfalls": [
+          "误以为 $|A^{2}-A+3E|=(p^{2}-p+3)(q^{2}-q+3)$，漏掉 $n-2$ 个因子 $3$。"
+        ],
+        "source": "第四章课件 第 225-227 页"
       }
     ]
   }

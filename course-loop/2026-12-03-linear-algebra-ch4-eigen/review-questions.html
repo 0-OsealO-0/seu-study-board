@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>线性代数 课后复习题</title>
+  <style>
+    :root { --bg:#f4f6f8; --surface:#fff; --text:#18212b; --muted:#5f6b76; --line:#d9e0e6; --blue:#1769aa; --amber:#9a6500; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.65; }
+    .page { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:28px 0 48px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    .subtitle,.meta { color:var(--muted); }
+    .notice { margin:20px 0; padding:14px 16px; border-left:4px solid var(--amber); background:#fbf0d5; border-radius:5px; }
+    ol { margin:0; padding:18px 18px 8px 46px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    li { margin-bottom:16px; }
+    .answers { margin-top:28px; }
+    .answers h2 { margin:0 0 6px; font-size:21px; }
+    .answers .hint { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    details { margin-bottom:10px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    summary { cursor:pointer; color:var(--blue); font-weight:600; }
+    details p { margin:10px 0 2px; white-space:pre-wrap; }
+    @media (max-width:620px) { .page { width:min(100% - 20px,900px); padding-top:18px; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>线性代数 课后复习题</h1>
+    <p class="subtitle">2026-12-03 课堂内容。先独立作答，不查课件或答案。</p>
+    <p class="meta">共 13 题</p>
+    <div class="notice">先独立作答，不查课件、不看 notes.md；写完整推导，不要只写答案。 做完再对答案，错的题在 notes.md 里找到对应小节重读一遍。</div>
+    <ol><li id="q1">写出矩阵相似的定义，说明为什么相似是一种等价关系，并证明相似矩阵的秩、行列式、迹都相同。 再说明这些条件为什么不充分（给出反例）。</li>
+<li id="q2">设 A = [[1,2,2],[2,1,2],[2,2,1]]，求 A 的全部特征值与特征向量，并写出使 A 正交相似于对角阵的正交矩阵 Q。</li>
+<li id="q3">设 A 是 4 阶矩阵，已知 A 的三个特征值为 1、1、2，且 tr(A) = 6，|A| = 4，求第四个特征值。</li>
+<li id="q4">设 3 阶矩阵 A 使 E−A、E+A、2E−3A 都不可逆，求 tr(A) 与 |A|。</li>
+<li id="q5">判断 A = [[1,2,3],[0,4,5],[0,0,6]] 是否可对角化，若可以，求出对角阵 Λ 与可逆矩阵 P 的存在性说明（不必算出 P）。</li>
+<li id="q6">叙述哈密尔顿-凯莱定理，说明它的证明思路，并解释它为什么能把矩阵的高次幂降次。</li>
+<li id="q7">设 A = [[1,−2,−2],[1,0,−3],[1,−1,−2]]，求 A¹⁰⁰。</li>
+<li id="q8">写出最小多项式的定义与四条性质，说明最小多项式与特征多项式的因式关系，并给出「可对角化」的最小多项式判据。</li>
+<li id="q9">设 n 阶矩阵 A 满足 A² = A，证明 A 可对角化，并说明 r(A) 与特征值 1 的代数重数有什么关系。</li>
+<li id="q10">设 A = [[1−a,a,0],[−a,1+a,b],[0,0,1]]，求它的若尔当标准形的全部可能情形，并指出与 a、b 的关系。</li>
+<li id="q11">设 A = [[a,0,2],[0,a,3],[0,0,a]]，用秩的公式求 A 的若尔当标准形。</li>
+<li id="q12">设 α、β 是 Rⁿ 中标准正交的向量（n ≥ 2），A = pααᵀ + qββᵀ，求 |A²−A+3E|。</li>
+<li id="q13">设 A 是实对称矩阵且 A³+2A²+2A+E = O，证明 A = −E。</li></ol>
+    <section class="answers">
+      <h2>答案与要点</h2>
+      <p class="hint">先独立作答，再逐题展开对照；写错的题回 notes.md 找对应小节重读一遍。</p>
+<details><summary>第 1 题</summary><p>定义：存在可逆 P 使 P⁻¹AP = B，记 A~B。 反身 A = E⁻¹AE；对称 A~B ⇒ B = P⁻¹AP ⇒ A = (P⁻¹)⁻¹B(P⁻¹)；传递 A~B、B~C ⇒ C = Q⁻¹BQ = (PQ)⁻¹A(PQ)。 验证用 P⁻¹AP = B：秩 r(B) = r(P⁻¹AP) = r(AP) = r(A)；行列式 |B| = |P⁻¹||A||P| = |A|； 迹 tr(B) = tr(P⁻¹AP) = tr(APP⁻¹) = tr(A)。 反例：A = [[1,1],[0,1]] 与 E 的秩都是 2、行列式都是 1、迹都是 2、特征多项式都是 (λ−1)²，但 A−E ≠ O， 而 E−E = O，若 P⁻¹AP = E 则 A = E，矛盾，所以两者不相似。</p></details>
+<details><summary>第 2 题</summary><p>|λE−A| 各行加到第一行得第一行为 (λ+1,λ+1,λ+1)，提出 (λ+1) 后用第二、三行减第一行，得 |λE−A| = (λ+1)²(λ−5)，故特征值 λ₁ = 5，λ₂ = λ₃ = −1。 λ = 5：(5E−A)x = 0 的系数矩阵为 [[4,−2,−2],[−2,4,−2],[−2,−2,4]]，解得 ξ₁ = (1,1,1)ᵀ。 λ = −1：(−E−A)x = 0 即 x₁+x₂+x₃ = 0，取 ξ₂ = (1,−1,0)ᵀ，ξ₃ = (1,0,−1)ᵀ。 在 λ = −1 内部正交化：p₂ = ξ₂ = (1,−1,0)ᵀ，p₃ = ξ₃ − (⟨ξ₃,p₂⟩/⟨p₂,p₂⟩)p₂ = (−1/2,−1/2,1)ᵀ。 单位化得 q₁ = (1,1,1)ᵀ/√3，q₂ = (1,−1,0)ᵀ/√2，q₃ = (−1,−1,2)ᵀ/√6，令 Q = (q₁,q₂,q₃)， 则 QᵀAQ = diag(5,−1,−1)。</p></details>
+<details><summary>第 3 题</summary><p>由 Σλᵢ = tr(A) = 6 得 1+1+2+λ₄ = 6，所以 λ₄ = 2。 用 Πλᵢ = |A| 校验：1×1×2×2 = 4，与 |A| = 4 吻合。 若两个条件导出的 λ₄ 不一致，说明题目数据本身矛盾——这正是用「和」与「积」互相验算的意义。</p></details>
+<details><summary>第 4 题</summary><p>E−A 不可逆 ⇒ |E−A| = 0 ⇒ 1 是 A 的特征值（因为 |λE−A| 在 λ = 1 处为零）。 同理 E+A 不可逆 ⇒ |−(−E−A)| = 0 ⇒ −1 是特征值； 2E−3A 不可逆 ⇔ det(2E−3A) = 0 ⇔ 2−3λ = 0 ⇔ λ = 2/3 是特征值。 三个特征值为 1、−1、2/3，故 tr(A) = 1−1+2/3 = 2/3，|A| = 1×(−1)×(2/3) = −2/3。</p></details>
+<details><summary>第 5 题</summary><p>A 是上三角矩阵，特征值就是对角线元素 1、4、6，互不相同。 由定理 4.3.2，三个互异特征值对应的特征向量线性无关，共 3 个，故 A 可对角化，Λ = diag(1,4,6)。 只需要说明存在性：把三个特征向量按 λ = 1,4,6 的顺序作为列拼成 P，即得 P⁻¹AP = Λ。 注意这道题的关键不是解方程，而是「上三角矩阵的特征值就是对角元」加上「互异必可对角化」。</p></details>
+<details><summary>第 6 题</summary><p>定理：设 c(λ) = |λE−A|，则 c(A) = O。 证明思路：令 B(λ) = λE−A，其伴随矩阵 B* 的元素是 λ 的多项式，由 B*B = |B|E = c(λ)E 比较两端 λ 的各次幂系数， 再依次左乘 E、A、A²、…、Aⁿ 后相加，中间项两两抵消，只剩 c(A) = O。 降次：若 A 是 n 阶矩阵，则 Aⁿ 可以用 Aⁿ⁻¹、…、E 线性表示，于是任意 Aᵏ（k ≥ n）都能写成次数不超过 n−1 的多项式， 于是 Aᵏ = q(A)c(A) + r(A) = r(A)，只要算出余式 r(λ) 就能算高次幂。</p></details>
+<details><summary>第 7 题</summary><p>先求特征多项式：c(λ) = |λE−A| = (λ−1)(λ+1)² = λ³+λ²−λ−1。 由哈密尔顿-凯莱，c(A) = O，于是 λ¹⁰⁰ = q(λ)c(λ) + aλ² + bλ + c（余式次数 ≤ 2）。 代入 λ = 1：1 = a+b+c；代入 λ = −1：1 = a−b+c；对 λ 求导后代入 λ = −1：−100 = −2a+b。 解得 b = 0，a = 50，c = −49，即余式 r(λ) = 50λ²−49。 所以 A¹⁰⁰ = 50A²−49E。计算 A² = [[−3,0,8],[−2,1,4],[−2,0,5]]，得 A¹⁰⁰ = [[−199,0,400],[−100,1,200],[−100,0,201]]。</p></details>
+<details><summary>第 8 题</summary><p>定义：使 φ(A) = O 的多项式中，次数最低且首项系数为 1 的那个叫 A 的最小多项式 m_A(λ)。 四条性质：(1) m_A 整除任意化零多项式；(2) m_A 唯一；(3) m_A(λ₀) = 0 ⇔ c(λ₀) = 0（根集相同）； (4) A~B ⇒ m_A = m_B（相似不变量）。 因式关系：若 c(λ) = Π(λ−λᵢ)^kᵢ，则 m_A(λ) = Π(λ−λᵢ)^lᵢ，且 1 ≤ lᵢ ≤ kᵢ（每个特征值都必须是根，但不能超过重数）。 判据：A 可对角化 ⇔ m_A(λ) 无重根（定理 4.4.3）。另外准对角矩阵 m_A = [m_A₁, m_A₂] 是最小公倍式。</p></details>
+<details><summary>第 9 题</summary><p>由 A² = A 得 A(A−E) = O，即 φ(A) = O，其中 φ(λ) = λ²−λ = λ(λ−1) 无重根。 最小多项式 m_A 整除 φ（性质 1），所以 m_A 只能取 λ、λ−1 或 λ(λ−1)，三种情况都无重根，由无重根判据 A 可对角化。 更具体地：A 的特征值只能是 0 或 1（因为 φ(λ) = 0）；可对角化后 A = P diag(1,…,1,0,…,0)P⁻¹， 对角线上 1 的个数就是 r(A)（初等变换不改变秩），也就是特征值 1 的代数重数，同时 V₁ = N(A−E) 的维数也等于它。 所以幂等矩阵一定满足「r(A) = 特征值 1 的个数」。</p></details>
+<details><summary>第 10 题</summary><p>特征多项式 c(λ) = |λE−A| = (λ−1)³（按第三列展开，b 只出现在非对角位置，不影响行列式），所以 λ = 1 是三重特征值。 记 B = A−E = [[−a,a,0],[−a,a,b],[0,0,0]]，其秩按情形而定，可能的若尔当形只有三种： (1) 若 A = E，即 a = b = 0，则 A 本身是对角阵，标准形为 J₁(1)⊕J₁(1)⊕J₁(1)； (2) 若 r(B) = 1，则有一个 J₂(1) 和一个 J₁(1)； (3) 若 a = 1、b = 2，代入得 B = [[−1,1,0],[−1,1,2],[0,0,0]]，r(B) = 2，B² ≠ O（B² 的 (1,3) 元为 2），
+    故幂零指数为 3，标准形为单个 J₃(1)。
+结论：可对角化 ⇔ A = E ⇔ a = b = 0；这是「重特征值也要凑够 n 个无关特征向量」的典型例子。</p></details>
+<details><summary>第 11 题</summary><p>特征值只有 a（三重）。取 B = A−aE = [[0,0,2],[0,0,3],[0,0,0]]，r(B) = 1，B² = O 故 r(B²) = 0，r(B³) = 0。 对 k = 1：一阶块个数 N₁ = r(B⁰) − 2r(B) + r(B²) = 3 − 2 + 0 = 1； 对 k = 2：二阶块个数 N₂ = r(B) − 2r(B²) + r(B³) = 1 − 0 + 0 = 1； 对 k = 3：三阶块个数 N₃ = r(B²) − 2r(B³) + r(B⁴) = 0。 所以若尔当标准形为 diag(J₁(a), J₂(a))，即一个一阶块加一个二阶块。</p></details>
+<details><summary>第 12 题</summary><p>A 是对称矩阵。对 α：Aα = pα(αᵀα) + qβ(βᵀα) = pα，故 p 是特征值；同理 Aβ = qβ，q 是特征值； 任何与 α、β 都正交的向量 γ 满足 Aγ = 0，这样的 γ 张成 n−2 维空间，所以特征值还有 n−2 个 0。 于是 A²−A+3E 的特征值为 p²−p+3、q²−q+3 以及 n−2 个 3。 行列式等于特征值之积：|A²−A+3E| = 3ⁿ⁻²(p²−p+3)(q²−q+3)。</p></details>
+<details><summary>第 13 题</summary><p>实对称矩阵的特征值全是实数。设 λ 是 A 的任一特征值，ξ 是对应特征向量，则 (A³+2A²+2A+E)ξ = (λ³+2λ²+2λ+1)ξ = 0，所以 λ³+2λ²+2λ+1 = 0。 因式分解：λ³+2λ²+2λ+1 = (λ+1)(λ²+λ+1)，其中 λ²+λ+1 = (λ+1/2)²+3/4 &gt; 0 对实数 λ 恒正， 所以只能是 λ = −1。 A 的特征值全为 −1，又 A 是实对称矩阵可正交对角化：QᵀAQ = diag(−1,…,−1) = −E， 所以 A = Q(−E)Qᵀ = −E。</p></details>
+    </section>
+  </main>
+</body>
+</html>
