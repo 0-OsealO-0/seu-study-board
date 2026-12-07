@@ -43,7 +43,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "把\"求和\"当成已经求出了精确值；求和只是近似，必须取极限才有精确含义。"
-        ]
+        ],
+        "dependencies": [
+          "黎曼和",
+          "极限"
+        ],
+        "intuition": "把算不准的面积换成算得准的矩形，再用极限把逼近误差压到零——这是整个积分学的通用套路。"
       },
       {
         "id": "ch3-31-geometry",
@@ -62,7 +67,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "直接说\"定积分就是面积\"，忽略 $f$ 变号时面积要带符号。"
-        ]
+        ],
+        "dependencies": [
+          "定积分定义",
+          "黎曼和"
+        ],
+        "intuition": "积分只数有向面积：x 轴上方的格子记正、下方记负，所以它天生是面积的代数和。"
       },
       {
         "id": "ch3-31-note-d",
@@ -78,7 +88,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "用 $d\\to0$ 才能保证 $f(\\xi_i)\\Delta x_i$ 与真实小量之差被一致控制住。"
-        ]
+        ],
+        "dependencies": [
+          "定积分定义"
+        ],
+        "intuition": "控制的是最宽的那一小段而不是段数，只有最宽的一段也变细，局部近似才代表整段。"
       },
       {
         "id": "ch3-31-invariance",
@@ -94,7 +108,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "定积分的结果是数，不是函数；换积分变量只改写法，不改数值。"
-        ]
+        ],
+        "dependencies": [
+          "定积分定义"
+        ],
+        "intuition": "积分是求和式的极限，哑变量叫什么不影响求和结果，就像 $\\sum$ 里的 $i$ 可以换成 $k$。"
       },
       {
         "id": "ch3-31-bounded",
@@ -110,7 +128,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "「有界」是可积的必要而非充分条件，所以后面讨论可积性时总是先假设 $f$ 有界。"
-        ]
+        ],
+        "proofIdea": [
+          "反证：若无界，取一列点使 $|f|$ 任意大，构造分割后该点所在小区间的黎曼和可任意大，与极限存在矛盾。"
+        ],
+        "dependencies": [
+          "可积定义",
+          "黎曼和"
+        ],
+        "intuition": "可积要求所有小区间的振幅加权和能压到零；函数无界时总有一段振幅无穷大，压不下去。"
       },
       {
         "id": "ch3-31-darboux",
@@ -126,7 +152,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "对任何取点 $s(T)\\le\\sum f(\\xi_i)\\Delta x_i\\le S(T)$；且加细分点时大和不增、小和不减。"
-        ]
+        ],
+        "dependencies": [
+          "确界",
+          "分割"
+        ],
+        "intuition": "大和取每段最高、小和取每段最低，任何黎曼和都夹在中间；可积就是把这把夹子捏到零宽。"
       },
       {
         "id": "ch3-31-integrable-iff",
@@ -145,7 +176,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "只验证某一种特殊分割（如等分）振幅和趋于零不足以证明可积，必须是\"任意分割\"。"
-        ]
+        ],
+        "proofIdea": [
+          "必要性用 $|\\sum f(\\xi_i)\\Delta x_i-I|<\\varepsilon$ 分别对取上、下确界的取法放缩；充分性用 $s(T)\\le\\sum f(\\xi_i)\\Delta x_i\\le S(T)$ 夹逼。"
+        ],
+        "dependencies": [
+          "Darboux 和",
+          "黎曼和",
+          "可积定义"
+        ],
+        "intuition": "可积意味着所有黎曼和都挤向同一个数，而大和与小和是最靠外的两个，它们贴合就说明挤成了一个点。"
       },
       {
         "id": "ch3-31-classes",
@@ -161,7 +201,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "三类可积函数覆盖了初等函数在闭区间上的绝大多数情形。"
-        ]
+        ],
+        "proofIdea": [
+          "连续用一致连续性；单调用 $\\sum\\omega_i\\Delta x_i\\le(f(b)-f(a))d$；有限间断围绕断点挖去总长任意小的邻域，余下部分一致连续。"
+        ],
+        "dependencies": [
+          "一致连续",
+          "振幅",
+          "可积的充要条件"
+        ],
+        "intuition": "连续把每段振幅压到很小，单调只让振幅总和被两端函数值之差卡住，有限个断点只是几条可以忽略的窄条。"
       },
       {
         "id": "ch3-31-linearity",
@@ -177,7 +226,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "定积分对和与数乘可以逐项拆分，这是所有计算的基础。"
-        ]
+        ],
+        "proofIdea": [
+          "把 $\\alpha f+\\beta g$ 的黎曼和写成 $\\alpha$ 倍 $f$ 的黎曼和加 $\\beta$ 倍 $g$ 的黎曼和，再分别取极限。"
+        ],
+        "dependencies": [
+          "黎曼和",
+          "极限的四则运算"
+        ],
+        "intuition": "黎曼和本来就是线性的，取极限又保持线性，所以积分天然可以逐项拆开、常数可以提出。"
       },
       {
         "id": "ch3-31-finite-points",
@@ -193,7 +250,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "积分值对个别点的取值\"不敏感\"，这也是黎曼和里 $\\xi_i$ 取在哪一点都不影响结果的原因。"
-        ]
+        ],
+        "proofIdea": [
+          "把改动点所在的小区间单独取出，其总长可任意小；其余区间上两函数完全相同，故振幅和之差趋于零。"
+        ],
+        "dependencies": [
+          "可积的充要条件",
+          "振幅"
+        ],
+        "intuition": "单个点没有长度，改它不会改变振幅加权和趋于零这件事。"
       },
       {
         "id": "ch3-31-additivity",
@@ -212,7 +277,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "忘记 $\\int_b^a f=-\\int_a^b f$ 就把区间拆错符号。"
-        ]
+        ],
+        "proofIdea": [
+          "对 $[a,c]$、$[c,b]$ 分别取分割并合并成 $[a,b]$ 的分割，黎曼和相加；再对反向次序用 $\\int_a^b=-\\int_b^a$。"
+        ],
+        "dependencies": [
+          "黎曼和",
+          "可积定义"
+        ],
+        "intuition": "在 $c$ 处把区间切开，两段的黎曼和拼起来正好是整段的黎曼和，极限自然可加。"
       },
       {
         "id": "ch3-31-monotone",
@@ -228,7 +301,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "由此得估值：若 $m\\le f(x)\\le M$，则 $m(b-a)\\le\\int_a^b f(x)\\,dx\\le M(b-a)$。"
-        ]
+        ],
+        "proofIdea": [
+          "对任意分割与取点，$\\sum f(\\xi_i)\\Delta x_i\\le\\sum g(\\xi_i)\\Delta x_i$；两边取 $d\\to0$ 的极限，由极限保序得结论。"
+        ],
+        "dependencies": [
+          "黎曼和",
+          "极限的保序性"
+        ],
+        "intuition": "每个小区间上都不大于，求和与取极限都不会翻转不等号，这是极限保序性的直接搬运。"
       },
       {
         "id": "ch3-31-abs",
@@ -247,7 +328,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "误以为 $\\int_a^b|f|=\\left|\\int_a^b f\\right|$，只有 $f$ 不变号时才相等。"
-        ]
+        ],
+        "proofIdea": [
+          "先用 $\\bigl||f(x)|-|f(y)|\\bigr|\\le|f(x)-f(y)|$ 得 $\\omega(|f|)\\le\\omega(f)$，再由 $-|f|\\le f\\le|f|$ 与单调性得 $\\left|\\int f\\right|\\le\\int|f|$。"
+        ],
+        "dependencies": [
+          "振幅",
+          "可积的充要条件",
+          "单调性"
+        ],
+        "intuition": "$|f|$ 的振幅不超过 $f$ 的振幅，所以 $|f|$ 的可积性跟着 $f$ 走；不等式则来自 $-|f|\\le f\\le|f|$。"
       },
       {
         "id": "ch3-31-product",
@@ -263,7 +353,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "可积函数对乘法封闭，证明用 $|fg|$ 的振幅估计 $\\omega(fg)\\le M_f\\omega(g)+M_g\\omega(f)$。"
-        ]
+        ],
+        "proofIdea": [
+          "用 $|f(x)g(x)-f(y)g(y)|\\le M_f|g(x)-g(y)|+M_g|f(x)-f(y)|$ 得 $\\omega(fg)\\le M_f\\omega(g)+M_g\\omega(f)$，振幅和随之趋于零。"
+        ],
+        "dependencies": [
+          "振幅",
+          "可积的充要条件",
+          "有界性"
+        ],
+        "intuition": "两个有界函数的乘积，其振幅只被各自振幅线性控制，所以可积性对乘法封闭。"
       },
       {
         "id": "ch3-31-mvt",
@@ -279,7 +378,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "$\\xi$ 一般不能加强为开区间 $(a,b)$；若 $g$ 严格正则在开区间内取到。"
-        ]
+        ],
+        "proofIdea": [
+          "由 $mg\\le fg\\le Mg$（不妨 $g\\ge0$）积分得 $m\\int g\\le\\int fg\\le M\\int g$，再用连续函数的介值性取 $\\xi$。"
+        ],
+        "dependencies": [
+          "单调性",
+          "连续函数的介值定理",
+          "估值不等式"
+        ],
+        "intuition": "$g$ 不变号，就把 $f$ 在每点的值按 $g$ 的权重做加权平均，加权平均必落在 $f$ 的最小值与最大值之间。"
       },
       {
         "id": "ch3-31-mvt-special",
@@ -295,7 +403,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "$\\frac{1}{b-a}\\int_a^b f(x)\\,dx$ 称为 $f$ 在 $[a,b]$ 上的平均值，积分中值定理说明连续函数必取到自己的平均值。"
-        ]
+        ],
+        "proofIdea": [
+          "在推广的积分中值定理中取 $g\\equiv1$；也可由 $m(b-a)\\le\\int_a^b f\\le M(b-a)$ 与介值性直接得到。"
+        ],
+        "dependencies": [
+          "推广的积分中值定理",
+          "连续函数的介值定理"
+        ],
+        "intuition": "把区间长度看成均匀权重，连续函数的平均值必被它自己在某点取到。"
       }
     ]
   },
@@ -351,7 +467,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "只验证 $F'=f$ 在开区间内成立、区间端点处不成立时，需用连续性确认 $F$ 在闭区间上可用。"
-        ]
+        ],
+        "proofIdea": [
+          "对 $[a,b]$ 作分割，在每个小区间上用拉格朗日中值定理把 $F(b)-F(a)$ 写成 $\\sum f(\\xi_i)\\Delta x_i$，再取极限。"
+        ],
+        "dependencies": [
+          "拉格朗日中值定理",
+          "黎曼和",
+          "原函数"
+        ],
+        "intuition": "积分是无穷多小矩形之和，原函数是累积量的变化率，两者本就是同一件事的两种说法，所以只需端点作差。"
       },
       {
         "id": "ch3-32-piecewise",
@@ -370,7 +495,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "在对分段点处若函数无定义，需要先补充或直接按左右段分别取端点的单侧极限值。"
-        ]
+        ],
+        "dependencies": [
+          "区间可加性",
+          "Newton-Leibniz 公式",
+          "可积函数类"
+        ],
+        "intuition": "间断点只影响有限几条竖线，把区间在间断点处剪开，每段都连续，逐段套 N-L 公式再相加。"
       },
       {
         "id": "ch3-32-variable-upper",
@@ -386,7 +517,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "变上限积分是 $f$ 的一个原函数：$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_a^x f(t)\\,dt=f(x)$。"
-        ]
+        ],
+        "proofIdea": [
+          "用 $\\Delta\\Phi=\\int_x^{x+\\Delta x}f$ 与 $f$ 的连续性，估计 $\\frac{\\Delta\\Phi}{\\Delta x}-f(x)$ 趋于零。"
+        ],
+        "dependencies": [
+          "积分中值定理",
+          "连续函数",
+          "导数定义"
+        ],
+        "intuition": "上限每移动一点点，面积只增加一条窄条，而窄条的高度就是被积函数在该点的值。"
       },
       {
         "id": "ch3-32-existence",
@@ -402,7 +542,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "这条推论补上了 N-L 公式的条件：闭区间上连续函数一定满足\"有原函数\"。"
-        ]
+        ],
+        "proofIdea": [
+          "直接引用变上限积分可导定理：$\\Phi'(x)=f(x)$，故 $\\Phi$ 就是 $f$ 的一个原函数。"
+        ],
+        "dependencies": [
+          "变上限积分",
+          "原函数"
+        ],
+        "intuition": "连续函数在每一点都能积出一个原函数，变上限积分就是现成的构造。"
       },
       {
         "id": "ch3-32-composite",
@@ -418,7 +566,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "上限贡献 $+f(\\varphi)\\varphi'$，下限贡献 $-f(\\psi)\\psi'$；上限是常数时对应项为零。"
-        ]
+        ],
+        "dependencies": [
+          "变上限积分求导",
+          "链式法则"
+        ],
+        "intuition": "上限和下限都在动，上限往上走加面积、下限往上走减面积，各自乘上自己的速度。"
       },
       {
         "id": "ch3-32-limit-method",
@@ -437,7 +590,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "忘记对上限 $x^2$ 再乘 $2x$（链式法则）。"
-        ]
+        ],
+        "dependencies": [
+          "洛必达法则",
+          "变限积分求导",
+          "等价无穷小"
+        ],
+        "intuition": "变限积分的导数就是被积函数本身，所以这类极限不必真去积分，求导一步就化成代数式。"
       },
       {
         "id": "ch3-32-parity",
@@ -453,7 +612,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "换元 $t=-u$ 即可证明；这是\"求导降一级、积分升一级\"奇偶性规律的体现。"
-        ]
+        ],
+        "dependencies": [
+          "换元积分",
+          "奇偶性"
+        ],
+        "intuition": "偶函数在 $[-x,0]$ 与 $[0,x]$ 上的面积相等，累积到 $x$ 与 $-x$ 正好相反，所以变上限积分变成奇函数。"
       },
       {
         "id": "ch3-32-period",
@@ -469,7 +633,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "长度为一个周期的区间上的积分与起点无关。"
-        ]
+        ],
+        "dependencies": [
+          "周期函数",
+          "区间可加性"
+        ],
+        "intuition": "一个周期内的总增量是固定的，起点平移只是把同样的一段面积换个位置累加。"
       },
       {
         "id": "ch3-32-basic-table",
@@ -488,7 +657,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "漏写任意常数 $C$；$\\int\\frac{\\mathrm{d}x}{x}=\\ln|x|+C$ 绝对值不能丢。"
-        ]
+        ],
+        "dependencies": [
+          "基本求导公式",
+          "原函数"
+        ],
+        "intuition": "基本积分表不过是基本求导公式倒着念，记不住就当场对结果求导验证。"
       },
       {
         "id": "ch3-32-linear",
@@ -507,7 +681,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "乘积没有对应的\"拆开\"公式，$\\int fg\\ne\\int f\\cdot\\int g$。"
-        ]
+        ],
+        "proofIdea": [
+          "对等式右端求导，用求导的线性性验证它等于 $\\alpha f+\\beta g$，再由原函数只差常数得证。"
+        ],
+        "dependencies": [
+          "原函数",
+          "求导的线性性"
+        ],
+        "intuition": "求导是线性的，原函数作为反求导也继承线性，只多出可以合并的常数。"
       },
       {
         "id": "ch3-32-inverse-ops",
@@ -523,7 +705,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "求导与积分互相抵消（只差常数 $C$），这是检验积分结果是否正确的唯一标准。"
-        ]
+        ],
+        "dependencies": [
+          "原函数",
+          "变上限积分求导"
+        ],
+        "intuition": "先积后导回到原函数，先导后积只差一个常数，这对互逆关系是检验积分结果的标准动作。"
       }
     ]
   },
@@ -588,6 +775,10 @@ window.MATH_REVIEW_CHAPTER3 = [
         "proofIdea": [
           "由链式法则 $\\frac{\\mathrm{d}}{\\mathrm{d}x}F(\\varphi(x))=F'(\\varphi(x))\\varphi'(x)=f(\\varphi(x))\\varphi'(x)$，故 $F(\\varphi(x))$ 是左端被积函数的一个原函数。"
         ],
+        "dependencies": [
+          "原函数",
+          "复合函数求导"
+        ],
         "intuition": "链式法则的逆运算：复合函数的导数会多出一个内层导数，凑微分就是把这个多出来的内层导数重新收回去。"
       },
       {
@@ -606,7 +797,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "系数别丢：$x\\mathrm{d}x=\\frac12\\mathrm{d}(x^2)$ 里的 $\\frac12$、$\\sin x\\mathrm{d}x=-\\mathrm{d}(\\cos x)$ 里的负号。"
-        ]
+        ],
+        "dependencies": [
+          "基本求导公式",
+          "第一类换元法"
+        ],
+        "intuition": "凑微分表只是把求导公式倒着念：每一行右边都是某个内层函数的微分，左边配齐后就能整体换元。"
       },
       {
         "id": "ch3-33-second-sub",
@@ -629,7 +825,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "由 $\\varphi'(t)\\ne0$ 得 $t=\\varphi^{-1}(x)$ 存在；对 $F(\\varphi^{-1}(x))$ 用链式法则求导，得 $F'(t)\\cdot\\frac{1}{\\varphi'(t)}=f(\\varphi(t))\\varphi'(t)\\cdot\\frac{1}{\\varphi'(t)}=f(x)$。"
-        ]
+        ],
+        "dependencies": [
+          "原函数",
+          "反函数求导法则",
+          "复合函数求导"
+        ],
+        "intuition": "当根号或分母让 $x$ 难以直接积时，干脆把 $x$ 整体换成一个新变量的函数，方向与第一类换元正好相反。"
       },
       {
         "id": "ch3-33-trig-sub",
@@ -650,7 +852,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "开根号时不加绝对值：$\\sqrt{x^2-a^2}=a\\tan t$ 只在 $t\\in(0,\\pi/2)$ 成立，$x<-a$ 时要取 $|\\tan t|$ 并在回代时定号。"
-        ]
+        ],
+        "dependencies": [
+          "三角恒等式",
+          "第二类换元法"
+        ],
+        "intuition": "根号里是平方差或平方和，正好对应正余弦、正切的平方恒等式，代换后根号被整个吸收。"
       },
       {
         "id": "ch3-33-reciprocal-sub",
@@ -666,7 +873,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "倒代换后 $t$ 的正负决定 $\\sqrt{\\cdot}$ 的符号，回代时要注意。"
-        ]
+        ],
+        "dependencies": [
+          "第二类换元法"
+        ],
+        "intuition": "分母次数高就令 $x=\\frac1t$，把高次幂翻到分子上，次数关系随之倒转。"
       },
       {
         "id": "ch3-33-parts",
@@ -688,7 +899,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "由乘积求导公式 $(uv)'=u'v+uv'$，移项得 $uv'=(uv)'-u'v$，两边求不定积分即得。"
-        ]
+        ],
+        "dependencies": [
+          "乘积求导法则",
+          "原函数"
+        ],
+        "intuition": "把乘积求导公式移项，难算的 $\\int uv'$ 就换成了应当更好算的 $\\int u'v$。"
       },
       {
         "id": "ch3-33-parts-choice",
@@ -707,7 +923,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "循环型分部两次后必须把所有含原积分的项移到同一边再除系数，不能直接\"约掉\"。"
-        ]
+        ],
+        "dependencies": [
+          "分部积分公式"
+        ],
+        "intuition": "分部的唯一目的是让新积分更简单，所以选求导后变简单的那部分当 $u$。"
       },
       {
         "id": "ch3-33-recursion",
@@ -724,7 +944,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "递推方向搞反（把 $I_n$ 表示成 $I_{n+1}$）或者把系数抄错；递推公式必须验证 $n=2$ 时能退回基本积分。"
-        ]
+        ],
+        "dependencies": [
+          "分部积分公式"
+        ],
+        "intuition": "分部一次把幂次降一格，反复使用就推到基本积分，这就是递推公式的全部内容。"
       },
       {
         "id": "ch3-33-rational",
@@ -744,7 +968,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "分解式里每个因式的幂次都要写全（$\\alpha$ 次因式对应 $\\alpha$ 项），漏项会导致待定系数无解。"
-        ]
+        ],
+        "proofIdea": [
+          "用实系数多项式的唯一分解定理，对每个一次因子与二次因子逐层作带余除法得到四类项之和，再由部分分式基函数线性无关说明系数唯一。"
+        ],
+        "dependencies": [
+          "多项式唯一分解",
+          "带余除法",
+          "线性方程组"
+        ],
+        "intuition": "多项式在实数上只能分解成一次因子与不可约二次因子，对应的部分分式也就只有四类。"
       },
       {
         "id": "ch3-33-partial-fractions",
@@ -761,7 +994,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "假分式不先除就硬拆；或者把 $\\frac{Mx+N}{(x^2+px+q)^\\mu}$ 写成 $\\frac{M}{(x^2+px+q)^\\mu}$，丢掉一次项。"
-        ]
+        ],
+        "dependencies": [
+          "部分分式定理",
+          "待定系数法"
+        ],
+        "intuition": "拆项就是解一个恒等式，比较系数或代特殊值只是解同一个方程组的两种写法。"
       },
       {
         "id": "ch3-33-two-class",
@@ -778,7 +1016,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "二次因式配方后忘记 $a^2=q-\\frac{p^2}{4}$ 必须为正；$\\mu\\ge2$ 时直接硬积而不走递推。"
-        ]
+        ],
+        "dependencies": [
+          "部分分式定理",
+          "递推公式"
+        ],
+        "intuition": "四类简单分式都能积成初等函数：一次因子给对数或幂，二次因子配方后给对数加反正切。"
       },
       {
         "id": "ch3-33-universal",
@@ -797,7 +1040,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "一律用万能代换导致分母次数爆炸；忘记 $\\mathrm{d}x=\\frac{2\\mathrm{d}t}{1+t^2}$ 里的因子 2。"
-        ]
+        ],
+        "dependencies": [
+          "第二类换元法",
+          "三角恒等式"
+        ],
+        "intuition": "$\\sin x$、$\\cos x$ 都能用 $\\tan\\frac x2$ 的有理式表示，所以三角有理式的问题总能降成有理函数问题。"
       },
       {
         "id": "ch3-33-irrational",
@@ -814,7 +1062,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "只代换根号内的部分而忘记把 $\\mathrm{d}x$ 一起换掉；多个根号时取了公倍数以外的代换。"
-        ]
+        ],
+        "dependencies": [
+          "第二类换元法"
+        ],
+        "intuition": "把整个根式设成 $t$，根号就被消掉，剩下的只是多项式与分式的运算。"
       },
       {
         "id": "ch3-33-basic-table-ext",
@@ -832,7 +1084,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "$\\int\\sec x\\,\\mathrm{d}x$ 的结果写成 $\\ln|\\sec x|$ 漏掉 $\\tan x$；$\\int\\frac{\\mathrm{d}x}{\\sqrt{a^2-x^2}}$ 忘记 $\\arcsin\\frac xa$ 里的 $\\frac1a$。"
-        ]
+        ],
+        "dependencies": [
+          "基本积分表",
+          "换元积分法",
+          "分部积分法"
+        ],
+        "intuition": "这些结果都是换元与分部的产物，记住它们等于把常用积分一次性存进表里。"
       },
       {
         "id": "ch3-33-integrability",
@@ -848,7 +1106,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "在积不出的积分上耗费大量时间试图\"变形出来\"。"
-        ]
+        ],
+        "dependencies": [
+          "原函数"
+        ],
+        "intuition": "原函数存在与它是初等函数是两件事，很多看起来简单的函数根本没有初等原函数。"
       },
       {
         "id": "ch3-33-verification",
@@ -861,7 +1123,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         "source": "§3.3.1，课件 3-3 p. 6-30",
         "conclusion": [
           "换元法引入的系数（$\\frac12$、$\\frac1a$、$\\frac2{1+t^2}$ 等）和三角代换的符号，是验算时最该盯的地方。"
-        ]
+        ],
+        "dependencies": [
+          "原函数"
+        ],
+        "intuition": "不定积分的结果对不对只有求导能一锤定音，因为求导没有自由度、答案唯一。"
       }
     ]
   },
@@ -901,7 +1167,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "由 $f$ 连续知存在原函数 $F$；令 $\\Phi(t)=F(\\varphi(t))$，由链式法则 $\\Phi'(t)=f(\\varphi(t))\\varphi'(t)$，对 $\\Phi$ 用 N-L 公式：$\\int_\\alpha^\\beta f(\\varphi(t))\\varphi'(t)\\mathrm{d}t=\\Phi(\\beta)-\\Phi(\\alpha)=F(b)-F(a)=\\int_a^b f(x)\\mathrm{d}x$。"
-        ]
+        ],
+        "dependencies": [
+          "Newton-Leibniz 公式",
+          "第一类换元法"
+        ],
+        "intuition": "换元只是在换积分变量的名字，上限跟着变成上限的像、下限跟着变成下限的像，值不变。"
       },
       {
         "id": "ch3-34-no-inverse",
@@ -917,7 +1188,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "把不定积分\"必须单调、必须回代\"的要求错搬到定积分上，或者反过来在不定积分里滥用不单调的代换。"
-        ]
+        ],
+        "dependencies": [
+          "Newton-Leibniz 公式"
+        ],
+        "intuition": "定积分换元只需 $F\\circ\\varphi$ 能用 N-L 公式，不必把结果表回 $x$，所以允许 $x=\\varphi(t)$ 折返。"
       },
       {
         "id": "ch3-34-bounds",
@@ -933,7 +1208,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "为了\"让上限大于下限\"而擅自交换 $\\alpha,\\beta$ 并加负号，导致多一个负号。"
-        ]
+        ],
+        "dependencies": [
+          "定积分换元法"
+        ],
+        "intuition": "上下限只负责对应端点，方向由 N-L 公式自己处理，就像积分从右往左走会带负号一样。"
       },
       {
         "id": "ch3-34-symmetry",
@@ -949,7 +1228,16 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "区间不对称时硬套（如 $\\int_{-1}^2$）；或者被积函数\"部分奇部分偶\"时整体判奇偶。"
-        ]
+        ],
+        "proofIdea": [
+          "对 $\\int_{-a}^0 f$ 作 $x=-t$ 换成 $\\int_0^a$，再与 $\\int_0^a$ 合并，奇偶性决定是相加还是相消。"
+        ],
+        "dependencies": [
+          "区间可加性",
+          "定积分换元法",
+          "奇偶性"
+        ],
+        "intuition": "偶函数的左右两半形状相同，奇函数的右半正好是左半的相反数。"
       },
       {
         "id": "ch3-34-period",
@@ -965,7 +1253,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "周期与积分限不匹配时（如 $\\int_0^{2\\pi}$ 对周期为 $\\pi$ 的函数）忘记先拆成整数个周期。"
-        ]
+        ],
+        "dependencies": [
+          "区间可加性",
+          "周期函数"
+        ],
+        "intuition": "周期函数每个周期内攒下的面积都一样，平移起点只是把同样一段面积搬了个位置。"
       },
       {
         "id": "ch3-34-complement",
@@ -982,7 +1275,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "代换后忘记同步换上下限；相加时把 $I$ 与代换后的积分误认为不同对象。"
-        ]
+        ],
+        "dependencies": [
+          "定积分换元法",
+          "区间可加性"
+        ],
+        "intuition": "把区间反过来看，$x$ 与 $a+b-x$ 互为镜像，两种算法加起来常常正好抵消成常数。"
       },
       {
         "id": "ch3-34-parts",
@@ -998,7 +1296,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "漏写边界项，或者把 $uv\\big|_a^b$ 写成 $u(b)v(a)-u(a)v(b)$（顺序反了）。"
-        ]
+        ],
+        "dependencies": [
+          "不定积分分部积分",
+          "Newton-Leibniz 公式"
+        ],
+        "intuition": "分部积分在定积分里多出的边界项只由端点决定，正好把「求原函数」变成「代入端点」。"
       },
       {
         "id": "ch3-34-wallis",
@@ -1015,7 +1318,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "偶奇混用（把 $I_{2k}$ 的 $\\frac{\\pi}{2}$ 漏掉）；或者把 $(2k)!!$ 与 $(2k+1)!!$ 的位置写反。"
-        ]
+        ],
+        "dependencies": [
+          "定积分分部积分"
+        ],
+        "intuition": "分部积分把 $\\sin^n$ 降成 $\\sin^{n-2}$，一直降到底就得到只含双阶乘的闭式。"
       },
       {
         "id": "ch3-34-integral-equation",
@@ -1031,7 +1338,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "直接把 $f$ 当已知函数算，或者分部后忘记把 $\\int f'$ 化成 $f(b)-f(a)$。"
-        ]
+        ],
+        "dependencies": [
+          "定积分分部积分"
+        ],
+        "intuition": "含 $f''$ 的积分分部一次就降一阶并产生端点项，已知的端点值正好被用上。"
       },
       {
         "id": "ch3-34-indef-vs-def",
@@ -1046,7 +1357,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         "source": "§3.4.1，课件 3-4 p. 3-14",
         "conclusion": [
           "三条差别都源于\"定积分是一个数，不定积分是一族函数\"；做题前先认清是哪一类，可以避免把两者的规则互相串用。"
-        ]
+        ],
+        "dependencies": [
+          "定积分换元法",
+          "不定积分换元法"
+        ],
+        "intuition": "定积分是一个数、不定积分是一族函数，这一个区别解释了三条规则的全部差异。"
       }
     ]
   },
@@ -1092,6 +1408,10 @@ window.MATH_REVIEW_CHAPTER3 = [
           "只写 $f(x)\\,\\mathrm{d}x$ 而不验证\"误差是 $\\mathrm{d}x$ 的高阶小量\"，可能得出错误结果（典型如用\"弧长微分 $=$ 弦长\"直接近似是正确的，但用\"面积微分 $=\\Delta x\\Delta y$ 的平均\"就会出偏）。",
           "对称性可以省一半计算，但先要判断积分变量的范围是否也对称。"
         ],
+        "dependencies": [
+          "定积分的概念",
+          "极限"
+        ],
         "intuition": "微元法就是\"局部线性化\"加\"整体积分\"：把曲线、曲面在这一小段上当成直线、平面（或圆柱、圆台的侧面）来算，误差是高阶小量就不会影响积分结果。"
       },
       {
@@ -1117,7 +1437,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "在 $[\\alpha,\\beta]$ 上取分点，用折线长度和逼近曲线长度；由不等式 $\\left|\\sqrt{a^2+b^2}-\\sqrt{c^2+d^2}\\right|\\le|a-c|+|b-d|$ 证明折线长度和收敛到右端的积分（这正是\"曲线可求长\"的定义）。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "勾股定理",
+          "定积分换元法"
+        ],
+        "intuition": "曲线的一小段近似成直线段，长度就是两个方向微小改变量的勾股合成。"
       },
       {
         "id": "ch3-35-area-cartesian",
@@ -1137,7 +1463,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "直接把 $\\int_a^b f(x)\\mathrm{d}x$ 当面积（$f$ 变号时会抵消）；遇到\"上减下\"关系在区间内改变时忘记分段。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "定积分的几何意义"
+        ],
+        "intuition": "面积就是上曲线减下曲线，再按 $x$ 一列一列累加。"
       },
       {
         "id": "ch3-35-area-parametric",
@@ -1156,7 +1487,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "换元后上下限忘记对应（$x$ 从 $0$ 变到 $a$ 时 $t$ 可能从 $\\frac\\pi2$ 变到 $0$），导致符号相反。"
-        ]
+        ],
+        "dependencies": [
+          "定积分换元法",
+          "直角坐标面积公式"
+        ],
+        "intuition": "参数方程只是把 $x$ 换了个说法，把 $y\\,\\mathrm{d}x$ 里的 $\\mathrm{d}x$ 用 $x'(t)\\mathrm{d}t$ 替掉即可。"
       },
       {
         "id": "ch3-35-area-polar",
@@ -1176,7 +1512,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "求两曲线围成的公共部分面积时，先求交点定出 $\\theta$ 的分段，再分别积分；直接用一个 $\\theta$ 区间会算错。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "极坐标"
+        ],
+        "intuition": "极坐标下把区域切成小扇形，扇形面积正比于半径平方乘以角宽。"
       },
       {
         "id": "ch3-35-volume-cross",
@@ -1195,7 +1536,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "截面积函数 $A(x)$ 要写对（例如圆柱楔用半圆截面 $A(x)=\\frac12(R^2-x^2)$），不要与旋转体公式混用。"
-        ]
+        ],
+        "dependencies": [
+          "微元法"
+        ],
+        "intuition": "立体可以看成一片片薄板摞起来，每片体积就是截面积乘厚度。"
       },
       {
         "id": "ch3-35-volume-revolve",
@@ -1215,7 +1560,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "绕 $y$ 轴时仍然写 $\\pi\\int f^2(x)\\mathrm{d}x$（张冠李戴）；柱壳法漏掉 $2\\pi x$ 中的 $x$（它是周长因子）。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "圆面积公式"
+        ],
+        "intuition": "旋转体是无数圆盘叠起来的；换个方向切，就变成无数薄圆筒套起来的。"
       },
       {
         "id": "ch3-35-surface-revolve",
@@ -1235,7 +1585,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "把 $\\mathrm{d}S=2\\pi y\\,\\mathrm{d}s$ 写成 $2\\pi y\\,\\mathrm{d}x$（漏掉弧微分），只有在 $y$ 近似水平时才退化成柱面。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "弧微分"
+        ],
+        "intuition": "曲面面积是无数细圆台侧面的和，而圆台侧面约等于周长乘斜高。"
       },
       {
         "id": "ch3-35-mass",
@@ -1254,7 +1609,11 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "单位不统一（如 $\\rho$ 用 $\\mathrm{kg/m}$、长度用 $\\mathrm{cm}$）导致结果差 100 倍。"
-        ]
+        ],
+        "dependencies": [
+          "微元法"
+        ],
+        "intuition": "质量是密度沿长度的累积，质心是位置按质量的加权平均。"
       },
       {
         "id": "ch3-35-pressure",
@@ -1273,7 +1632,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "坐标系原点不放在液面，导致深度写成 $x+h$ 忘记平移；宽度的单位与压力单位混用。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "压强公式"
+        ],
+        "intuition": "压强随深度线性增长，总压力就是每个小面积上压强的累加。"
       },
       {
         "id": "ch3-35-gravity",
@@ -1292,7 +1656,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "直接对标量 $\\mathrm{d}F$ 积分而不做投影；对称轴上的方向判断错误（符号）。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "万有引力定律"
+        ],
+        "intuition": "引力是矢量，只有沿对称轴的分量能相加，垂直分量两两抵消。"
       },
       {
         "id": "ch3-35-work",
@@ -1312,7 +1681,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "抽水问题的位移取成水的绝对高度（应取到池口的竖直距离）；忘记 $\\rho g$ 或把体积元写成面积元。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "功的定义"
+        ],
+        "intuition": "功是力沿位移的累积，力随位置变化时这个和就变成积分。"
       },
       {
         "id": "ch3-35-pitfall",
@@ -1328,7 +1702,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "检查办法：量纲检查（面积 $\\mathrm{m}^2$、体积 $\\mathrm{m}^3$、功 $\\mathrm{J}$）与特例检查（令 $f$ 为常数时是否退化成初等公式）。"
-        ]
+        ],
+        "dependencies": [
+          "微元法",
+          "面积/体积/曲面面积公式"
+        ],
+        "intuition": "微元法最容易错的地方不在积分本身，而在微元写对了、界限或模型却选错了。"
       }
     ]
   },
@@ -1410,7 +1789,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         "source": "§3.6 导言，课件 3-6 p. 1-6",
         "conclusion": [
           "两类反常积分的处理套路完全一致——先算部分区间的正常积分，再取极限；判敛也共用一把尺子（p 积分／q 积分 + 比较判别法）。"
-        ]
+        ],
+        "dependencies": [
+          "定积分",
+          "极限"
+        ],
+        "intuition": "反常积分没有新定义，只是把正常积分算到边界再取极限。"
       },
       {
         "id": "ch3-36-p-integral",
@@ -1429,7 +1813,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "$p\\ne1$ 时 $\\int_a^b x^{-p}\\mathrm{d}x=\\frac{a^{1-p}-b^{1-p}}{p-1}$，$b\\to+\\infty$ 时 $b^{1-p}\\to0$ 当且仅当 $p>1$；$p=1$ 时积分为 $\\ln b-\\ln a\\to+\\infty$。"
-        ]
+        ],
+        "dependencies": [
+          "Newton-Leibniz 公式",
+          "反常积分定义"
+        ],
+        "intuition": "幂函数在无穷远处的累积是否有限，取决于幂次比 $1$ 大还是小。"
       },
       {
         "id": "ch3-36-q-integral",
@@ -1451,7 +1840,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "$q\\ne1$ 时 $\\int_{a+\\varepsilon}^b (x-a)^{-q}\\mathrm{d}x=\\frac{(b-a)^{1-q}-\\varepsilon^{1-q}}{1-q}$，$\\varepsilon\\to0^+$ 时 $\\varepsilon^{1-q}\\to0$ 当且仅当 $q<1$。"
-        ]
+        ],
+        "dependencies": [
+          "Newton-Leibniz 公式",
+          "反常积分定义"
+        ],
+        "intuition": "奇点附近的幂函数是否可积，取决于幂次比 $1$ 小还是大，方向与无穷限情形正好相反。"
       },
       {
         "id": "ch3-36-bounded-criterion",
@@ -1467,7 +1861,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "非负函数的无穷限积分要么收敛到有限值，要么发散到 $+\\infty$；单调有界即收敛。"
-        ]
+        ],
+        "proofIdea": [
+          "非负连续使变上限积分 $F(b)$ 单调不减，再用单调有界定理：有界则收敛，无界则发散到 $+\\infty$。"
+        ],
+        "dependencies": [
+          "单调有界定理",
+          "反常积分定义"
+        ],
+        "intuition": "非负函数的累积只增不减，所以收敛等价于它不会一直涨到无穷。"
       },
       {
         "id": "ch3-36-comparison",
@@ -1489,7 +1891,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "由 $0\\le\\int_a^b f\\le\\int_a^b g$ 与有界判别法（定理 3.6.1）直接可得。"
-        ]
+        ],
+        "dependencies": [
+          "有界判别法",
+          "单调性"
+        ],
+        "intuition": "被积函数被一个收敛的函数压住就收敛，能压住一个发散的函数就发散。"
       },
       {
         "id": "ch3-36-limit-comparison",
@@ -1509,6 +1916,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         "pitfalls": [
           "选尺子时忘记先看 $f$ 在无穷远处的阶（如 $f(x)=\\frac{1}{x\\ln x}$，与 $\\frac1x$ 比是 $l=0$ 但 $\\int\\frac1x$ 发散，不能据此下结论，必须换尺子 $\\frac{1}{x\\ln^p x}$）。"
         ],
+        "proofIdea": [
+          "由极限定义把 $f$ 夹在 $c\\,g$ 的两侧（或只给上界、下界），再套用比较判别法。"
+        ],
+        "dependencies": [
+          "比较判别法",
+          "极限的保号性"
+        ],
         "intuition": "极限形式说明两个被积函数在无穷远处\"同阶\"，收敛性只取决于衰减的幂次。"
       },
       {
@@ -1525,7 +1939,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "不依赖被积函数的符号（不要求非负），是判敛的一般准则，也是证明 Dirichlet／Abel 型判敛法的基础。"
-        ]
+        ],
+        "proofIdea": [
+          "记 $F(b)=\\int_a^b f$，把 $F$ 在 $+\\infty$ 处有极限的 Cauchy 准则翻译成区间积分的语言。"
+        ],
+        "dependencies": [
+          "函数极限的 Cauchy 准则",
+          "区间可加性"
+        ],
+        "intuition": "收敛就是尾部面积可以任意小，Cauchy 准则正是这句话的精确表述。"
       },
       {
         "id": "ch3-36-linear",
@@ -1541,7 +1963,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "反常积分是定积分的极限，定积分与极限都保持线性，所以线性性质自动成立；区间可加性同样成立。"
-        ]
+        ],
+        "proofIdea": [
+          "对 $\\alpha f+\\beta g$ 的部分积分取极限，用定积分线性与极限四则运算。"
+        ],
+        "dependencies": [
+          "定积分的线性性质",
+          "极限的四则运算"
+        ],
+        "intuition": "反常积分是定积分的极限，定积分与极限都保持线性，所以线性性质自动继承。"
       },
       {
         "id": "ch3-36-abs-cond",
@@ -1563,7 +1993,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "由 $0\\le|f|\\pm f\\le2|f|$ 与比较判别法，得 $\\int(|f|+f)$ 与 $\\int(|f|-f)$ 都收敛，两者相减即得 $\\int f$ 收敛。"
-        ]
+        ],
+        "dependencies": [
+          "Cauchy 收敛准则",
+          "积分的绝对值不等式"
+        ],
+        "intuition": "取绝对值后收敛说明振荡已被压住，去掉绝对值只会更容易收敛。"
       },
       {
         "id": "ch3-36-nl-generalized",
@@ -1579,7 +2014,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "只要原函数能求出来，反常积分就是\"原函数在极限点的值之差\"，这是最简单的一类计算。"
-        ]
+        ],
+        "dependencies": [
+          "Newton-Leibniz 公式",
+          "反常积分定义"
+        ],
+        "intuition": "只要能求出原函数，反常积分就仍是端点作差，只是端点值换成极限。"
       },
       {
         "id": "ch3-36-parts-improper",
@@ -1598,7 +2038,15 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "pitfalls": [
           "用分部积分时忘记检查边界项极限是否存在，把发散的积分算成了有限值。"
-        ]
+        ],
+        "proofIdea": [
+          "对有限区间 $[a,b]$ 用定积分分部公式，再令 $b\\to+\\infty$，用极限四则运算与边界项极限的存在性得到结论。"
+        ],
+        "dependencies": [
+          "定积分分部积分",
+          "极限的四则运算"
+        ],
+        "intuition": "分部积分的公式原样不变，只是端点值要换成极限，边界项要单独检查是否存在。"
       },
       {
         "id": "ch3-36-gamma-recursion",
@@ -1620,7 +2068,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "分部积分：$\\Gamma(x+1)=\\int_0^{+\\infty}t^xe^{-t}\\mathrm{d}t=\\left[-t^xe^{-t}\\right]_0^{+\\infty}+x\\int_0^{+\\infty}t^{x-1}e^{-t}\\mathrm{d}t=x\\Gamma(x)$，边界项在 $x>0$ 时为零。"
-        ]
+        ],
+        "dependencies": [
+          "反常积分分部积分",
+          "Gamma 函数定义"
+        ],
+        "intuition": "分部积分把 $t^x$ 的指数挪了一位，就得到了阶乘式的递推。"
       },
       {
         "id": "ch3-36-gamma-probability",
@@ -1636,7 +2089,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "概率积分在重积分（二重积分极坐标）里才能算出，这里先承认其值。"
-        ]
+        ],
+        "dependencies": [
+          "Gamma 函数",
+          "反常积分换元"
+        ],
+        "intuition": "概率积分就是 $\\Gamma\\left(\\frac12\\right)$ 换元后的样子，它的值 $\\sqrt\\pi$ 是这套特殊函数的起点。"
       },
       {
         "id": "ch3-36-beta-property",
@@ -1655,7 +2113,12 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "proofIdea": [
           "对称性：$\\mathrm{B}(p,q)=\\int_0^1x^{p-1}(1-x)^{q-1}\\mathrm{d}x$ 作 $x=1-t$ 得 $\\mathrm{B}(q,p)$。递推：对 $\\int_0^1x^{p-1}(1-x)^{q-1}\\mathrm{d}x$ 分部积分，整理即得。"
-        ]
+        ],
+        "dependencies": [
+          "Beta 函数定义",
+          "反常积分分部积分"
+        ],
+        "intuition": "Beta 函数用 $x=1-t$ 就对称，用分部积分就得递推，与 Gamma 的关系则是它的组合数解释。"
       },
       {
         "id": "ch3-36-pitfall",
@@ -1671,7 +2134,13 @@ window.MATH_REVIEW_CHAPTER3 = [
         ],
         "conclusion": [
           "检查办法：先画奇点位置，再把被积函数在奇点或无穷远附近做等价量比较，最后套 p／q 积分的临界值。"
-        ]
+        ],
+        "dependencies": [
+          "p 积分",
+          "q 积分",
+          "比较判别法"
+        ],
+        "intuition": "反常积分判错几乎都出在两处：奇点没找齐，或者 p/q 的临界值记反。"
       }
     ]
   }

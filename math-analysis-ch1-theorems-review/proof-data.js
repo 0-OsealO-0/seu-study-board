@@ -262,5 +262,175 @@ window.MATH_REVIEW_PROOFS = {
     "由最大最小值定理，$f$ 在 $[a,b]$ 上取到最小值 $m$ 和最大值 $M$，所以 $f([a,b])\\subseteq[m,M]$。",
     "又由介值定理，任取 $\\mu\\in[m,M]$，总存在 $x\\in[a,b]$ 使 $f(x)=\\mu$，所以 $[m,M]\\subseteq f([a,b])$。",
     "两侧包含关系合并，得到 $f([a,b])=[m,M]$。"
+  ],
+  "ch3-31-bounded": [
+    "设 $f$ 在 $[a,b]$ 上可积。任取一分割 $T$，$f$ 必在某个小区间 $[x_{k-1},x_k]$ 上无界（有限个有界区间之并仍有界）。",
+    "固定其余小区间上的取点，只让 $\\xi_k$ 在该小区间内变动。由于 $f$ 无界，可取 $\\xi_k$ 使 $|f(\\xi_k)|$ 任意大。",
+    "于是黎曼和 $\\sum\\limits_{i=1}^{n}f(\\xi_i)\\Delta x_i$ 可任意大或任意小，不可能有有限极限，与可积矛盾。",
+    "故可积函数必有界；而有界不必可积（Dirichlet 函数），所以有界只是必要条件。"
+  ],
+  "ch3-31-integrable-iff": [
+    "必要性：设 $\\int_a^b f=I$。任给 $\\varepsilon>0$，存在 $\\delta>0$，当 $d<\\delta$ 时对任意取点 $\\left|\\sum f(\\xi_i)\\Delta x_i-I\\right|<\\frac{\\varepsilon}{2}$。",
+    "在上式中让各段的取点逼近上确界，得 $S(T)\\le I+\\frac{\\varepsilon}{2}$；逼近下确界得 $s(T)\\ge I-\\frac{\\varepsilon}{2}$。故 $S(T)-s(T)=\\sum\\omega_i\\Delta x_i<\\varepsilon$。",
+    "充分性：设对任意分割，当 $d\\to0$ 时 $\\sum\\omega_i\\Delta x_i\\to0$。由于加细分割时 $s(T)$ 不减、$S(T)$ 不增，且 $s\\le S$，两者极限相同，记为 $I$。",
+    "对任意取点有 $s(T)\\le\\sum f(\\xi_i)\\Delta x_i\\le S(T)$，于是 $\\left|\\sum f(\\xi_i)\\Delta x_i-I\\right|\\le S(T)-s(T)<\\varepsilon$。极限存在且与分割、取点无关，故 $f$ 可积。"
+  ],
+  "ch3-31-classes": [
+    "连续情形：$f$ 在闭区间上一致连续，任给 $\\varepsilon>0$ 存在 $\\delta>0$，当 $\\Delta x_i<\\delta$ 时 $\\omega_i<\\frac{\\varepsilon}{b-a}$，于是 $\\sum\\omega_i\\Delta x_i<\\varepsilon$。",
+    "单调情形：不妨设 $f$ 递增，则 $\\omega_i=f(x_i)-f(x_{i-1})$，$\\sum\\omega_i\\Delta x_i\\le d\\sum\\omega_i=d(f(b)-f(a))\\to0$。",
+    "有限间断情形：设断点为 $c_1,\\dots,c_k$。用总长小于 $\\varepsilon$ 的小区间覆盖它们，其余部分上 $f$ 连续（因而一致连续），振幅和可任意小。",
+    "两种部分的振幅和相加仍任意小，由充要条件得可积。"
+  ],
+  "ch3-31-linearity": [
+    "对同一分割与同一组取点，$\\sum(\\alpha f+\\beta g)(\\xi_i)\\Delta x_i=\\alpha\\sum f(\\xi_i)\\Delta x_i+\\beta\\sum g(\\xi_i)\\Delta x_i$。",
+    "由 $f,g$ 可积，当 $d\\to0$ 时两个和分别趋于 $\\int_a^b f$、$\\int_a^b g$。",
+    "由极限的四则运算，左边的极限存在且等于 $\\alpha\\int_a^b f+\\beta\\int_a^b g$，故 $\\alpha f+\\beta g$ 可积且公式成立。"
+  ],
+  "ch3-31-finite-points": [
+    "设 $g$ 与 $f$ 只在有限个点 $c_1,\\dots,c_k$ 处不同。任取分割，把含有这些点的区间单独标出，其余区间上 $f=g$。",
+    "在标出的区间上，$g$ 的振幅不超过 $f$ 的振幅加 $2\\max|f|+2\\max|g|$ 之类的常数，而这些区间的总长可任意小。",
+    "于是 $g$ 的振幅加权和与 $f$ 的振幅加权和之差可任意小，由充要条件 $g$ 可积。",
+    "对积分值，两个黎曼和只在这些总长可任意小的区间上不同，取极限后相等。"
+  ],
+  "ch3-31-additivity": [
+    "设 $a<c<b$，$f$ 在 $[a,b]$ 上可积。取 $[a,c]$ 与 $[c,b]$ 的分割并合并，得到 $[a,b]$ 的分割；整段的黎曼和等于两段黎曼和之和。",
+    "令 $d\\to0$，整段和趋于 $\\int_a^b f$；两边同时对 $d\\to0$ 取极限，得 $\\int_a^c f+\\int_c^b f=\\int_a^b f$。",
+    "至于 $f$ 在两段上的可积性：若某段不可积，可用该段上的振幅和构造整段上振幅和趋于零的反例，与整段可积矛盾。",
+    "当 $c$ 在 $[a,b]$ 之外时，用 $\\int_a^b=-\\int_b^a$ 把区间调换到上述情形即可。"
+  ],
+  "ch3-31-monotone": [
+    "任取分割与取点，由 $f(\\xi_i)\\le g(\\xi_i)$ 且 $\\Delta x_i>0$，得 $\\sum f(\\xi_i)\\Delta x_i\\le\\sum g(\\xi_i)\\Delta x_i$。",
+    "令 $d\\to0$，左边的极限为 $\\int_a^b f$，右边为 $\\int_a^b g$。",
+    "由极限的保序性，$\\int_a^b f\\le\\int_a^b g$。取 $g\\equiv M$、$f\\equiv m$ 即得估值不等式。"
+  ],
+  "ch3-31-abs": [
+    "对任意 $x,y$，$\\bigl||f(x)|-|f(y)|\\bigr|\\le|f(x)-f(y)|$，故 $|f|$ 在每个小区间上的振幅不超过 $f$ 的振幅。",
+    "于是 $|f|$ 的振幅加权和不超过 $f$ 的振幅加权和，后者趋于零，故 $|f|$ 可积。",
+    "又 $-|f(x)|\\le f(x)\\le|f(x)|$，由单调性得 $-\\int_a^b|f|\\le\\int_a^b f\\le\\int_a^b|f|$，即 $\\left|\\int_a^b f\\right|\\le\\int_a^b|f|$。"
+  ],
+  "ch3-31-product": [
+    "设 $|f|\\le M_f$，$|g|\\le M_g$。对任意 $x,y$ 有 $f(x)g(x)-f(y)g(y)=f(x)(g(x)-g(y))+g(y)(f(x)-f(y))$。",
+    "取绝对值得 $|f(x)g(x)-f(y)g(y)|\\le M_f|g(x)-g(y)|+M_g|f(x)-f(y)|$，对 $x,y$ 取上确界得 $\\omega_i(fg)\\le M_f\\omega_i(g)+M_g\\omega_i(f)$。",
+    "两边乘以 $\\Delta x_i$ 求和：$\\sum\\omega_i(fg)\\Delta x_i\\le M_f\\sum\\omega_i(g)\\Delta x_i+M_g\\sum\\omega_i(f)\\Delta x_i\\to0$。",
+    "由可积的充要条件，$fg$ 可积。"
+  ],
+  "ch3-31-mvt": [
+    "设 $g\\ge0$，$m=\\min_{[a,b]}f$，$M=\\max_{[a,b]}f$（$f$ 连续故取到）。则 $mg(x)\\le f(x)g(x)\\le Mg(x)$。",
+    "由单调性积分得 $m\\int_a^b g\\le\\int_a^b fg\\le M\\int_a^b g$。若 $\\int_a^b g=0$，则 $\\int_a^b fg=0$，任取 $\\xi$ 即可。",
+    "若 $\\int_a^b g>0$，则 $\\frac{\\int_a^b fg}{\\int_a^b g}\\in[m,M]$，由 $f$ 连续及介值定理，存在 $\\xi\\in[a,b]$ 使 $f(\\xi)$ 等于该比值。",
+    "两边乘以 $\\int_a^b g$ 即得 $\\int_a^b fg=f(\\xi)\\int_a^b g$；$g\\le0$ 时对 $-g$ 用同样论证。"
+  ],
+  "ch3-31-mvt-special": [
+    "在定理 3.1.12 中取 $g(x)\\equiv1$（不变号且可积），得 $\\int_a^b f=f(\\xi)(b-a)$。",
+    "于是 $f(\\xi)=\\frac{1}{b-a}\\int_a^b f$，即连续函数必取到它在区间上的平均值。"
+  ],
+  "ch3-32-nl": [
+    "任取分割 $T$。在 $[x_{i-1},x_i]$ 上对 $F$ 用拉格朗日中值定理：存在 $\\xi_i$ 使 $F(x_i)-F(x_{i-1})=F'(\\xi_i)\\Delta x_i=f(\\xi_i)\\Delta x_i$。",
+    "对 $i=1,\\dots,n$ 求和，左端望远镜相消得 $F(b)-F(a)=\\sum\\limits_{i=1}^{n}f(\\xi_i)\\Delta x_i$。",
+    "由于 $f$ 可积，令 $d\\to0$，右端趋于 $\\int_a^b f(x)\\,dx$，故 $\\int_a^b f=F(b)-F(a)$。"
+  ],
+  "ch3-32-variable-upper": [
+    "对 $x\\in[a,b)$ 与 $\\Delta x>0$（使 $x+\\Delta x\\le b$），$\\Phi(x+\\Delta x)-\\Phi(x)=\\int_x^{x+\\Delta x}f(t)\\,dt$。",
+    "由积分中值定理，存在 $\\xi$ 介于 $x$ 与 $x+\\Delta x$ 之间，使该积分等于 $f(\\xi)\\Delta x$。",
+    "$\\left|\\frac{\\Phi(x+\\Delta x)-\\Phi(x)}{\\Delta x}-f(x)\\right|=|f(\\xi)-f(x)|$。当 $\\Delta x\\to0$ 时 $\\xi\\to x$，由 $f$ 连续该式趋于零。",
+    "故 $\\Phi'(x)=f(x)$；端点处取单侧导数同理。"
+  ],
+  "ch3-32-existence": [
+    "令 $\\Phi(x)=\\int_a^x f(t)\\,dt$，由定理 3.2.3，$\\Phi$ 在 $[a,b]$ 上可导且 $\\Phi'(x)=f(x)$。",
+    "按定义 $\\Phi$ 就是 $f$ 在 $[a,b]$ 上的一个原函数，且 $\\Phi(a)=\\int_a^a f=0$。"
+  ],
+  "ch3-32-linear": [
+    "设 $F'=f$，$G'=g$。对 $H=\\alpha F+\\beta G$ 求导得 $H'=\\alpha F'+\\beta G'=\\alpha f+\\beta g$。",
+    "故 $\\alpha F+\\beta G$ 是 $\\alpha f+\\beta g$ 的一个原函数。",
+    "任意两个原函数只差常数，故 $\\int(\\alpha f+\\beta g)\\,dx=\\alpha F+\\beta G+C=\\alpha\\int f\\,\\mathrm{d}x+\\beta\\int g\\,\\mathrm{d}x$（常数合并进 $C$）。"
+  ],
+  "ch3-33-first-sub": [
+    "由 $F'(u)=f(u)$ 与复合函数求导法则，$\\frac{\\mathrm{d}}{\\mathrm{d}x}F(\\varphi(x))=F'(\\varphi(x))\\varphi'(x)=f(\\varphi(x))\\varphi'(x)$。",
+    "故 $F(\\varphi(x))$ 是 $f(\\varphi(x))\\varphi'(x)$ 的一个原函数。",
+    "按不定积分定义，$\\int f(\\varphi(x))\\varphi'(x)\\,\\mathrm{d}x=F(\\varphi(x))+C$。",
+    "而 $\\mathrm{d}\\varphi(x)=\\varphi'(x)\\mathrm{d}x$，公式即 $\\int f(u)\\,\\mathrm{d}u=F(u)+C$ 在 $u=\\varphi(x)$ 处的写法，故结果里保留 $\\varphi(x)$ 不必换回 $u$。"
+  ],
+  "ch3-33-second-sub": [
+    "设 $F'(t)=f(\\varphi(t))\\varphi'(t)$，令 $G(x)=F(\\varphi^{-1}(x))$，其中 $t=\\varphi^{-1}(x)$。",
+    "由反函数求导法则 $(\\varphi^{-1})'(x)=\\frac{1}{\\varphi'(t)}$，得 $G'(x)=F'(t)\\cdot\\frac{1}{\\varphi'(t)}=f(\\varphi(t))=f(x)$。",
+    "故 $G$ 是 $f$ 的原函数，即 $\\int f(x)\\,\\mathrm{d}x=F(\\varphi^{-1}(x))+C$。",
+    "这也说明 $\\varphi'(t)\\ne0$ 不能省：没有它，反函数可导性失去保证，$G'(x)$ 的推导不成立。"
+  ],
+  "ch3-33-rational": [
+    "由实系数多项式的唯一分解定理，$Q_m(x)$ 分解为一次因子 $(x-a)^\\alpha$ 与判别式小于零的二次因子 $(x^2+px+q)^\\mu$ 之积。",
+    "对一次因子作带余除法：$\\frac{P}{(x-a)^\\alpha}=\\frac{A_1}{x-a}+\\cdots+\\frac{A_\\alpha}{(x-a)^\\alpha}+\\frac{R}{(x-a)^\\alpha}$（$R$ 次数更低），逐层进行；对二次因子同理拆成 $\\frac{M_kx+N_k}{(x^2+px+q)^k}$。",
+    "两边乘以 $Q_m(x)$ 得恒等式，比较 $x$ 的各次幂系数得线性方程组，未知数个数与方程个数都等于 $m$。",
+    "部分分式基函数 $\\frac{x^j}{(x-a)^k}$、$\\frac{x^j}{(x^2+px+q)^k}$ 在因子两两互素时线性无关，故该方程组系数行列式非零、解唯一，系数都是实数。"
+  ],
+  "ch3-34-sub-formula": [
+    "由定理 3.3.1，$F(\\varphi(t))$ 是 $f(\\varphi(t))\\varphi'(t)$ 在 $[\\alpha,\\beta]$ 上的原函数。",
+    "对左端用 N-L 公式：$\\int_a^b f(x)\\,\\mathrm{d}x=F(b)-F(a)$。",
+    "对右端用 N-L 公式：$\\int_\\alpha^\\beta f(\\varphi(t))\\varphi'(t)\\,\\mathrm{d}t=F(\\varphi(\\beta))-F(\\varphi(\\alpha))=F(b)-F(a)$。",
+    "两端相等。整个论证只用到 $F\\circ\\varphi$ 可导，不要求 $\\varphi$ 单调或 $\\varphi'\\ne0$，这正是注 1 指出的与第二类换元的差别。"
+  ],
+  "ch3-34-symmetry": [
+    "由区间可加性，$\\int_{-a}^a f=\\int_{-a}^0 f+\\int_0^a f$，其中第二项作 $x=-t$ 得 $\\int_0^a f(-t)\\,\\mathrm{d}t$。",
+    "若 $f$ 为偶函数，$f(-t)=f(t)$，故 $\\int_{-a}^a f=2\\int_0^a f$。",
+    "若 $f$ 为奇函数，$f(-t)=-f(t)$，故 $\\int_{-a}^a f=\\int_0^a f-\\int_0^a f=0$。"
+  ],
+  "ch3-36-p-integral": [
+    "$p\\ne1$ 时 $\\int_a^b\\frac{\\mathrm{d}x}{x^p}=\\frac{1}{1-p}\\left(b^{1-p}-a^{1-p}\\right)$。",
+    "$p>1$ 时 $1-p<0$，$b^{1-p}\\to0$，极限为 $\\frac{a^{1-p}}{p-1}$，故收敛。",
+    "$p<1$ 时 $1-p>0$，$b^{1-p}\\to+\\infty$，故发散。",
+    "$p=1$ 时 $\\int_a^b\\frac{\\mathrm{d}x}{x}=\\ln b-\\ln a\\to+\\infty$，故发散。"
+  ],
+  "ch3-36-q-integral": [
+    "$q\\ne1$ 时 $\\int_{a+\\varepsilon}^b(x-a)^{-q}\\mathrm{d}x=\\frac{(b-a)^{1-q}-\\varepsilon^{1-q}}{1-q}$。",
+    "$q<1$ 时 $1-q>0$，$\\varepsilon^{1-q}\\to0$，极限为 $\\frac{(b-a)^{1-q}}{1-q}$，故收敛。",
+    "$q>1$ 时 $1-q<0$，$\\varepsilon^{1-q}\\to+\\infty$；$q=1$ 时积分为 $\\ln(b-a)-\\ln\\varepsilon\\to+\\infty$。两种情形都发散。",
+    "对 $\\int_a^b(b-x)^{-q}\\mathrm{d}x$ 作 $x\\mapsto a+b-x$ 即化为同一形状，结论相同。"
+  ],
+  "ch3-36-bounded-criterion": [
+    "$f\\ge0$ 使 $F(b)=\\int_a^b f$ 单调不减：$b_2>b_1$ 时 $F(b_2)-F(b_1)=\\int_{b_1}^{b_2}f\\ge0$。",
+    "若 $F(b)$ 有界，由单调有界定理 $\\lim\\limits_{b\\to+\\infty}F(b)$ 存在，即积分收敛。",
+    "若 $F(b)$ 无界，由单调性 $\\lim\\limits_{b\\to+\\infty}F(b)=+\\infty$，积分发散。",
+    "两个方向合起来就是充要条件。"
+  ],
+  "ch3-36-comparison": [
+    "（1）若 $\\int g$ 收敛，由有界判别法 $G(b)=\\int_a^b g$ 有界；由 $0\\le f\\le g$ 得 $F(b)=\\int_a^b f\\le G(b)$ 有界，故 $\\int f$ 收敛。",
+    "（2）若 $\\int f$ 发散，非负函数的积分只有收敛或发散到 $+\\infty$ 两种可能，故 $F(b)\\to+\\infty$；又 $G(b)\\ge F(b)$，故 $G(b)\\to+\\infty$，$\\int g$ 发散。",
+    "若只在某个 $X$ 之后满足不等式，前面一段是正常积分，不影响敛散性。"
+  ],
+  "ch3-36-limit-comparison": [
+    "$0<l<+\\infty$：取 $\\varepsilon=\\frac l2$，存在 $X$，$x>X$ 时 $\\frac l2<\\frac{f(x)}{g(x)}<\\frac{3l}{2}$，即 $\\frac l2g<f<\\frac{3l}{2}g$，由比较判别法两者同敛散。",
+    "$l=0$：存在 $X$，$x>X$ 时 $f(x)<g(x)$；若 $\\int g$ 收敛，由比较判别法 $\\int f$ 收敛。",
+    "$l=+\\infty$：存在 $X$，$x>X$ 时 $f(x)>g(x)$；若 $\\int g$ 发散，则 $\\int f$ 发散。"
+  ],
+  "ch3-36-cauchy": [
+    "记 $F(b)=\\int_a^b f$，则 $\\int_a^{+\\infty}f$ 收敛等价于 $F(b)$ 当 $b\\to+\\infty$ 时极限存在。",
+    "由函数极限的 Cauchy 准则，$F$ 有极限当且仅当 $\\forall\\varepsilon>0$，$\\exists X>a$，使 $b_2>b_1>X$ 时 $|F(b_2)-F(b_1)|<\\varepsilon$。",
+    "而 $F(b_2)-F(b_1)=\\int_{b_1}^{b_2}f(x)\\,\\mathrm{d}x$，代入即得题中条件；条件对 $f$ 的符号没有任何限制。"
+  ],
+  "ch3-36-linear": [
+    "对任意 $b>a$，由定积分的线性性质 $\\int_a^b(\\alpha f+\\beta g)\\mathrm{d}x=\\alpha\\int_a^b f\\mathrm{d}x+\\beta\\int_a^b g\\mathrm{d}x$。",
+    "令 $b\\to+\\infty$，右端两项极限都存在（分别为 $\\int_a^{+\\infty}f$ 与 $\\int_a^{+\\infty}g$），由极限的四则运算左端极限存在。",
+    "故 $\\alpha f+\\beta g$ 的反常积分收敛，且等于 $\\alpha\\int_a^{+\\infty}f+\\beta\\int_a^{+\\infty}g$。"
+  ],
+  "ch3-36-abs-cond": [
+    "设 $\\int_a^{+\\infty}|f|$ 收敛，由 Cauchy 准则，$\\forall\\varepsilon>0$，$\\exists X$，$b_2>b_1>X$ 时 $\\int_{b_1}^{b_2}|f(x)|\\mathrm{d}x<\\varepsilon$。",
+    "于是 $\\left|\\int_{b_1}^{b_2}f(x)\\mathrm{d}x\\right|\\le\\int_{b_1}^{b_2}|f(x)|\\mathrm{d}x<\\varepsilon$，$f$ 满足 Cauchy 条件，故 $\\int_a^{+\\infty}f$ 收敛。",
+    "反之不成立：$\\int_1^{+\\infty}\\frac{\\sin x}{x}\\mathrm{d}x$ 条件收敛，而 $\\int_1^{+\\infty}\\frac{|\\sin x|}{x}\\mathrm{d}x$ 发散（与调和级数同阶）。"
+  ],
+  "ch3-36-parts-improper": [
+    "对任意 $b>a$，定积分分部公式给出 $\\int_a^b uv'\\mathrm{d}x=u(b)v(b)-u(a)v(a)-\\int_a^b u'v\\mathrm{d}x$。",
+    "若 $uv\\big|_a^{+\\infty}$ 与 $\\int_a^{+\\infty}u'v$ 都有意义（极限存在），令 $b\\to+\\infty$ 即得 $\\int_a^{+\\infty}uv'=uv\\big|_a^{+\\infty}-\\int_a^{+\\infty}u'v$。",
+    "反之若已知左端收敛，把上式移项同样得到右端两项的关系，故等式在「右端有意义」的前提下成立。"
+  ],
+  "ch3-36-gamma-recursion": [
+    "$\\Gamma(x+1)=\\int_0^{+\\infty}t^xe^{-t}\\mathrm{d}t$，取 $u=t^x$、$\\mathrm{d}v=e^{-t}\\mathrm{d}t$，$v=-e^{-t}$。",
+    "由定理 3.6.11，$\\Gamma(x+1)=\\left[-t^xe^{-t}\\right]_0^{+\\infty}+x\\int_0^{+\\infty}t^{x-1}e^{-t}\\mathrm{d}t$。",
+    "$t\\to+\\infty$ 时 $t^xe^{-t}\\to0$；$t=0$ 处 $t^x\\to0$（$x>0$），故边界项为 $0$，得 $\\Gamma(x+1)=x\\Gamma(x)$。",
+    "由 $\\Gamma(1)=\\int_0^{+\\infty}e^{-t}\\mathrm{d}t=1$，归纳得 $\\Gamma(n+1)=n!$。"
+  ],
+  "ch3-36-beta-property": [
+    "对称性：令 $x=1-t$，$\\mathrm{B}(p,q)=\\int_0^1(1-t)^{p-1}t^{q-1}\\mathrm{d}t=\\mathrm{B}(q,p)$。",
+    "递推：取 $u=(1-x)^{q-1}$、$\\mathrm{d}v=x^{p-1}\\mathrm{d}x$，$v=\\frac{x^p}{p}$，分部得 $\\mathrm{B}(p,q)=\\frac{q-1}{p}\\int_0^1x^p(1-x)^{q-2}\\mathrm{d}x$。",
+    "把 $x^p=x^{p-1}\\left[1-(1-x)\\right]$ 代入，得 $\\mathrm{B}(p,q)=\\frac{q-1}{p}\\left[\\mathrm{B}(p,q-1)-\\mathrm{B}(p,q)\\right]$，移项得 $\\mathrm{B}(p,q)=\\frac{q-1}{p+q-1}\\mathrm{B}(p,q-1)$。",
+    "由对称性改写为 $\\mathrm{B}(p,q)=\\frac{p-1}{p+q-1}\\mathrm{B}(p-1,q)$；整数情形反复使用并配合 $\\mathrm{B}(m,1)=\\frac1m$，即得 $\\mathrm{B}(m,n)=\\frac{(m-1)!(n-1)!}{(m+n-1)!}$。"
   ]
 };
