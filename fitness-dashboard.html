@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>健身进度看板</title>
-<meta name="dash-ver" content="2026-11-30.2">
+<meta name="dash-ver" content="2026-12-07.2">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <style>
@@ -227,6 +227,18 @@ tr:last-child td{border-bottom:0}
 .ptab td:first-child{font-weight:600}
 .ptab td:nth-child(4){min-width:130px}
 .ptab .pw2{display:none}
+.equipbar{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.equiphead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.equiphead b{font-size:13px;color:var(--text)}
+.equipact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.equipact .btn{min-height:36px;padding:6px 12px;font-size:12.5px}
+.chip.locked{opacity:.75;cursor:default}
+.exname{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eqtag{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;color:var(--muted);white-space:nowrap;font-weight:400;margin-left:6px}
+.pwhy.swap{color:var(--blue,#60a5fa)}
+.pwhy.bad{color:var(--amber)}
+.swapbtn{margin-top:8px;display:inline-block;padding:5px 10px;min-height:32px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font-size:12px;cursor:pointer;font-weight:400}
+.swapbtn:hover{border-color:var(--accent);color:var(--accent)}
 .pw{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cov{display:grid;gap:9px}
 .cov-row{display:grid;grid-template-columns:46px 1fr 66px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
@@ -251,6 +263,9 @@ details.rules b{color:var(--text)}
   .ptab th:nth-child(4),.ptab td:nth-child(4){width:42%;min-width:0}
   .ptab .pw2{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:1px}
   .pwhy{font-size:11px}
+  .equipbar{padding:10px}
+  .equipact .btn{flex:1 1 auto;justify-content:center}
+  .swapbtn{width:100%;text-align:center}
   .cov-row{grid-template-columns:40px 1fr 58px}
 }
 </style>
@@ -396,7 +411,8 @@ function planTypeFor(s){                                  // 某天按周计划�
 /* ============ 存储 ============ */
 function defaultDB(){
   return {
-    profile: { sex:"男", age:19, height:179, startWeight:68, goalWeight:71, startDate:PLAN_START },
+    profile: { sex:"男", age:19, height:179, startWeight:68, goalWeight:71, startDate:PLAN_START,
+      equip:["bw","bag","db","bar","machine"], autoSwap:false, swapPick:{} },
     body: [{ date:"2026-11-27", weight:68, waist:"", chest:"", arm:"", thigh:"", note:"起始" }],
     sessions: [],
     meals: [],
@@ -730,11 +746,11 @@ var SLOT = {
     { n:"坐姿哑铃肩推",    s:3, lo:8,  hi:10, unit:"次", kind:"db", w:8, cap:16 }
   ]},
   b_pull: { day:"B", label:"引体/反向划船", pat:"拉", mg:["背","肱二"], steps:[
-    { n:"引体/反向划船",   alias:["反向划船","桌下反向划船"], s:3, lo:8, hi:12, unit:"次", kind:"bw", hint:"先练桌下反向划船" },
-    { n:"悬垂",            s:3, lo:20, hi:30, unit:"秒", kind:"time" },
-    { n:"离心引体",        s:3, lo:3,  hi:5,  unit:"次", kind:"bw", hint:"跳上去，5 秒慢慢放下" },
-    { n:"弹力带辅助引体",  s:3, lo:5,  hi:8,  unit:"次", kind:"bw" },
-    { n:"引体向上",        s:3, lo:3,  hi:6,  unit:"次", kind:"bw" }
+    { n:"引体/反向划船",   alias:["反向划船","桌下反向划船"], s:3, lo:8, hi:12, unit:"次", kind:"bw", eq:"bar", hint:"先练桌下反向划船" },
+    { n:"悬垂",            s:3, lo:20, hi:30, unit:"秒", kind:"time", eq:"bar" },
+    { n:"离心引体",        s:3, lo:3,  hi:5,  unit:"次", kind:"bw", eq:"bar", hint:"跳上去，5 秒慢慢放下" },
+    { n:"弹力带辅助引体",  s:3, lo:5,  hi:8,  unit:"次", kind:"bw", eq:"bar" },
+    { n:"引体向上",        s:3, lo:3,  hi:6,  unit:"次", kind:"bw", eq:"bar" }
   ]},
   b_hip: { day:"B", label:"单腿臀桥", pat:"铰链", mg:["臀","腘绳"], steps:[
     { n:"单腿臀桥",          s:3, lo:10, hi:12, unit:"次", kind:"bw", side:true },
@@ -774,8 +790,8 @@ var SLOT = {
   c_abs: { day:"A'", label:"卷腹/悬垂举腿", pat:"核心", mg:["核心"], steps:[
     { n:"卷腹/悬垂举腿",   alias:["卷腹"], s:3, lo:10, hi:12, unit:"次", kind:"bw" },
     { n:"卷腹(慢放)",      s:3, lo:10, hi:12, unit:"次", kind:"bw" },
-    { n:"屈膝悬垂举腿",    s:3, lo:8,  hi:10, unit:"次", kind:"bw" },
-    { n:"直腿悬垂举腿",    s:3, lo:6,  hi:10, unit:"次", kind:"bw" }
+    { n:"屈膝悬垂举腿",    s:3, lo:8,  hi:10, unit:"次", kind:"bw", eq:"bar" },
+    { n:"直腿悬垂举腿",    s:3, lo:6,  hi:10, unit:"次", kind:"bw", eq:"bar" }
   ]},
   c_fin: { day:"A'", label:"靠墙静蹲/开合跳", pat:"蹲", mg:["股四头"], steps:[
     { n:"靠墙静蹲/开合跳", alias:["靠墙静蹲","开合跳"], s:2, lo:30, hi:45, unit:"秒", kind:"time" },
@@ -817,6 +833,210 @@ var ACC = [
   { pat:"臀中肌", pref:["B","A'"], it:{ n:"蚌式",                 s:2, lo:12, hi:15, unit:"次", kind:"bw", side:true, mg:["臀中肌"] } }
 ];
 
+/* 替代动作库：同位置、同模式、同目标肌群，强度尽量贴近原动作。
+   只用于「当前器械做不了」或用户手动换动作；组数沿用原计划。 */
+var ALT = {
+  a_squat: [
+    { n:"箱式深蹲",          eq:"bw", lo:12, hi:15, unit:"次", kind:"bw", hint:"身后放床沿，屁股轻碰就起" },
+    { n:"窄距深蹲",          eq:"bw", lo:10, hi:15, unit:"次", kind:"bw" },
+    { n:"靠墙静蹲",          eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"单腿箱式深蹲",      eq:"bw", lo:8,  hi:10, unit:"次", kind:"bw", side:true },
+    { n:"书包高脚杯深蹲",    eq:"bag", lo:10, hi:12, unit:"次", kind:"bag" },
+    { n:"哑铃高脚杯深蹲",    eq:"db", lo:8,  hi:10, unit:"次", kind:"db" }
+  ],
+  a_push: [
+    { n:"上斜俯卧撑(床沿)",  eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"跪姿俯卧撑",        eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"钻石俯卧撑",        eq:"bw", lo:6,  hi:10, unit:"次", kind:"bw" },
+    { n:"书包地板卧推",      eq:"bag", lo:8, hi:12, unit:"次", kind:"bag" },
+    { n:"哑铃地板卧推",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db" },
+    { n:"弹力带站姿推胸",    eq:"band", lo:10, hi:15, unit:"次", kind:"band" }
+  ],
+  a_row: [
+    { n:"书包单臂划船",      eq:"bag", lo:10, hi:12, unit:"次", kind:"bag", side:true },
+    { n:"哑铃单臂划船",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db", side:true },
+    { n:"桌下反向划船",      eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"俯身Y-T-W",         eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"弹力带坐姿划船",    eq:"band", lo:10, hi:15, unit:"次", kind:"band" }
+  ],
+  a_hip: [
+    { n:"臀桥",              eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"单腿臀桥",          eq:"bw", lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"负重臀桥",          eq:"bag", lo:10, hi:12, unit:"次", kind:"bag" },
+    { n:"哑铃臀桥",          eq:"db", lo:10, hi:12, unit:"次", kind:"db" },
+    { n:"弹力带臀桥",        eq:"band", lo:12, hi:15, unit:"次", kind:"band" },
+    { n:"单腿罗马尼亚硬拉",  eq:"bag", lo:8,  hi:10, unit:"次", kind:"bag", side:true },
+    { n:"哑铃单腿罗马尼亚硬拉", eq:"db", lo:8, hi:10, unit:"次", kind:"db", side:true }
+  ],
+  a_core: [
+    { n:"平板支撑",          eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"平板支撑(抬手)",    eq:"bw", lo:30, hi:40, unit:"秒", kind:"time" },
+    { n:"侧平板",            eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"死虫",              eq:"bw", lo:8,  hi:8,  unit:"次", kind:"bw", side:true },
+    { n:"仰卧举腿",          eq:"bw", lo:10, hi:15, unit:"次", kind:"bw" },
+    { n:"空中自行车",        eq:"bw", lo:10, hi:15, unit:"次", kind:"bw", side:true }
+  ],
+  a_calf: [
+    { n:"提踵",              eq:"bw", lo:18, hi:20, unit:"次", kind:"bw" },
+    { n:"单腿提踵",          eq:"bw", lo:12, hi:15, unit:"次", kind:"bw", side:true },
+    { n:"负重提踵",          eq:"bag", lo:15, hi:20, unit:"次", kind:"bag" },
+    { n:"哑铃提踵",          eq:"db", lo:15, hi:20, unit:"次", kind:"db" },
+    { n:"坐姿提踵",          eq:"bw", lo:15, hi:20, unit:"次", kind:"bw" }
+  ],
+  b_lunge: [
+    { n:"箭步蹲",            eq:"bw", lo:8,  hi:10, unit:"次", kind:"bw", side:true },
+    { n:"反向箭步蹲",        eq:"bw", lo:8,  hi:10, unit:"次", kind:"bw", side:true },
+    { n:"保加利亚分腿蹲",    eq:"bw", lo:8,  hi:10, unit:"次", kind:"bw", side:true },
+    { n:"书包箭步蹲",        eq:"bag", lo:8, hi:10, unit:"次", kind:"bag", side:true },
+    { n:"哑铃箭步蹲",        eq:"db", lo:8,  hi:10, unit:"次", kind:"db", side:true },
+    { n:"哑铃高脚杯分腿蹲",  eq:"db", lo:8,  hi:10, unit:"次", kind:"db", side:true }
+  ],
+  b_ohp: [
+    { n:"站姿肩推(水瓶)",    eq:"db", lo:10, hi:12, unit:"次", kind:"db" },
+    { n:"站姿肩推(书包)",    eq:"bag", lo:8, hi:10, unit:"次", kind:"bag" },
+    { n:"坐姿哑铃肩推",      eq:"db", lo:8,  hi:10, unit:"次", kind:"db" },
+    { n:"弹力带肩推",        eq:"band", lo:10, hi:15, unit:"次", kind:"band" },
+    { n:"Pike俯卧撑",        eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" }
+  ],
+  b_pull: [
+    { n:"桌下反向划船",      eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"俯身W划船",         eq:"bw", lo:10, hi:15, unit:"次", kind:"bw" },
+    { n:"俯卧Y-T-W保持",     eq:"bw", lo:20, hi:30, unit:"秒", kind:"time" },
+    { n:"超人式保持",        eq:"bw", lo:20, hi:30, unit:"秒", kind:"time" },
+    { n:"书包俯身划船",      eq:"bag", lo:10, hi:12, unit:"次", kind:"bag" },
+    { n:"哑铃俯身划船",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db" },
+    { n:"弹力带下拉",        eq:"band", lo:10, hi:15, unit:"次", kind:"band" },
+    { n:"悬垂",              eq:"bar", lo:20, hi:30, unit:"秒", kind:"time" },
+    { n:"离心引体",          eq:"bar", lo:3,  hi:5,  unit:"次", kind:"bw" }
+  ],
+  b_hip: [
+    { n:"单腿臀桥",          eq:"bw", lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"脚垫高单腿臀桥",    eq:"bw", lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"臀桥",              eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"单腿罗马尼亚硬拉",  eq:"bag", lo:8,  hi:10, unit:"次", kind:"bag", side:true },
+    { n:"哑铃单腿罗马尼亚硬拉", eq:"db", lo:8, hi:10, unit:"次", kind:"db", side:true },
+    { n:"弹力带髋伸",        eq:"band", lo:12, hi:15, unit:"次", kind:"band", side:true }
+  ],
+  b_anti: [
+    { n:"死虫",              eq:"bw", lo:8,  hi:8,  unit:"次", kind:"bw", side:true },
+    { n:"鸟狗",              eq:"bw", lo:10, hi:12, unit:"次", kind:"bw", side:true },
+    { n:"平板支撑",          eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"侧平板",            eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"仰卧交替伸腿",      eq:"bw", lo:10, hi:15, unit:"次", kind:"bw", side:true },
+    { n:"弹力带抗旋转",      eq:"band", lo:20, hi:30, unit:"秒", kind:"time", side:true }
+  ],
+  b_side: [
+    { n:"侧平板",            eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"侧平板(抬腿)",      eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"侧平板(屈膝)",      eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"侧桥",              eq:"bw", lo:20, hi:30, unit:"秒", kind:"time", side:true },
+    { n:"蚌式",              eq:"bw", lo:12, hi:15, unit:"次", kind:"bw", side:true }
+  ],
+  c_squat: [
+    { n:"慢速深蹲",          eq:"bw", lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"箱式深蹲",          eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"靠墙静蹲",          eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"单腿箱式深蹲",      eq:"bw", lo:8,  hi:10, unit:"次", kind:"bw", side:true },
+    { n:"慢速抱书包深蹲",    eq:"bag", lo:8, hi:10, unit:"次", kind:"bag" },
+    { n:"哑铃高脚杯深蹲",    eq:"db", lo:8,  hi:10, unit:"次", kind:"db" }
+  ],
+  c_push: [
+    { n:"窄距俯卧撑",        eq:"bw", lo:6,  hi:10, unit:"次", kind:"bw" },
+    { n:"上斜窄距俯卧撑",    eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"钻石俯卧撑",        eq:"bw", lo:6,  hi:10, unit:"次", kind:"bw" },
+    { n:"书包地板卧推",      eq:"bag", lo:8, hi:12, unit:"次", kind:"bag" },
+    { n:"哑铃地板卧推",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db" },
+    { n:"弹力带站姿推胸",    eq:"band", lo:10, hi:15, unit:"次", kind:"band" }
+  ],
+  c_fly: [
+    { n:"俯身飞鸟(徒手)",    eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" },
+    { n:"俯身飞鸟(书包)",    eq:"bag", lo:10, hi:12, unit:"次", kind:"bag" },
+    { n:"俯身飞鸟(水瓶)",    eq:"db", lo:12, hi:15, unit:"次", kind:"db" },
+    { n:"弹力带反向飞鸟",    eq:"band", lo:12, hi:15, unit:"次", kind:"band" },
+    { n:"俯卧Y-T-W",         eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"俯身飞鸟停2秒",     eq:"db", lo:12, hi:15, unit:"次", kind:"db" }
+  ],
+  c_carry: [
+    { n:"农夫行走(书包)",    eq:"bag", lo:30, hi:40, unit:"米", kind:"bag" },
+    { n:"农夫行走(两个水瓶)", eq:"db", lo:40, hi:50, unit:"米", kind:"db" },
+    { n:"单臂农夫行走(书包)", eq:"bag", lo:20, hi:30, unit:"米", kind:"bag", side:true },
+    { n:"单臂农夫行走(水瓶)", eq:"db", lo:20, hi:30, unit:"米", kind:"db", side:true },
+    { n:"书包行走",          eq:"bag", lo:30, hi:40, unit:"米", kind:"bag" },
+    { n:"熊爬",              eq:"bw", lo:20, hi:30, unit:"米", kind:"bw", hint:"膝盖离地，背保持平" }
+  ],
+  c_abs: [
+    { n:"卷腹",              eq:"bw", lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"卷腹(慢放)",        eq:"bw", lo:10, hi:12, unit:"次", kind:"bw" },
+    { n:"反向卷腹",          eq:"bw", lo:10, hi:15, unit:"次", kind:"bw" },
+    { n:"仰卧举腿",          eq:"bw", lo:10, hi:15, unit:"次", kind:"bw" },
+    { n:"死虫",              eq:"bw", lo:8,  hi:8,  unit:"次", kind:"bw", side:true },
+    { n:"屈膝悬垂举腿",      eq:"bar", lo:8, hi:10, unit:"次", kind:"bw" },
+    { n:"直腿悬垂举腿",      eq:"bar", lo:6, hi:10, unit:"次", kind:"bw" },
+    { n:"悬垂举膝",          eq:"bar", lo:8, hi:12, unit:"次", kind:"bw" }
+  ],
+  c_fin: [
+    { n:"靠墙静蹲",          eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"开合跳",            eq:"bw", lo:40, hi:60, unit:"秒", kind:"time" },
+    { n:"原地高抬腿",        eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"登山跑",            eq:"bw", lo:30, hi:45, unit:"秒", kind:"time" },
+    { n:"深蹲跳",            eq:"bw", lo:8,  hi:12, unit:"次", kind:"bw" },
+    { n:"波比跳",            eq:"bw", lo:6,  hi:10, unit:"次", kind:"bw" }
+  ],
+  g_squat: [
+    { n:"哑铃高脚杯深蹲",    eq:"db", lo:8,  hi:10, unit:"次", kind:"db" },
+    { n:"器械腿举",          eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"史密斯深蹲",        eq:"machine", lo:8, hi:10, unit:"次", kind:"machine" },
+    { n:"哑铃箭步蹲",        eq:"db", lo:8,  hi:10, unit:"次", kind:"db", side:true },
+    { n:"深蹲",              eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" }
+  ],
+  g_row: [
+    { n:"坐姿划船",          eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"哑铃单臂划船",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db", side:true },
+    { n:"高位下拉",          eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"弹力带坐姿划船",    eq:"band", lo:10, hi:15, unit:"次", kind:"band" },
+    { n:"桌下反向划船",      eq:"bw", lo:8, hi:12, unit:"次", kind:"bw" }
+  ],
+  g_press: [
+    { n:"哑铃卧推",          eq:"db", lo:8,  hi:10, unit:"次", kind:"db" },
+    { n:"器械推胸",          eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"哑铃地板卧推",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db" },
+    { n:"俯卧撑",            eq:"bw", lo:6,  hi:12, unit:"次", kind:"bw" }
+  ],
+  g_pulldown: [
+    { n:"高位下拉",          eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"引体向上",          eq:"bar", lo:3, hi:6,  unit:"次", kind:"bw" },
+    { n:"弹力带下拉",        eq:"band", lo:10, hi:15, unit:"次", kind:"band" },
+    { n:"哑铃俯身划船",      eq:"db", lo:8,  hi:12, unit:"次", kind:"db" },
+    { n:"桌下反向划船",      eq:"bw", lo:8, hi:12, unit:"次", kind:"bw" }
+  ],
+  g_rdl: [
+    { n:"哑铃罗马尼亚硬拉",  eq:"db", lo:10, hi:10, unit:"次", kind:"db" },
+    { n:"器械腿弯举",        eq:"machine", lo:10, hi:12, unit:"次", kind:"machine" },
+    { n:"单腿罗马尼亚硬拉",  eq:"db", lo:8,  hi:10, unit:"次", kind:"db", side:true },
+    { n:"书包罗马尼亚硬拉",  eq:"bag", lo:10, hi:12, unit:"次", kind:"bag" },
+    { n:"臀桥",              eq:"bw", lo:12, hi:15, unit:"次", kind:"bw" }
+  ]
+};
+
+/* 器械条件：bw 徒手永远可用；其余由用户勾选 */
+var EQUIP = [
+  { k:"bw",      label:"徒手" },
+  { k:"bag",     label:"书包" },
+  { k:"db",      label:"哑铃/水瓶" },
+  { k:"bar",     label:"单杠/桌沿" },
+  { k:"machine", label:"器械" },
+  { k:"band",    label:"弹力带" }
+];
+var EQ_LABEL = { bw:"徒手", bag:"书包", db:"哑铃/水瓶", bar:"单杠/桌沿", machine:"器械", band:"弹力带" };
+var EQ_BY_KIND = { bw:"bw", bag:"bag", db:"db", machine:"machine", time:"bw" };
+function eqOf(st){ return st.eq || EQ_BY_KIND[st.kind] || "bw"; }
+function availEquip(db){
+  var raw = (db && db.profile && db.profile.equip) || ["bw","bag","db","bar","machine"];
+  var out = [];
+  EQUIP.forEach(function(e){ if(e.k === "bw" || raw.indexOf(e.k) >= 0) out.push(e.k); });
+  return out;
+}
+
 /* 无法从日志推断、需要他自报的缺陷 */
 var TAGS = [
   { k:"圆肩含胸", pat:"后肩", note:"每天加一次门框胸肌拉伸 30 秒 ×2，坐着别驼背" },
@@ -845,6 +1065,85 @@ function stepIdx(slot, name){
 function minOf(a){ var m = Infinity; for(var i=0;i<a.length;i++) if(a[i] < m) m = a[i]; return m; }
 function avg(a){ if(!a.length) return null; var s = 0; for(var i=0;i<a.length;i++) s += a[i]; return s / a.length; }
 
+/* 当前器械条件下，这个位置还能做哪些动作（阶梯 + 替代库） */
+function candidates(slotKey, avail){
+  var slot = SLOT[slotKey];
+  if(!slot) return [];
+  var av = avail || [];
+  var out = [];
+  slot.steps.forEach(function(st){
+    var eq = eqOf(st);
+    if(av.indexOf(eq) < 0) return;
+    out.push({ n:st.n, eq:eq, lo:st.lo, hi:st.hi, unit:st.unit, side:!!st.side, kind:st.kind, mg:st.mg || slot.mg, hint:st.hint || "", from:"step" });
+  });
+  (ALT[slotKey] || []).forEach(function(a){
+    if(av.indexOf(a.eq) < 0) return;
+    out.push({ n:a.n, eq:a.eq, lo:a.lo, hi:a.hi, unit:a.unit, side:!!a.side, kind:a.kind, mg:a.mg || slot.mg, hint:a.hint || "", from:"alt" });
+  });
+  var seen = {}, res = [];
+  out.forEach(function(x){ if(!seen[x.n]){ seen[x.n] = 1; res.push(x); } });
+  return res;
+}
+
+/* 自动挑一个强度最接近原动作的替代 */
+function pickAlt(slotKey, item, avail){
+  var list = candidates(slotKey, avail);
+  var exact = list.filter(function(a){
+    return a.unit === item.unit && !!a.side === !!item.side && a.n !== item.name;
+  });
+  var pool = exact.length ? exact : list.filter(function(a){ return a.unit === item.unit && a.n !== item.name; });
+  if(!pool.length) return null;
+  var slot = SLOT[slotKey];
+  var anchorHi = (slot && slot.steps[item.anchor] ? slot.steps[item.anchor].hi : item.hi) || item.hi || 0;
+  var best = null, bestScore = Infinity;
+  pool.forEach(function(a, idx){
+    var score = Math.abs((a.hi || 0) - anchorHi) * 10 + (a.side === item.side ? 0 : 2) + idx * 0.01;
+    if(score < bestScore){ bestScore = score; best = a; }
+  });
+  return best;
+}
+
+/* 把「计划动作」换成当前器械可做的动作；组数、模式、进退阶标签都不动 */
+function applySwap(item, slotKey, db){
+  var av = availEquip(db);
+  var eq = item.eq || EQ_BY_KIND[item.kind] || "bw";
+  var out = {};
+  for(var k in item) out[k] = item[k];
+  out.eq = eq;
+  out.avail = av.indexOf(eq) >= 0;
+  if(!slotKey || !SLOT[slotKey]) return out;
+
+  var pick = db.profile && db.profile.swapPick && db.profile.swapPick[slotKey];
+  var use = null;
+  if(pick){
+    candidates(slotKey, av).forEach(function(a){
+      if(!use && a.n === pick) use = a;
+    });
+  } else if(db.profile && db.profile.autoSwap && out.avail === false){
+    use = pickAlt(slotKey, out, av);
+  }
+  if(!use || use.n === out.name) return out;
+
+  var old = out.name;
+  out.swapped = true;
+  out.orig = old;
+  out.anchor = item.anchor != null ? item.anchor : 0;
+  out.name = use.n;
+  out.eq = use.eq;
+  out.avail = av.indexOf(out.eq) >= 0;
+  out.kind = use.kind || out.kind;
+  out.lo = use.lo;
+  out.hi = use.hi;
+  out.unit = use.unit;
+  out.side = !!use.side;
+  out.mg = use.mg || out.mg;
+  out.hint = use.hint || "";
+  out.weight = (out.kind === "bw" || out.kind === "time") ? 0 : (out.weight || 0);
+  out.target = txt({ s:out.s, lo:out.lo, hi:out.hi, unit:out.unit, side:out.side });
+  out.why = "按器械条件替代「" + old + "」" + (out.why ? "；原计划：" + out.why : "");
+  return out;
+}
+
 /* 名字 → 模式/肌群 的索引，覆盖所有阶梯和补量动作 */
 var NAME2 = (function(){
   var m = {};
@@ -857,6 +1156,9 @@ var NAME2 = (function(){
   ACC.forEach(function(a){
     m[a.it.n] = { pat:a.pat, mg:a.it.mg || [], slot:null };
   });
+  for(var ak in ALT){
+    ALT[ak].forEach(function(a){ m[a.n] = { pat:SLOT[ak].pat, mg:a.mg || SLOT[ak].mg, slot:ak }; });
+  }
   return m;
 })();
 
@@ -869,6 +1171,7 @@ function entriesFor(db, slot, beforeWeek){
     var w = weekOf(s.date);
     if(w >= beforeWeek || w < beforeWeek - 4) return;
     (s.entries || []).forEach(function(e){
+      if(e.swapOf) return;               // 替换动作的记录不算原动作的进退阶依据
       var idx = stepIdx(slot, e.name);
       if(idx < 0) return;
       out.push({ date:s.date, week:w, step:idx, e:e, sess:s });
@@ -963,6 +1266,9 @@ function planSlot(db, slotKey, week, ctx){
     mg: nst.mg || slot.mg,
     s: s, lo: lo, hi: hi, unit: nst.unit, side: !!nst.side,
     kind: nst.kind,
+    eq: eqOf(nst),
+    anchor: toStep,
+    avail: availEquip(db).indexOf(eqOf(nst)) >= 0,
     weight: toWeight,
     target: txt({ s:s, lo:lo, hi:hi, unit:nst.unit, side:nst.side }),
     tag: tag,
@@ -980,7 +1286,7 @@ function tally(db, week){
       if(s.type === "GYM" || s.type === "CARDIO"){ /* 也算，GYM 是有效训练 */ }
       weeksWith[w] = true;
       (s.entries || []).forEach(function(e){
-        var meta = NAME2[e.name];
+        var meta = NAME2[e.name] || (e.pat ? { pat:e.pat } : null);
         if(!meta) return;
         var n = (e.sets || []).length;
         if(!n) return;
@@ -1085,7 +1391,7 @@ function buildWeek(db, week, opts){
     if(added.length >= 2) return;
     if(added.indexOf(pat) >= 0) return;
     var day = null, cand = null;
-    ACC.filter(function(a){ return a.pat === pat; }).forEach(function(a){
+    ACC.filter(function(a){ return a.pat === pat && availEquip(db).indexOf(eqOf(a.it)) >= 0; }).forEach(function(a){
       if(cand) return;
       var cbase = a.it.n.replace("(补量)", "");
       a.pref.forEach(function(t){
@@ -1105,11 +1411,19 @@ function buildWeek(db, week, opts){
     var item = {
       key:"acc_" + cand.it.n, slot:cand.it.n, name:it.n, pat:pat, mg:it.mg || [],
       s:it.s, lo:it.lo, hi:it.hi, unit:it.unit, side:!!it.side, kind:it.kind,
+      eq:eqOf(it), avail:availEquip(db).indexOf(eqOf(it)) >= 0,
       weight:it.w || 0, target:txt(it), tag:"+", why:"上周 " + pat + " 组数偏少（" + cov[pat].sets + "/" + cov[pat].target + "），补 1 个动作",
       hint:it.hint || "", from:""
     };
     day.items.splice(day.items.length - 1, 0, item);
     added.push(pat);
+  });
+
+  /* 按当前器械条件替换做不了的动作（补量动作保持原样，不参与替换） */
+  days.forEach(function(d){
+    d.items = d.items.map(function(it){
+      return applySwap(it, it.key.indexOf("acc_") === 0 ? "" : it.key, db);
+    });
   });
 
   /* 判读 */
@@ -1170,7 +1484,8 @@ function itemsFor(db, date, type){
   var day = p.days.filter(function(d){ return d.type === type; })[0];
   if(!day) return [];
   return day.items.map(function(it){
-    return { name:it.name, target:it.target, unit:it.unit, weight:it.weight, tag:it.tag, why:it.why, hint:it.hint };
+    return { name:it.name, target:it.target, unit:it.unit, weight:it.weight, tag:it.tag, why:it.why, hint:it.hint,
+      key:it.key, slotLabel:it.slot, pat:it.pat, eq:it.eq, swapped:!!it.swapped, orig:it.orig || "" };
   });
 }
 
@@ -1179,10 +1494,19 @@ function targetFor(db, date, type, name){
   var items = itemsFor(db, date, type);
   for(var i=0;i<items.length;i++) if(items[i].name === name) return items[i];
   var meta = NAME2[name];
-  return { name:name, target:"", unit: meta ? "次" : "次", weight:0, tag:"", why:"", hint:"" };
+  var eq = "";
+  if(meta && meta.slot){
+    candidates(meta.slot, EQUIP.map(function(e){ return e.k; })).forEach(function(c){
+      if(!eq && c.n === name) eq = c.eq;
+    });
+  }
+  return { name:name, target:"", unit:"次", weight:0, tag:"", why:"", hint:"",
+    key:meta && meta.slot ? meta.slot : "", slotLabel:"", pat:meta ? meta.pat : "",
+    eq:eq, swapped:false, orig:"" };
 }
 
-return { buildWeek: buildWeek, itemsFor: itemsFor, targetFor: targetFor, SLOTS: SLOT, TAGS: TAGS, COVER: COVER };
+return { buildWeek: buildWeek, itemsFor: itemsFor, targetFor: targetFor, SLOTS: SLOT, TAGS: TAGS, COVER: COVER,
+  EQUIP: EQUIP, EQ_LABEL: EQ_LABEL, availEquip: availEquip, candidates: candidates };
 })();
 /* ==================== 自适应周计划引擎 END ==================== */
 
@@ -1202,6 +1526,30 @@ function ptagHTML(tag){
 }
 function toneColor(tone){
   return tone === "bad" ? "var(--amber)" : tone === "warn" ? "var(--amber)" : "var(--accent)";
+}
+
+function equipBarHTML(plan){
+  var on = ADPT.availEquip(db);
+  var nUnavail = 0;
+  if(plan) plan.days.forEach(function(d){ d.items.forEach(function(it){ if(it.avail === false) nUnavail++; }); });
+  var chips = ADPT.EQUIP.map(function(e){
+    var active = on.indexOf(e.k) >= 0;
+    var lock = e.k === "bw";
+    return '<span class="chip' + (active ? ' on' : '') + (lock ? ' locked' : '') + '" data-equip="' + e.k + '"' +
+      ' title="' + (lock ? "徒手动作永远可用" : "点一下切换") + '">' + (active ? '✓ ' : '') + esc(e.label) + '</span>';
+  }).join("");
+  var auto = !!(db.profile && db.profile.autoSwap);
+  var picks = 0;
+  if(db.profile && db.profile.swapPick){ for(var k in db.profile.swapPick) if(db.profile.swapPick[k]) picks++; }
+  return '<div class="equipbar">' +
+    '<div class="equiphead"><b>今天能用</b><span class="hint">点掉没有的器械，做不了的动作可以一键换掉</span></div>' +
+    '<div class="tagpick">' + chips + '</div>' +
+    '<div class="equipact">' +
+      ((auto || nUnavail) ? '<button class="btn ghost" id="btn-auto-swap">' + (auto ? "按当前器械重换" : "一键替换 " + nUnavail + " 个做不了的动作") + '</button>' : '') +
+      ((auto || picks) ? '<button class="btn ghost" id="btn-reset-swap">恢复原计划</button>' : '') +
+    '</div>' +
+    '<div class="note" style="margin-top:8px">替换只换动作本身：组数、模式、目标肌群不变；周计划的加量/退阶仍按原动作算，替换记录不参与进退阶。</div>' +
+    '</div>';
 }
 
 function renderPlan(){
@@ -1235,6 +1583,7 @@ function renderPlan(){
           (isCur ? '' : '<button data-wk="0" style="width:auto;padding:0 12px;font-size:12px">回到本周</button>') +
         '</div>' +
       '</div>' +
+      equipBarHTML(p) +
       (sum.deload ? '<div class="note warn" style="margin-top:12px;padding:10px 12px;border:1px solid;border-radius:10px">减量周：' +
         esc(sum.deloadWhy || "第 7 周固定减量") + '。所有动作组数减半，重量不变，把疲劳放掉。</div>' : '') +
       (sum.noProgress && !sum.deload ? '<div class="note" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px">' +
@@ -1269,14 +1618,23 @@ function renderPlan(){
   var dayCards = p.days.map(function(d){
     var rec = doneByType[d.type];
     var rows = d.items.map(function(it){
-      var wtxt = it.weight ? (it.weight + " kg") : (it.kind === "time" ? "—" : "徒手");
+      var wtxt = it.weight ? (it.weight + " kg") : (it.kind === "time" ? "—" : (it.eq && it.eq !== "bw" ? "自选" : "徒手"));
+      var eqTxt = ADPT.EQ_LABEL[it.eq] || "徒手";
       var fromTxt = (it.from && it.from !== it.name) ? '<span class="pwhy">上周：' + esc(it.from) + '</span>' : '';
+      var swapTxt = it.swapped ? '<span class="pwhy swap">替代「' + esc(it.orig) + '」</span>' : '';
+      var noTxt = (it.avail === false) ? '<span class="pwhy bad">当前器械做不了 · 点「换动作」换同模式替代</span>' : '';
       var hintTxt = it.hint ? '<span class="pwhy">' + esc(it.hint) + '</span>' : '';
+      var cands = ADPT.candidates(it.key, ADPT.availEquip(db));
+      var swapBtn = (it.key && it.key.indexOf("acc_") !== 0 && cands.length > 1)
+        ? '<button class="swapbtn" data-swap="' + esc(it.key) + '" title="' +
+          esc(cands.map(function(c){ return c.n; }).join(" / ")) + '">换动作</button>'
+        : '';
       return '<tr>' +
-        '<td>' + esc(it.name) + fromTxt + hintTxt + '</td>' +
+        '<td><div class="exname"><span>' + esc(it.name) + '</span><span class="eqtag">' + esc(eqTxt) + '</span></div>' +
+          swapTxt + noTxt + fromTxt + hintTxt + '</td>' +
         '<td>' + esc(it.target) + '<span class="pw2">' + esc(wtxt) + '</span></td>' +
         '<td class="pw">' + esc(wtxt) + '</td>' +
-        '<td>' + ptagHTML(it.tag) + (it.why ? '<span class="pwhy">' + esc(it.why) + '</span>' : '') + '</td>' +
+        '<td>' + ptagHTML(it.tag) + (it.why ? '<span class="pwhy">' + esc(it.why) + '</span>' : '') + swapBtn + '</td>' +
         '</tr>';
     }).join("");
     return '<div class="card">' +
@@ -1320,6 +1678,7 @@ function renderPlan(){
     '<li><b>不加量</b>：上周正式训练少于 2 次，或平均睡眠 < 6.5h → 整周不加量，动作重量照旧。</li>' +
     '<li><b>减量</b>：第 7 周，或连续两周 RPE ≥ 8.5 平均、睡眠 < 6.3h → 组数减半，重量不变。</li>' +
     '<li><b>补薄</b>：按近两周实际组数对比目标，缺口最大的补 1 个动作，一周最多补 2 个；拉落后于推时优先补拉。</li>' +
+    '<li><b>器械/替换</b>：每个动作标了需要的器械；点掉没有的器械，再点「一键替换」，缺器械的动作会换成同一模式、同一部位、强度相近的替代，组数不变。替换记录不参与原动作的进退阶。</li>' +
     '<li>组数最多 3 组（表单就 3 格），加量靠负重、次数和补动作。</li>' +
     '<li>这套计划是算出来的，不单独存：改了上周的记录，这一周的计划会跟着变。</li>' +
     '</ul></details></div>';
@@ -1345,6 +1704,77 @@ function renderPlan(){
       save(); renderPlan(); toast(i >= 0 ? "已取消 " + t : "已记下 " + t + "，计划会针对性调整");
     });
   });
+
+  /* 器械条件 */
+  el.querySelectorAll("[data-equip]").forEach(function(c){
+    c.addEventListener("click", function(){
+      var k = c.getAttribute("data-equip");
+      if(k === "bw"){ toast("徒手动作永远可用"); return; }
+      var list = ADPT.availEquip(db).slice();
+      var i = list.indexOf(k);
+      if(i >= 0) list.splice(i, 1); else list.push(k);
+      if(list.indexOf("bw") < 0) list.unshift("bw");
+      db.profile.equip = list;
+      save(); renderPlan(); refreshTrainIfIdle();
+      toast(i >= 0 ? "已移除 " + ADPT.EQ_LABEL[k] : "已加入 " + ADPT.EQ_LABEL[k] + "，计划会按新条件重算");
+    });
+  });
+
+  var autoBtn = el.querySelector("#btn-auto-swap");
+  if(autoBtn) autoBtn.addEventListener("click", function(){
+    var had = !!(db.profile && db.profile.autoSwap);
+    var n = 0;
+    p.days.forEach(function(d){ d.items.forEach(function(it){ if(it.avail === false) n++; }); });
+    db.profile.autoSwap = true;
+    db.profile.swapPick = {};
+    save(); renderPlan(); refreshTrainIfIdle();
+    toast(had ? "已按当前器械重新替换" : (n ? "已替换 " + n + " 个当前做不了的动作" : "当前器械下所有动作都能做，不需要替换"));
+  });
+
+  var resetBtn = el.querySelector("#btn-reset-swap");
+  if(resetBtn) resetBtn.addEventListener("click", function(){
+    db.profile.autoSwap = false;
+    db.profile.swapPick = {};
+    save(); renderPlan(); refreshTrainIfIdle();
+    toast("已恢复原计划");
+  });
+
+  /* 单个动作循环换替代 */
+  el.querySelectorAll("[data-swap]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var key = b.getAttribute("data-swap");
+      var item = null;
+      p.days.forEach(function(d){ d.items.forEach(function(it){ if(it.key === key) item = it; }); });
+      if(!item) return;
+      var list = ADPT.candidates(key, ADPT.availEquip(db));
+      if(list.length < 2){ toast("当前器械条件下没有别的替代"); return; }
+      var idx = -1;
+      list.forEach(function(c, i){ if(c.n === item.name) idx = i; });
+      var next = list[(idx + 1) % list.length];
+      var original = item.swapped ? item.orig : item.name;
+      if(next.n === original){
+        if(db.profile.swapPick) delete db.profile.swapPick[key];
+        save(); renderPlan(); refreshTrainIfIdle(); toast("已恢复原动作「" + original + "」");
+      } else {
+        if(!db.profile.swapPick) db.profile.swapPick = {};
+        db.profile.swapPick[key] = next.n;
+        save(); renderPlan(); refreshTrainIfIdle(); toast("已换成「" + next.n + "」· " + (ADPT.EQ_LABEL[next.eq] || "徒手"));
+      }
+    });
+  });
+}
+
+/* 器械/替换变化后，如果训练表单还是空的，就同步成最新安排；已有输入则不动，避免吞掉用户填到一半的数据 */
+function refreshTrainIfIdle(){
+  try{
+    if(typeof buildForm !== "function") return;
+    var d = document.getElementById("f-date"), t = document.getElementById("f-type");
+    if(!d || !t || !document.getElementById("form-rows")) return;
+    var busy = false;
+    document.querySelectorAll("#form-rows .in-s").forEach(function(inp){ if(inp.value) busy = true; });
+    if(busy) return;
+    buildForm(t.value, d.value);
+  }catch(e){}
 }
 
 /* 总览页「本周计划」卡里的一句话摘要 */
@@ -1360,6 +1790,9 @@ function planBriefHTML(){
     if(!s.adv.length && !s.down.length) bits.push("动作重量都不变，先守住");
   }
   if(p.added.length) bits.push("补 " + p.added.length + " 个薄弱项");
+  var sw = 0;
+  p.days.forEach(function(d){ d.items.forEach(function(it){ if(it.swapped) sw++; }); });
+  if(sw) bits.push("按器械替换 " + sw + " 个");
   return '<div class="note" style="margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">' +
     '<span>' + (bits.length ? bits.join(" · ") : "还没有记录，先练一次就会开始调") + '</span>' +
     '<button class="btn ghost" id="btn-goplan" style="padding:7px 12px;min-height:38px;font-size:12.5px">看本周动作明细 →</button></div>';
@@ -1436,20 +1869,28 @@ function buildForm(type, date, sess){
       var t = null;
       try{ t = ADPT.targetFor(db, date, type, e.name); }catch(err){ t = null; }
       return { name: e.name, target: (t && t.target) || "", unit: e.unit || "次",
-               weight: e.weight || 0, tag: "", why: "", hint: (t && t.hint) || "" };
+               weight: e.weight || 0, tag: "", why: "", hint: (t && t.hint) || "",
+               key: e.slot || "", pat: e.pat || (t && t.pat) || "", eq: e.eq || (t && t.eq) || "",
+               swapped: !!e.swapOf, orig: e.swapOf || "" };
     });
   } else if(!src || !src.length){
     var t = TPL[type] || TPL.A;
     src = t.ex.map(function(ex){
-      return { name: ex[0], target: ex[1], unit: ex[2], weight: 0, tag: "", why: "", hint: "" };
+      return { name: ex[0], target: ex[1], unit: ex[2], weight: 0, tag: "", why: "", hint: "",
+               key: "", pat: "", eq: "", swapped: false, orig: "" };
     });
   }
   var html = src.map(function(ex){
     var why = ex.why ? '<div class="pwhy" style="margin:-2px 0 8px">' +
       (ex.tag === "↑" ? "↑ " : ex.tag === "↓" ? "↓ " : ex.tag === "+" ? "+ " : "") + esc(ex.why) + '</div>' : '';
-    return '<div class="ex-row" data-name="' + esc(ex.name) + '" data-unit="' + esc(ex.unit) + '">' +
-      '<div class="ex-head"><span class="ex-name">' + esc(ex.name) + '</span>' +
-      '<span class="ex-target">' + esc(ex.target || "") + '</span></div>' + why +
+    var swapNote = (ex.swapped && !ex.why) ? '<div class="pwhy swap" style="margin:-2px 0 8px">替代「' + esc(ex.orig) + '」</div>' : '';
+    var eqTxt = ADPT.EQ_LABEL[ex.eq] || "";
+    var eqTag = eqTxt ? '<span class="eqtag">' + esc(eqTxt) + '</span>' : '';
+    return '<div class="ex-row" data-name="' + esc(ex.name) + '" data-unit="' + esc(ex.unit) + '"' +
+      ' data-slot="' + esc(ex.key || "") + '" data-pat="' + esc(ex.pat || "") + '"' +
+      ' data-eq="' + esc(ex.eq || "") + '" data-swapof="' + esc(ex.orig || "") + '">' +
+      '<div class="ex-head"><span class="ex-name">' + esc(ex.name) + eqTag + '</span>' +
+      '<span class="ex-target">' + esc(ex.target || "") + '</span></div>' + why + swapNote +
       '<div class="sets">' +
         '<div><div class="lbl">第1组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
         '<div><div class="lbl">第2组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
@@ -1497,8 +1938,17 @@ function saveSession(){
     if(!sets.length) return;
     var w = num(row.querySelector(".in-w").value) || 0;
     var rpe = row.querySelector(".in-rpe").value;
-    entries.push({ name:row.getAttribute("data-name"), unit:row.getAttribute("data-unit"),
-                   weight:w, sets:sets, rpe:rpe ? +rpe : null });
+    var ent = { name:row.getAttribute("data-name"), unit:row.getAttribute("data-unit"),
+                weight:w, sets:sets, rpe:rpe ? +rpe : null };
+    var slot = row.getAttribute("data-slot") || "";
+    var pat = row.getAttribute("data-pat") || "";
+    var eq = row.getAttribute("data-eq") || "";
+    var swapOf = row.getAttribute("data-swapof") || "";
+    if(slot) ent.slot = slot;
+    if(pat) ent.pat = pat;
+    if(eq) ent.eq = eq;
+    if(swapOf) ent.swapOf = swapOf;
+    entries.push(ent);
   });
   if(!entries.length){ toast("至少填一个动作的次数"); return; }
   db.sessions = db.sessions.filter(function(s){ return !(s.date === date && s.type === type); });
