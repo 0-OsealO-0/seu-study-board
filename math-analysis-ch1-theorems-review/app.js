@@ -1,9 +1,7 @@
 (function () {
   "use strict";
 
-  const chapters = (window.MATH_REVIEW_CHAPTERS || []).concat(
-    window.MATH_REVIEW_EXERCISE_CHAPTERS || []
-  );
+  const chapters = (window.MATH_REVIEW_CHAPTERS || []).slice();
   const bookChapterMeta = {
     "1": {
       number: "1",
@@ -20,21 +18,6 @@
       title: "第三章",
       subtitle: "一元函数积分学"
     },
-    "4": {
-      number: "习题课",
-      title: "习题课",
-      subtitle: "数列极限 16 题"
-    },
-    "5": {
-      number: "习题课",
-      title: "习题课",
-      subtitle: "连续函数 22 题"
-    },
-    "6": {
-      number: "习题课",
-      title: "习题课",
-      subtitle: "求导法与中值定理 40 题"
-    }
   };
   chapters.forEach((chapter) => {
     chapter.bookChapter = String(chapter.bookChapter || chapter.number).split(".")[0];
@@ -213,9 +196,21 @@
     return section;
   }
 
-  function createProofDisclosure(steps) {
+  const PROOF_TYPES = new Set(["theorem", "corollary", "proposition"]);
+
+  function createProofDisclosure(steps, entry) {
     if (!steps || !steps.length) {
-      return null;
+      if (!entry || !PROOF_TYPES.has(entry.type)) {
+        return null;
+      }
+      const pending = createElement("section", "detail-section detail-section--proof");
+      pending.appendChild(createElement("h4", "detail-title", "完整论证"));
+      const pendingList = createElement("ul", "detail-list");
+      const pendingItem = createElement("li", "proof-pending");
+      appendMathText(pendingItem, `本页暂未录入分步证明；证明思路见上方「证明骨架」，原文见 ${entry.source}。`);
+      pendingList.appendChild(pendingItem);
+      pending.appendChild(pendingList);
+      return pending;
     }
 
     const disclosure = createElement("details", "proof-disclosure");
@@ -304,11 +299,11 @@
       [
         createField("适用条件", entry.conditions),
         createField("结论", entry.conclusion, "detail-section--conclusion"),
-        createField("一句话直觉", [entry.intuition]),
+        createField("一句话直觉", entry.intuition ? [entry.intuition] : null),
         createField("证明骨架", entry.proofIdea, "detail-section--proof"),
         createField("依赖", entry.dependencies, "detail-section--chips"),
         createField("易错点", entry.pitfalls, "detail-section--warning"),
-        createProofDisclosure(proofSteps)
+        createProofDisclosure(proofSteps, entry)
       ].forEach((field) => {
         if (field) {
           details.appendChild(field);
