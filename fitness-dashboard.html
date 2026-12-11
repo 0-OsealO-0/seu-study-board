@@ -1194,14 +1194,17 @@ function planSlot(db, slotKey, week, ctx){
     if(!prev && hist[i].week === week-1) prev = hist[i];
     if(!prev2 && hist[i].week === week-2) prev2 = hist[i];
   }
-  var si = prev ? prev.step : (last ? last.step : 0);
+  /* 上周没练这个动作（比如 A/B/A' 轮换，这周只轮到 A'）时，退回最近一次记录当基线：
+     重量、组数、阶梯接着上次走，但本轮不加量（见下面 !prev 分支） */
+  var base = prev || last;
+  var si = base ? base.step : 0;
   if(si >= slot.steps.length) si = slot.steps.length-1;
   var st = slot.steps[si];
 
-  var sets = prev ? (prev.e.sets || []) : [];
-  var weight = prev ? (Number(prev.e.weight) || 0) : 0;
+  var sets = base ? (base.e.sets || []) : [];
+  var weight = base ? (Number(base.e.weight) || 0) : 0;
   if(!weight) weight = st.w || 0;            // 徒手记 0 时回落到该阶默认负重
-  var rpe = prev ? prev.e.rpe : null;
+  var rpe = base ? base.e.rpe : null;
 
   var tag = "=", why = "", toStep = si, toWeight = weight, reduceSets = false;
   var top = sets.length >= st.s && minOf(sets) >= st.hi;
@@ -1209,7 +1212,12 @@ function planSlot(db, slotKey, week, ctx){
   var twoUnder = under && prev2 && prev2.step >= si && prev2.e.sets && prev2.e.sets.length && minOf(prev2.e.sets) < slot.steps[Math.min(prev2.step, si)].lo;
 
   if(!prev){
-    why = last ? "上周没练这个动作，先维持找回感觉" : "第一次做，把动作做标准";
+    if(last){
+      var gapW = week - last.week;
+      why = "上次练这个动作是 " + gapW + " 周前（" + last.date.slice(5) + "），这次不换动作，先按那次的重量和次数找回感觉";
+    } else {
+      why = "第一次做，把动作做标准";
+    }
   } else if(twoUnder){
     if(si > 0){ toStep = si-1; toWeight = slot.steps[toStep].w || 0; tag = "↓"; why = "连续两周没到下限，退一阶重来"; }
     else if((st.kind === "bag" || st.kind === "db") && weight > 0){ toWeight = Math.max(0, Math.round((weight-2.5)*2)/2); tag = "↓"; why = "连续两周没到下限，减 2.5kg"; }
@@ -1274,7 +1282,8 @@ function planSlot(db, slotKey, week, ctx){
     tag: tag,
     why: why,
     hint: nst.hint || "",
-    from: prev ? prev.e.name : ""
+    from: base ? base.e.name : "",
+    fromLabel: base ? (base.week === week-1 ? "上周" : base.date.slice(5)) : ""
   };
 }
 
@@ -1620,7 +1629,7 @@ function renderPlan(){
     var rows = d.items.map(function(it){
       var wtxt = it.weight ? (it.weight + " kg") : (it.kind === "time" ? "—" : (it.eq && it.eq !== "bw" ? "自选" : "徒手"));
       var eqTxt = ADPT.EQ_LABEL[it.eq] || "徒手";
-      var fromTxt = (it.from && it.from !== it.name) ? '<span class="pwhy">上周：' + esc(it.from) + '</span>' : '';
+      var fromTxt = (it.from && it.from !== it.name) ? '<span class="pwhy">' + esc(it.fromLabel || "上周") + '：' + esc(it.from) + '</span>' : '';
       var swapTxt = it.swapped ? '<span class="pwhy swap">替代「' + esc(it.orig) + '」</span>' : '';
       var noTxt = (it.avail === false) ? '<span class="pwhy bad">当前器械做不了 · 点「换动作」换同模式替代</span>' : '';
       var hintTxt = it.hint ? '<span class="pwhy">' + esc(it.hint) + '</span>' : '';
