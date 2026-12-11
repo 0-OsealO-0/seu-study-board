@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>健身进度看板</title>
-<meta name="dash-ver" content="2026-12-07.2">
+<meta name="dash-ver" content="2026-12-07.3">
 <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="pragma" content="no-cache">
 <style>
@@ -115,10 +115,14 @@ tr:last-child td{border-bottom:0}
 .ex-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px}
 .ex-name{font-weight:600;font-size:14px}
 .ex-target{color:var(--muted);font-size:12px;white-space:nowrap}
-.sets{display:grid;grid-template-columns:repeat(3,1fr) 76px 76px;gap:8px;align-items:end}
-@media(max-width:620px){.sets{grid-template-columns:repeat(3,1fr) 70px;gap:6px}}
+.sets{display:flex;gap:8px;align-items:end}
+.sets .setcol{flex:1 1 0;min-width:0}
+.sets .setcol.fx{flex:0 0 76px}
+@media(max-width:620px){.sets{gap:6px}.sets .setcol.fx{flex-basis:70px}}
 .sets .lbl{font-size:11px;color:var(--muted);text-align:center;margin-bottom:3px}
 .sets input{text-align:center;padding:8px 4px}
+.addset{margin-top:8px;padding:4px 10px;min-height:30px;border:1px dashed var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:11.5px;cursor:pointer}
+.addset:hover{color:var(--accent);border-color:var(--accent)}
 .del{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;cursor:pointer;padding:4px 9px;font-size:12px}
 .del:hover{color:#f87171;border-color:#f87171}
 .edit{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;cursor:pointer;padding:4px 9px;font-size:12px;margin-right:6px}
@@ -195,7 +199,8 @@ tr:last-child td{border-bottom:0}
   .kpi .d{font-size:11.5px}
   .ex-head{flex-wrap:wrap;gap:3px}
   .ex-target{font-size:11.5px}
-  .sets{grid-template-columns:repeat(3,1fr);gap:8px}
+  .sets{gap:6px}
+  .sets .setcol.fx{flex-basis:64px}
   input,select,textarea{font-size:16px}
   .hm{grid-template-columns:32px repeat(7,minmax(0,1fr));gap:4px}
   .cell{width:100%;height:auto;aspect-ratio:1;border-radius:7px}
@@ -228,6 +233,7 @@ tr:last-child td{border-bottom:0}
 .ptab td:nth-child(4){min-width:130px}
 .ptab .pw2{display:none}
 .equipbar{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.venuepick{padding-bottom:10px;border-bottom:1px dashed var(--line)}
 .equiphead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
 .equiphead b{font-size:13px;color:var(--text)}
 .equipact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -412,7 +418,7 @@ function planTypeFor(s){                                  // 某天按周计划�
 function defaultDB(){
   return {
     profile: { sex:"男", age:19, height:179, startWeight:68, goalWeight:71, startDate:PLAN_START,
-      equip:["bw","bag","db","bar","machine"], autoSwap:false, swapPick:{} },
+      venue:"home", equip:["bw","bag","db","bar","bench","band"], autoSwap:false, swapPick:{} },
     body: [{ date:"2026-11-27", weight:68, waist:"", chest:"", arm:"", thigh:"", note:"起始" }],
     sessions: [],
     meals: [],
@@ -433,7 +439,12 @@ function loadDB(){
   if(!raw) return base;
   try {
     var d = JSON.parse(raw);
-    base.profile = Object.assign(base.profile, d.profile || {});
+    var dp = d.profile || {};
+    base.profile = Object.assign(base.profile, dp);
+    if(!Array.isArray(base.profile.equip)) base.profile.equip = ["bw","bag","db","bar","bench","band"];
+    if(base.profile.equip.indexOf("bench") < 0) base.profile.equip.push("bench");
+    if(dp.venue == null) base.profile.venue = "custom";
+    if(!base.profile.swapPick || typeof base.profile.swapPick !== "object") base.profile.swapPick = {};
     base.body = Array.isArray(d.body) ? d.body : base.body;
     base.sessions = Array.isArray(d.sessions) ? d.sessions : [];
     base.meals = Array.isArray(d.meals) ? d.meals : [];
@@ -1677,6 +1688,14 @@ function toneColor(tone){
   return tone === "bad" ? "var(--amber)" : tone === "warn" ? "var(--amber)" : "var(--accent)";
 }
 
+function venueChipsHTML(){
+  var cur = (db.profile && db.profile.venue) || "custom";
+  return ADPT.VENUES.map(function(v){
+    var active = cur === v.k;
+    return '<span class="chip' + (active ? ' on' : '') + '" data-venue="' + v.k + '"' +
+      ' title="' + esc(v.note) + '">' + (active ? '✓ ' : '') + esc(v.label) + '</span>';
+  }).join("");
+}
 function equipBarHTML(plan){
   var on = ADPT.availEquip(db);
   var nUnavail = 0;
@@ -1691,13 +1710,17 @@ function equipBarHTML(plan){
   var picks = 0;
   if(db.profile && db.profile.swapPick){ for(var k in db.profile.swapPick) if(db.profile.swapPick[k]) picks++; }
   return '<div class="equipbar">' +
-    '<div class="equiphead"><b>今天能用</b><span class="hint">点掉没有的器械，做不了的动作可以一键换掉</span></div>' +
+    '<div class="venuepick">' +
+      '<div class="equiphead"><b>今天在哪练</b><span class="hint">先选场景，再按实际器械微调</span></div>' +
+      '<div class="tagpick">' + venueChipsHTML() + '</div>' +
+    '</div>' +
+    '<div class="equiphead" style="margin-top:12px"><b>今天能用</b><span class="hint">点掉没有的器械，做不了的动作可以一键换掉</span></div>' +
     '<div class="tagpick">' + chips + '</div>' +
     '<div class="equipact">' +
       ((auto || nUnavail) ? '<button class="btn ghost" id="btn-auto-swap">' + (auto ? "按当前器械重换" : "一键替换 " + nUnavail + " 个做不了的动作") + '</button>' : '') +
       ((auto || picks) ? '<button class="btn ghost" id="btn-reset-swap">恢复原计划</button>' : '') +
     '</div>' +
-    '<div class="note" style="margin-top:8px">替换只换动作本身：组数、模式、目标肌群不变；周计划的加量/退阶仍按原动作算，替换记录不参与进退阶。</div>' +
+    '<div class="note" style="margin-top:8px">替换只换动作本身：同动作模式、同目标肌群、同计量方式（次/秒/米）；优先不同器械和小空间。组数不变，替换记录不参与原动作的进退阶。</div>' +
     '</div>';
 }
 
@@ -1771,16 +1794,24 @@ function renderPlan(){
       var eqTxt = ADPT.EQ_LABEL[it.eq] || "徒手";
       var fromTxt = (it.from && it.from !== it.name) ? '<span class="pwhy">' + esc(it.fromLabel || "上周") + '：' + esc(it.from) + '</span>' : '';
       var swapTxt = it.swapped ? '<span class="pwhy swap">替代「' + esc(it.orig) + '」</span>' : '';
-      var noTxt = (it.avail === false) ? '<span class="pwhy bad">当前器械做不了 · 点「换动作」换同模式替代</span>' : '';
+      var meta = [];
+      var needs = it.needs || [];
+      if(needs.length) meta.push("需" + needs.map(function(n){ return ADPT.EQ_LABEL[n] || n; }).join("/"));
+      if(it.space === "large") meta.push("需较大空间");
+      else if(it.space === "small" && it.eq && it.eq !== "bw") meta.push("小空间");
+      var metaTxt = meta.length ? '<span class="pwhy">' + esc(meta.join(" · ")) + '</span>' : '';
       var hintTxt = it.hint ? '<span class="pwhy">' + esc(it.hint) + '</span>' : '';
-      var cands = ADPT.candidates(it.key, ADPT.availEquip(db));
+      var cands = ADPT.candidates(it.key, ADPT.availEquip(db), true);
+      var noTxt = (it.avail === false)
+        ? '<span class="pwhy bad">当前器械做不了' + (cands.length > 1 ? ' · 点「换动作」换同目标替代' : ' · 暂无同目标替代') + '</span>'
+        : '';
       var swapBtn = (it.key && it.key.indexOf("acc_") !== 0 && cands.length > 1)
         ? '<button class="swapbtn" data-swap="' + esc(it.key) + '" title="' +
           esc(cands.map(function(c){ return c.n; }).join(" / ")) + '">换动作</button>'
         : '';
       return '<tr>' +
         '<td><div class="exname"><span>' + esc(it.name) + '</span><span class="eqtag">' + esc(eqTxt) + '</span></div>' +
-          swapTxt + noTxt + fromTxt + hintTxt + '</td>' +
+          swapTxt + noTxt + metaTxt + fromTxt + hintTxt + '</td>' +
         '<td>' + esc(it.target) + '<span class="pw2">' + esc(wtxt) + '</span></td>' +
         '<td class="pw">' + esc(wtxt) + '</td>' +
         '<td>' + ptagHTML(it.tag) + (it.why ? '<span class="pwhy">' + esc(it.why) + '</span>' : '') + swapBtn + '</td>' +
@@ -1827,8 +1858,8 @@ function renderPlan(){
     '<li><b>不加量</b>：上周正式训练少于 2 次，或平均睡眠 < 6.5h → 整周不加量，动作重量照旧。</li>' +
     '<li><b>减量</b>：第 7 周，或连续两周 RPE ≥ 8.5 平均、睡眠 < 6.3h → 组数减半，重量不变。</li>' +
     '<li><b>补薄</b>：按近两周实际组数对比目标，缺口最大的补 1 个动作，一周最多补 2 个；拉落后于推时优先补拉。</li>' +
-    '<li><b>器械/替换</b>：每个动作标了需要的器械；点掉没有的器械，再点「一键替换」，缺器械的动作会换成同一模式、同一部位、强度相近的替代，组数不变。替换记录不参与原动作的进退阶。</li>' +
-    '<li>组数最多 3 组（表单就 3 格），加量靠负重、次数和补动作。</li>' +
+    '<li><b>器械/替换</b>：每个动作标了需要的器械和家具；先选「宿舍 / 家中 / 健身房」，再点掉没有的器械。缺器械的动作会换成同动作模式、同主目标肌群、同计量方式（次/秒/米）的替代，优先不同器械和小空间；组数不变。替换记录不参与原动作的进退阶。</li>' +
+    '<li>组数按计划给格（计划 2 组就 2 格，计划里单动作最多 3 组），临时多做一组可以点「+1 组」；加量靠负重、次数和补动作。</li>' +
     '<li>这套计划是算出来的，不单独存：改了上周的记录，这一周的计划会跟着变。</li>' +
     '</ul></details></div>';
 
@@ -1854,6 +1885,24 @@ function renderPlan(){
     });
   });
 
+  /* 场地预设 */
+  el.querySelectorAll("[data-venue]").forEach(function(c){
+    c.addEventListener("click", function(){
+      var k = c.getAttribute("data-venue");
+      if(k === "custom"){
+        db.profile.venue = "custom";
+        save(); renderPlan(); refreshTrainIfIdle();
+        toast("已切到自定义，按下面器械微调");
+        return;
+      }
+      var v = ADPT.applyVenue(db, k);
+      if(!v) return;
+      db.profile.swapPick = {};
+      save(); renderPlan(); refreshTrainIfIdle();
+      toast("已套用「" + v.label + "」：" + v.note);
+    });
+  });
+
   /* 器械条件 */
   el.querySelectorAll("[data-equip]").forEach(function(c){
     c.addEventListener("click", function(){
@@ -1864,6 +1913,8 @@ function renderPlan(){
       if(i >= 0) list.splice(i, 1); else list.push(k);
       if(list.indexOf("bw") < 0) list.unshift("bw");
       db.profile.equip = list;
+      db.profile.venue = "custom";
+      db.profile.swapPick = {};
       save(); renderPlan(); refreshTrainIfIdle();
       toast(i >= 0 ? "已移除 " + ADPT.EQ_LABEL[k] : "已加入 " + ADPT.EQ_LABEL[k] + "，计划会按新条件重算");
     });
@@ -1895,8 +1946,8 @@ function renderPlan(){
       var item = null;
       p.days.forEach(function(d){ d.items.forEach(function(it){ if(it.key === key) item = it; }); });
       if(!item) return;
-      var list = ADPT.candidates(key, ADPT.availEquip(db));
-      if(list.length < 2){ toast("当前器械条件下没有别的替代"); return; }
+      var list = ADPT.candidates(key, ADPT.availEquip(db), true);
+      if(list.length < 2){ toast("当前器械条件下没有同目标的替代"); return; }
       var idx = -1;
       list.forEach(function(c, i){ if(c.n === item.name) idx = i; });
       var next = list[(idx + 1) % list.length];
@@ -1978,7 +2029,7 @@ function renderTrain(){
         '<div><label>状态</label><select id="f-mood"><option value="">—</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>' +
       '</div>' +
       '<div id="form-rows"></div>' +
-      '<div class="note" style="margin:6px 0 14px">负重填 kg，徒手填 0 或留空；秒数类动作（平板、侧平板）在次数框里填秒数。要改以前的记录：在下面历史里点「编辑」，改完保存会覆盖那条（同一天同一类型只保存一条）。</div>' +
+      '<div class="note" style="margin:6px 0 14px">组数按计划给格（计划 2 组就只有 2 格），临时多做一组点「+1 组」。负重填 kg，徒手填 0 或留空；秒数类动作（平板、侧平板）在次数框里填秒数。要改以前的记录：在下面历史里点「编辑」，改完保存会覆盖那条（同一天同一类型只保存一条）。</div>' +
       '<button class="btn" id="btn-save">保存这次训练</button>' +
     '</div>' +
     '<div class="card"><h2>历史记录 <span class="hint">共 ' + hist.length + ' 条</span></h2>' + histHTML + '</div>';
@@ -2007,17 +2058,29 @@ function renderTrain(){
   });
 }
 
+/* 计划几组就给几个填空；计划没写组数时从「3×8–12」里读，读不到只给一格（有氧这种） */
+function setCountFor(ex){
+  if(ex && ex.sets > 0) return Math.min(6, ex.sets);
+  var m = String((ex && ex.target) || "").match(/(\d+)\s*[×x]/);
+  if(m) return Math.min(6, Math.max(1, parseInt(m[1], 10)));
+  return 1;
+}
+function setLabel(unit, i){
+  return unit === "分钟" ? (i === 1 ? "时长" : "第" + i + "组") : "第" + i + "组";
+}
+
 function buildForm(type, date, sess){
   date = date || (document.getElementById("f-date") || {}).value || todayStr();
   var src = null;
   try{ src = (type === "CARDIO") ? null : ADPT.itemsFor(db, date, type); }catch(e){ src = null; }
   var isHist = !!(sess && sess.length);
   if(isHist){
-    /* 编辑历史：按当初记的名字显示，别被重算后的新名字盖掉 */
+    /* 编辑历史：按当初记的名字显示，别被重算后的新名字盖掉；格数跟原来记的组数走 */
     src = sess.map(function(e){
       var t = null;
       try{ t = ADPT.targetFor(db, date, type, e.name); }catch(err){ t = null; }
       return { name: e.name, target: (t && t.target) || "", unit: e.unit || "次",
+               sets: (e.sets || []).length || 1,
                weight: e.weight || 0, tag: "", why: "", hint: (t && t.hint) || "",
                key: e.slot || "", pat: e.pat || (t && t.pat) || "", eq: e.eq || (t && t.eq) || "",
                swapped: !!e.swapOf, orig: e.swapOf || "" };
@@ -2025,7 +2088,7 @@ function buildForm(type, date, sess){
   } else if(!src || !src.length){
     var t = TPL[type] || TPL.A;
     src = t.ex.map(function(ex){
-      return { name: ex[0], target: ex[1], unit: ex[2], weight: 0, tag: "", why: "", hint: "",
+      return { name: ex[0], target: ex[1], unit: ex[2], sets: 0, weight: 0, tag: "", why: "", hint: "",
                key: "", pat: "", eq: "", swapped: false, orig: "" };
     });
   }
@@ -2035,23 +2098,44 @@ function buildForm(type, date, sess){
     var swapNote = (ex.swapped && !ex.why) ? '<div class="pwhy swap" style="margin:-2px 0 8px">替代「' + esc(ex.orig) + '」</div>' : '';
     var eqTxt = ADPT.EQ_LABEL[ex.eq] || "";
     var eqTag = eqTxt ? '<span class="eqtag">' + esc(eqTxt) + '</span>' : '';
+    var nSets = setCountFor(ex);
+    var setCells = "";
+    for(var si = 1; si <= nSets; si++){
+      setCells += '<div class="setcol"><div class="lbl">' + setLabel(ex.unit, si) +
+        '</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>';
+    }
+    var weightCell = (type === "CARDIO"
+      ? '<div class="setcol fx"><div class="lbl">负重</div><input type="number" class="in-w" value="0" min="0" readonly></div>'
+      : '<div class="setcol fx"><div class="lbl">负重kg</div><input type="number" class="in-w" inputmode="decimal" min="0" placeholder="0" value="' + (ex.weight ? ex.weight : "") + '"></div>');
+    var rpeCell = '<div class="setcol fx"><div class="lbl">RPE</div><select class="in-rpe"><option value="">—</option>' +
+      '<option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>';
     return '<div class="ex-row" data-name="' + esc(ex.name) + '" data-unit="' + esc(ex.unit) + '"' +
       ' data-slot="' + esc(ex.key || "") + '" data-pat="' + esc(ex.pat || "") + '"' +
       ' data-eq="' + esc(ex.eq || "") + '" data-swapof="' + esc(ex.orig || "") + '">' +
       '<div class="ex-head"><span class="ex-name">' + esc(ex.name) + eqTag + '</span>' +
       '<span class="ex-target">' + esc(ex.target || "") + '</span></div>' + why + swapNote +
-      '<div class="sets">' +
-        '<div><div class="lbl">第1组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
-        '<div><div class="lbl">第2组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
-        '<div><div class="lbl">第3组</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—"></div>' +
-        (type === "CARDIO"
-          ? '<div><div class="lbl">负重</div><input type="number" class="in-w" value="0" min="0" readonly></div>'
-          : '<div><div class="lbl">负重kg</div><input type="number" class="in-w" inputmode="decimal" min="0" placeholder="0" value="' + (ex.weight ? ex.weight : "") + '"></div>') +
-        '<div><div class="lbl">RPE</div><select class="in-rpe"><option value="">—</option>' +
-          '<option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>' +
-      '</div></div>';
+      '<div class="sets">' + setCells + weightCell + rpeCell + '</div>' +
+      '<button type="button" class="addset" data-addset>+1 组</button>' +
+      '</div>';
   }).join("");
   document.getElementById("form-rows").innerHTML = html;
+  /* 计划外的临时加组：点一下补一格，最多 5 格 */
+  document.querySelectorAll("#form-rows [data-addset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var row = btn.parentNode;
+      if(!row) return;
+      var box = row.querySelector(".sets");
+      var ins = row.querySelectorAll(".in-s");
+      if(ins.length >= 5){ toast("一张表最多记 5 组"); return; }
+      var d = document.createElement("div");
+      d.className = "setcol";
+      d.innerHTML = '<div class="lbl">' + setLabel(row.getAttribute("data-unit"), ins.length + 1) +
+        '</div><input type="number" class="in-s" inputmode="numeric" min="0" placeholder="—">';
+      box.insertBefore(d, box.querySelector(".setcol.fx"));
+      var inp = d.querySelector("input");
+      if(inp) inp.focus();
+    });
+  });
 }
 
 function fillForm(s){
