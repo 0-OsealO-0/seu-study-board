@@ -813,6 +813,14 @@ var SLOT = {
     { n:"哑铃罗马尼亚硬拉", s:3, lo:10, hi:10, unit:"次", kind:"db", w:10, cap:30 }]}
 };
 
+/* 每个位置的主目标肌群；替代先按它过滤，避免「同模式但练错部位」 */
+var SLOT_TG = {
+  a_squat:"股四头", a_push:"胸", a_row:"背", a_hip:"臀", a_core:"核心", a_calf:"小腿",
+  b_lunge:"股四头", b_ohp:"肩", b_pull:"背", b_hip:"臀", b_anti:"核心", b_side:"核心",
+  c_squat:"股四头", c_push:"肱三", c_fly:"后肩", c_carry:"核心", c_abs:"核心", c_fin:"股四头",
+  g_squat:"股四头", g_row:"背", g_press:"胸", g_pulldown:"背", g_rdl:"腘绳"
+};
+
 var BASE_DAY = {
   "A":  ["a_squat","a_push","a_row","a_hip","a_core","a_calf"],
   "B":  ["b_lunge","b_ohp","b_pull","b_hip","b_anti","b_side"],
@@ -1018,20 +1026,74 @@ var ALT = {
   ]
 };
 
+/* 目标肌群例外：默认跟随位置，跨目标动作在这里单独标 */
+var ALT_TG = {
+  "钻石俯卧撑":"肱三", "窄距俯卧撑":"肱三", "上斜窄距俯卧撑":"肱三",
+  "书包地板卧推":"胸", "哑铃地板卧推":"胸", "弹力带站姿推胸":"胸",
+  "单腿罗马尼亚硬拉":"腘绳", "哑铃单腿罗马尼亚硬拉":"腘绳", "单腿罗马尼亚硬拉(书包)":"腘绳",
+  "臀桥":"臀",
+  "熊爬":"核心",
+  "俯身Y-T-W":"后肩", "俯卧Y-T-W":"后肩", "俯卧Y-T-W保持":"后肩", "俯身W划船":"后肩",
+  "开合跳":"股四头", "原地高抬腿":"股四头", "登山跑":"股四头", "波比跳":"股四头"
+};
+/* 额外需要长凳/床沿/椅的动作；bench 在器械栏里单独勾 */
+var NEEDS_BY_NAME = {
+  "箱式深蹲":["bench"], "单腿箱式深蹲":["bench"],
+  "保加利亚分腿蹲":["bench"], "负重保加利亚分腿蹲":["bench"],
+  "脚垫高俯卧撑":["bench"], "脚垫高窄距俯卧撑":["bench"],
+  "上斜俯卧撑(床沿)":["bench"], "上斜窄距俯卧撑":["bench"],
+  "哑铃卧推":["bench"], "坐姿哑铃肩推":["bench"],
+  "脚垫高单腿臀桥":["bench"]
+};
+
 /* 器械条件：bw 徒手永远可用；其余由用户勾选 */
 var EQUIP = [
   { k:"bw",      label:"徒手" },
   { k:"bag",     label:"书包" },
   { k:"db",      label:"哑铃/水瓶" },
   { k:"bar",     label:"单杠/桌沿" },
+  { k:"bench",   label:"长凳/床沿/椅" },
   { k:"machine", label:"器械" },
   { k:"band",    label:"弹力带" }
 ];
-var EQ_LABEL = { bw:"徒手", bag:"书包", db:"哑铃/水瓶", bar:"单杠/桌沿", machine:"器械", band:"弹力带" };
+var EQ_LABEL = { bw:"徒手", bag:"书包", db:"哑铃/水瓶", bar:"单杠/桌沿", bench:"长凳/床沿/椅", machine:"器械", band:"弹力带" };
 var EQ_BY_KIND = { bw:"bw", bag:"bag", db:"db", machine:"machine", time:"bw" };
 function eqOf(st){ return st.eq || EQ_BY_KIND[st.kind] || "bw"; }
+
+/* 场地预设：点一下套用一套器械，仍可单独勾 */
+var VENUES = [
+  { k:"dorm",   label:"宿舍",   note:"小空间，无单杠/器械",     equip:["bw","bag","db","bench","band"] },
+  { k:"home",   label:"家中",   note:"床沿/桌沿，可能有弹力带", equip:["bw","bag","db","bar","bench","band"] },
+  { k:"gym",    label:"健身房", note:"器械齐全",               equip:["bw","bag","db","bar","bench","machine","band"] },
+  { k:"custom", label:"自定义", note:"按下面勾选",             equip:null }
+];
+function applyVenue(db, k){
+  var v = null;
+  VENUES.forEach(function(x){ if(x.k === k) v = x; });
+  if(!v) return null;
+  if(!db.profile) db.profile = {};
+  db.profile.venue = k;
+  if(v.equip) db.profile.equip = v.equip.slice();
+  return v;
+}
+function slotTg(k){ return SLOT_TG[k] || (SLOT[k] && SLOT[k].mg && SLOT[k].mg[0]) || ""; }
+function tgOf(slotKey, x){ return (x && x.tg) || (x && ALT_TG[x.n]) || slotTg(slotKey); }
+function needsOf(x){ return (x && x.needs) || NEEDS_BY_NAME[(x && x.n) || ""] || []; }
+function needsOk(x, av){
+  var ns = needsOf(x);
+  for(var i=0;i<ns.length;i++) if(av.indexOf(ns[i]) < 0) return false;
+  return true;
+}
+function spaceOf(x){
+  if(x && x.space) return x.space;
+  if(!x) return "normal";
+  if(x.unit === "米" || x.kind === "machine") return "large";
+  if(/靠墙|箱式|跪姿|平板|死虫|卷腹|臀桥|提踵|侧桥|鸟狗|蚌式/.test(x.n || "")) return "small";
+  return "normal";
+}
+function smallVenue(db){ return !!(db && db.profile && db.profile.venue === "dorm"); }
 function availEquip(db){
-  var raw = (db && db.profile && db.profile.equip) || ["bw","bag","db","bar","machine"];
+  var raw = (db && db.profile && db.profile.equip) || EQUIP.map(function(e){ return e.k; });
   var out = [];
   EQUIP.forEach(function(e){ if(e.k === "bw" || raw.indexOf(e.k) >= 0) out.push(e.k); });
   return out;
@@ -1065,39 +1127,83 @@ function stepIdx(slot, name){
 function minOf(a){ var m = Infinity; for(var i=0;i<a.length;i++) if(a[i] < m) m = a[i]; return m; }
 function avg(a){ if(!a.length) return null; var s = 0; for(var i=0;i<a.length;i++) s += a[i]; return s / a.length; }
 
-/* 当前器械条件下，这个位置还能做哪些动作（阶梯 + 替代库） */
-function candidates(slotKey, avail){
+/* 当前器械条件下，这个位置还能做哪些动作（阶梯 + 替代库）
+   sameTargetOnly = true 时只返回同主目标肌群的动作 */
+function mkCand(slotKey, x, from){
+  var eq = x.eq || eqOf(x);
+  var slot = SLOT[slotKey];
+  return { n:x.n, eq:eq, lo:x.lo, hi:x.hi, unit:x.unit, side:!!x.side, kind:x.kind,
+    mg:x.mg || (slot && slot.mg) || [], hint:x.hint || "", from:from,
+    tg:x.tg || ALT_TG[x.n] || slotTg(slotKey), needs:needsOf(x),
+    space:spaceOf(x), hold:x.unit === "秒", track:x.unit === "米" };
+}
+
+function candidates(slotKey, avail, sameTargetOnly){
   var slot = SLOT[slotKey];
   if(!slot) return [];
   var av = avail || [];
   var out = [];
-  slot.steps.forEach(function(st){
-    var eq = eqOf(st);
-    if(av.indexOf(eq) < 0) return;
-    out.push({ n:st.n, eq:eq, lo:st.lo, hi:st.hi, unit:st.unit, side:!!st.side, kind:st.kind, mg:st.mg || slot.mg, hint:st.hint || "", from:"step" });
-  });
-  (ALT[slotKey] || []).forEach(function(a){
-    if(av.indexOf(a.eq) < 0) return;
-    out.push({ n:a.n, eq:a.eq, lo:a.lo, hi:a.hi, unit:a.unit, side:!!a.side, kind:a.kind, mg:a.mg || slot.mg, hint:a.hint || "", from:"alt" });
-  });
+  var stg = slotTg(slotKey);
+  function add(x, from){
+    var c = mkCand(slotKey, x, from);
+    if(av.indexOf(c.eq) < 0 || !needsOk(x, av)) return;
+    if(sameTargetOnly && c.tg !== stg) return;
+    out.push(c);
+  }
+  slot.steps.forEach(function(st){ add(st, "step"); });
+  (ALT[slotKey] || []).forEach(function(a){ add(a, "alt"); });
   var seen = {}, res = [];
   out.forEach(function(x){ if(!seen[x.n]){ seen[x.n] = 1; res.push(x); } });
   return res;
 }
 
-/* 自动挑一个强度最接近原动作的替代 */
-function pickAlt(slotKey, item, avail){
-  var list = candidates(slotKey, avail);
-  var exact = list.filter(function(a){
+/* 本位置的阶梯 + 替代库里一个可用动作都没有时（例如只剩徒手，却排到「哑铃罗马尼亚硬拉」），
+   到整张计划里找：by="tg" 同目标肌群，by="pat" 同动作模式（铰链/蹲/推/拉…）。
+   这样「只剩徒手」不会出现「有替代却提示做不了」。 */
+function poolBy(slotKey, avail, by){
+  var slot = SLOT[slotKey];
+  if(!slot) return [];
+  var av = avail || [];
+  var want = by === "pat" ? slot.pat : slotTg(slotKey);
+  var out = [], seen = {};
+  function add(k, x){
+    var c = mkCand(k, x, "pool");
+    if(av.indexOf(c.eq) < 0 || !needsOk(x, av)) return;
+    var hit = by === "pat" ? (SLOT[k] && SLOT[k].pat) === want : c.tg === want;
+    if(!hit || seen[c.n]) return;
+    seen[c.n] = 1;
+    out.push(c);
+  }
+  Object.keys(SLOT).forEach(function(k){ (SLOT[k].steps || []).forEach(function(x){ add(k, x); }); });
+  Object.keys(ALT).forEach(function(k){ (ALT[k] || []).forEach(function(x){ add(k, x); }); });
+  return out;
+}
+
+/* 自动挑一个强度最接近原动作的替代：同目标 > 不同器械 > 强度接近 */
+function pickAlt(slotKey, item, avail, db){
+  /* 只从同目标肌群里挑；没有就逐级放宽到同动作模式，仍没有才提示“暂无替代”，不跨模式硬换 */
+  var all = candidates(slotKey, avail, true);
+  if(!all.length) all = poolBy(slotKey, avail, "tg");
+  if(!all.length) all = poolBy(slotKey, avail, "pat");
+  if(!all.length) return null;
+  var exact = all.filter(function(a){
     return a.unit === item.unit && !!a.side === !!item.side && a.n !== item.name;
   });
-  var pool = exact.length ? exact : list.filter(function(a){ return a.unit === item.unit && a.n !== item.name; });
+  var pool = exact.length ? exact : all.filter(function(a){ return a.unit === item.unit && a.n !== item.name; });
+  /* 计量方式不同（秒 / 米 / 次）不硬换，宁可不换也不把平板换成次数 */
   if(!pool.length) return null;
   var slot = SLOT[slotKey];
   var anchorHi = (slot && slot.steps[item.anchor] ? slot.steps[item.anchor].hi : item.hi) || item.hi || 0;
+  var itg = item.tg || slotTg(slotKey);
+  var small = smallVenue(db);
   var best = null, bestScore = Infinity;
   pool.forEach(function(a, idx){
-    var score = Math.abs((a.hi || 0) - anchorHi) * 10 + (a.side === item.side ? 0 : 2) + idx * 0.01;
+    var score = (a.tg === itg ? 0 : 40)
+      + (a.eq !== item.eq ? -4 : 1)
+      + (small && a.space === "large" ? 8 : 0)
+      + Math.abs((a.hi || 0) - anchorHi) * 10
+      + (a.side === item.side ? 0 : 2)
+      + idx * 0.01;
     if(score < bestScore){ bestScore = score; best = a; }
   });
   return best;
@@ -1110,17 +1216,22 @@ function applySwap(item, slotKey, db){
   var out = {};
   for(var k in item) out[k] = item[k];
   out.eq = eq;
-  out.avail = av.indexOf(eq) >= 0;
+  out.tg = item.tg || (slotKey ? tgOf(slotKey, item) : "");
+  out.needs = needsOf(item);
+  out.space = spaceOf(item);
+  out.hold = out.unit === "秒";
+  out.track = out.unit === "米";
+  out.avail = av.indexOf(eq) >= 0 && needsOk(item, av);
   if(!slotKey || !SLOT[slotKey]) return out;
 
   var pick = db.profile && db.profile.swapPick && db.profile.swapPick[slotKey];
   var use = null;
   if(pick){
-    candidates(slotKey, av).forEach(function(a){
+    candidates(slotKey, av, true).forEach(function(a){
       if(!use && a.n === pick) use = a;
     });
   } else if(db.profile && db.profile.autoSwap && out.avail === false){
-    use = pickAlt(slotKey, out, av);
+    use = pickAlt(slotKey, out, av, db);
   }
   if(!use || use.n === out.name) return out;
 
@@ -1130,7 +1241,12 @@ function applySwap(item, slotKey, db){
   out.anchor = item.anchor != null ? item.anchor : 0;
   out.name = use.n;
   out.eq = use.eq;
-  out.avail = av.indexOf(out.eq) >= 0;
+  out.tg = use.tg || out.tg;
+  out.needs = needsOf(use);
+  out.space = spaceOf(use);
+  out.hold = use.unit === "秒";
+  out.track = use.unit === "米";
+  out.avail = av.indexOf(out.eq) >= 0 && needsOk(use, av);
   out.kind = use.kind || out.kind;
   out.lo = use.lo;
   out.hi = use.hi;
@@ -1138,7 +1254,9 @@ function applySwap(item, slotKey, db){
   out.side = !!use.side;
   out.mg = use.mg || out.mg;
   out.hint = use.hint || "";
-  out.weight = (out.kind === "bw" || out.kind === "time") ? 0 : (out.weight || 0);
+  /* 换了器械种类就不沿用原负重：器械 20kg 不能直接变成哑铃 20kg */
+  out.weight = (out.kind === "bw" || out.kind === "time" || out.kind === "band") ? 0
+    : (item.kind === out.kind ? (out.weight || 0) : 0);
   out.target = txt({ s:out.s, lo:out.lo, hi:out.hi, unit:out.unit, side:out.side });
   out.why = "按器械条件替代「" + old + "」" + (out.why ? "；原计划：" + out.why : "");
   return out;
@@ -1149,15 +1267,20 @@ var NAME2 = (function(){
   var m = {};
   for(var k in SLOT){
     SLOT[k].steps.forEach(function(st){
-      m[st.n] = { pat:SLOT[k].pat, mg:st.mg || SLOT[k].mg, slot:k };
+      m[st.n] = { pat:SLOT[k].pat, mg:st.mg || SLOT[k].mg, slot:k,
+        tg:tgOf(k, st), needs:needsOf(st), space:spaceOf(st) };
       (st.alias || []).forEach(function(a){ m[a] = m[st.n]; });
     });
   }
   ACC.forEach(function(a){
-    m[a.it.n] = { pat:a.pat, mg:a.it.mg || [], slot:null };
+    m[a.it.n] = { pat:a.pat, mg:a.it.mg || [], slot:null,
+      tg:(a.it.mg || [])[0] || a.pat, needs:needsOf(a.it), space:spaceOf(a.it) };
   });
   for(var ak in ALT){
-    ALT[ak].forEach(function(a){ m[a.n] = { pat:SLOT[ak].pat, mg:a.mg || SLOT[ak].mg, slot:ak }; });
+    ALT[ak].forEach(function(a){
+      m[a.n] = { pat:SLOT[ak].pat, mg:a.mg || SLOT[ak].mg, slot:ak,
+        tg:tgOf(ak, a), needs:needsOf(a), space:spaceOf(a) };
+    });
   }
   return m;
 })();
@@ -1188,6 +1311,7 @@ function sessionsOfWeek(db, w){
 /* ---------- 单个位置的一周安排 ---------- */
 function planSlot(db, slotKey, week, ctx){
   var slot = SLOT[slotKey];
+  var av = availEquip(db);
   var hist = entriesFor(db, slot, week);
   var prev = null, prev2 = null, last = hist[0] || null;
   for(var i=0;i<hist.length;i++){
@@ -1275,8 +1399,13 @@ function planSlot(db, slotKey, week, ctx){
     s: s, lo: lo, hi: hi, unit: nst.unit, side: !!nst.side,
     kind: nst.kind,
     eq: eqOf(nst),
+    tg: tgOf(slotKey, nst),
+    needs: needsOf(nst),
+    space: spaceOf(nst),
+    hold: nst.unit === "秒",
+    track: nst.unit === "米",
     anchor: toStep,
-    avail: availEquip(db).indexOf(eqOf(nst)) >= 0,
+    avail: av.indexOf(eqOf(nst)) >= 0 && needsOk(nst, av),
     weight: toWeight,
     target: txt({ s:s, lo:lo, hi:hi, unit:nst.unit, side:nst.side }),
     tag: tag,
@@ -1400,7 +1529,10 @@ function buildWeek(db, week, opts){
     if(added.length >= 2) return;
     if(added.indexOf(pat) >= 0) return;
     var day = null, cand = null;
-    ACC.filter(function(a){ return a.pat === pat && availEquip(db).indexOf(eqOf(a.it)) >= 0; }).forEach(function(a){
+    ACC.filter(function(a){
+      var av = availEquip(db);
+      return a.pat === pat && av.indexOf(eqOf(a.it)) >= 0 && needsOk(a.it, av);
+    }).forEach(function(a){
       if(cand) return;
       var cbase = a.it.n.replace("(补量)", "");
       a.pref.forEach(function(t){
@@ -1417,10 +1549,13 @@ function buildWeek(db, week, opts){
     });
     if(!day || !cand) return;
     var it = clone(cand.it);
+    var av = availEquip(db);
     var item = {
       key:"acc_" + cand.it.n, slot:cand.it.n, name:it.n, pat:pat, mg:it.mg || [],
       s:it.s, lo:it.lo, hi:it.hi, unit:it.unit, side:!!it.side, kind:it.kind,
-      eq:eqOf(it), avail:availEquip(db).indexOf(eqOf(it)) >= 0,
+      eq:eqOf(it), tg:(it.mg || [])[0] || pat, needs:needsOf(it), space:spaceOf(it),
+      hold:it.unit === "秒", track:it.unit === "米",
+      avail:av.indexOf(eqOf(it)) >= 0 && needsOk(it, av),
       weight:it.w || 0, target:txt(it), tag:"+", why:"上周 " + pat + " 组数偏少（" + cov[pat].sets + "/" + cov[pat].target + "），补 1 个动作",
       hint:it.hint || "", from:""
     };
@@ -1494,7 +1629,9 @@ function itemsFor(db, date, type){
   if(!day) return [];
   return day.items.map(function(it){
     return { name:it.name, target:it.target, unit:it.unit, weight:it.weight, tag:it.tag, why:it.why, hint:it.hint,
-      key:it.key, slotLabel:it.slot, pat:it.pat, eq:it.eq, swapped:!!it.swapped, orig:it.orig || "" };
+      sets:it.s, key:it.key, slotLabel:it.slot, pat:it.pat, eq:it.eq, tg:it.tg || "", needs:it.needs || [],
+      space:it.space || "normal", hold:!!it.hold, track:!!it.track,
+      swapped:!!it.swapped, orig:it.orig || "" };
   });
 }
 
@@ -1511,11 +1648,14 @@ function targetFor(db, date, type, name){
   }
   return { name:name, target:"", unit:"次", weight:0, tag:"", why:"", hint:"",
     key:meta && meta.slot ? meta.slot : "", slotLabel:"", pat:meta ? meta.pat : "",
+    tg:meta && meta.tg ? meta.tg : "", needs:meta && meta.needs ? meta.needs : [],
+    space:meta && meta.space ? meta.space : "normal", hold:false, track:false,
     eq:eq, swapped:false, orig:"" };
 }
 
 return { buildWeek: buildWeek, itemsFor: itemsFor, targetFor: targetFor, SLOTS: SLOT, TAGS: TAGS, COVER: COVER,
-  EQUIP: EQUIP, EQ_LABEL: EQ_LABEL, availEquip: availEquip, candidates: candidates };
+  EQUIP: EQUIP, EQ_LABEL: EQ_LABEL, VENUES: VENUES, applyVenue: applyVenue,
+  availEquip: availEquip, candidates: candidates };
 })();
 /* ==================== 自适应周计划引擎 END ==================== */
 
