@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红书 Unit 2 词汇练习 · 15 题</title>
+<meta name="description" content="红书 Unit 2 词汇单选练习 15 题，提交后即时判分并显示解析。">
+<style>
+:root{
+  --ink:#1c2a23; --muted:#66776d; --paper:#f6f4ee; --card:#fffdf8;
+  --line:#e2dccd; --green:#1f6b4a; --green-d:#124430; --green-l:#e9f2ec;
+  --gold:#a8762a; --red:#a5432f; --shadow:0 1px 2px rgba(28,42,35,.05),0 10px 26px rgba(28,42,35,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 72px}
+header.hero{background:linear-gradient(135deg,#124430 0%,#1f6b4a 58%,#2c8a5f 100%);
+  color:#f4f8f4;padding:46px 0 40px;margin-bottom:26px}
+header.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.78;margin:0 0 10px}
+header.hero h1{margin:0;font-size:34px;line-height:1.25;font-weight:650;letter-spacing:.01em}
+header.hero .sub{margin:10px 0 0;font-size:15px;opacity:.85;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:8px 13px;font-size:13px;letter-spacing:.02em}
+.stats b{font-size:16px;font-weight:700;margin-right:4px}
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(246,244,238,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;cursor:pointer;transition:.16s}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+input.search{flex:1 1 220px;min-width:180px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input.search:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-l)}
+.section{margin:0 0 40px}
+.section > h2{font-size:19px;margin:0 0 4px;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+.section > h2 .cn{font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.14em}
+.section > .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+h3.group{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  margin:26px 0 12px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+  box-shadow:var(--shadow);transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#cfd8cf}
+.card .w{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .w b{font-size:18px;letter-spacing:.01em}
+.card .ipa{color:var(--muted);font-size:12.5px;font-family:"Cambria","Times New Roman",serif}
+.card .pos{font-size:11.5px;color:var(--green);background:var(--green-l);
+  border-radius:5px;padding:1px 6px;font-style:italic}
+.card .def{font-size:13.5px;margin:8px 0 0;color:#33453c}
+.card .zh{font-size:13px;color:var(--muted);margin:6px 0 0}
+.card .ex{font-size:12.5px;margin:8px 0 0;padding-left:11px;border-left:2px solid var(--green-l);color:#3d4f45}
+.card .ex i{color:var(--muted);font-style:normal;display:block;margin-top:2px}
+.card .collos{font-size:12px;color:var(--gold);margin-top:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);
+  border-radius:4px;padding:0 5px}
+.lp{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);
+  border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.lp .lp-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lp .lp-h .num{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.lp .lp-h .name{font-size:15.5px;font-weight:650}
+.lp .lp-h .loc{font-size:12px;color:var(--muted)}
+.lp .sent{font-family:"Cambria","Georgia",serif;font-size:15px;background:var(--green-l);
+  border-radius:8px;padding:10px 13px;margin:0 0 10px;color:#22392c}
+.lp .note{font-size:13.5px;color:#374a40;margin:0}
+.lp .note p{margin:0 0 6px}
+.lp .note p:last-child{margin-bottom:0}
+.lp .eg{font-size:12.8px;color:var(--muted);margin:8px 0 0}
+.lp .eg b{color:#374a40;font-weight:600}
+.para{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.para .p-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.para .p-h .badge{background:var(--green);color:#fff;font-size:11.5px;letter-spacing:.1em;
+  border-radius:5px;padding:2px 8px}
+.para .p-h .cap{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.para p{margin:0 0 8px;font-size:14.4px;line-height:1.95;text-indent:2em;color:#2d4037}
+.para p:last-child{margin-bottom:0}
+.pn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pn div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.pn .pn-en{display:block;font-size:13.8px;font-weight:600;color:#2b3d33;line-height:1.4}
+.pn .pn-zh{display:block;color:var(--muted);font-size:12.6px;margin-top:3px;line-height:1.5}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 13px;
+  display:flex;justify-content:space-between;gap:12px;font-size:13.4px}
+.pp span:first-child{color:#2b3d33}
+.pp span:last-child{color:var(--muted);font-size:12.8px;text-align:right}
+.practice-box{background:linear-gradient(135deg,#173d2c,#245c42);color:#eef5ee;
+  border-radius:16px;padding:24px 26px;display:flex;flex-wrap:wrap;gap:18px;
+  align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.practice-box h3{margin:0 0 6px;font-size:19px}
+.practice-box p{margin:0;font-size:13.5px;opacity:.85;max-width:620px}
+.btn{display:inline-block;background:#f6f1e6;color:#173d2c;border-radius:10px;
+  padding:11px 20px;font-size:14px;font-weight:650;white-space:nowrap}
+.btn:hover{text-decoration:none;background:#fff}
+.btn.ghost{background:transparent;color:#eef5ee;border:1px solid rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+footer.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:14px;display:none}
+
+/* practice */
+.quiz{max-width:900px;margin:0 auto}
+.q{background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:16px 19px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q .q-h{font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px;font-weight:700}
+.q .stem{font-size:14.6px;margin:0 0 12px;color:#26382e;line-height:1.7}
+.q .stem em{font-style:normal;border-bottom:1.5px solid var(--green);padding:0 2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;
+  padding:9px 12px;font-size:13.8px;cursor:pointer;background:#fff;transition:.14s}
+.opt:hover{border-color:#bfd0c4;background:#fbfdfa}
+.opt input{margin:3px 0 0;accent-color:var(--green)}
+.opt .lt{color:var(--muted);font-weight:700;font-size:12.5px}
+.opt.right{border-color:#2f8a5f;background:#eef8f1}
+.opt.wrong{border-color:#c26a52;background:#fdf0ec}
+.blank{border:none;border-bottom:1.6px solid var(--green);background:transparent;
+  font-size:14px;min-width:150px;padding:2px 6px;color:var(--ink);outline:none;font-family:inherit}
+.blank:focus{background:var(--green-l)}
+.blank.right{border-color:#2f8a5f;color:#1d6b46;font-weight:600}
+.blank.wrong{border-color:#c26a52;color:#a5432f}
+.ansline{font-size:12.8px;color:#1d6b46;margin-top:8px;display:none}
+.q.revealed .ansline{display:block}
+.qmsg{margin-top:8px;font-size:12.8px;display:none}
+.qmsg.show{display:block}
+.qmsg.ok{color:#1d6b46}.qmsg.no{color:#a5432f}
+.scorebar{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:22px}
+.scorebar .inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;
+  align-items:center;justify-content:space-between}
+.scorebar .sc{font-size:14px;color:var(--muted)}
+.scorebar .sc b{font-size:20px;color:var(--green)}
+.hint{font-size:12.6px;color:var(--muted);margin:0 0 18px}
+@media (max-width:640px){
+  header.hero h1{font-size:26px}
+  .wrap{padding:0 16px 56px}
+  .grid{grid-template-columns:1fr}
+  .pn{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Red Book · Unit 2</p>
+    <h1>Unit 2 词汇练习 · 15 题</h1>
+    <p class="sub">《红书Unit2词汇练习.docx》15 道单项选择。提交后即时判分，显示正确答案与解析。</p>
+    <ul class="stats"><li><b>15</b>选择题</li><li><b>15</b>考点</li></ul>
+  </div>
+</header>
+<div class="scorebar"><div class="inner">
+  <div class="sc" id="score">得分 <b>–</b> / 15</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="tab" onclick="grade()" style="background:var(--green);color:#fff;border-color:var(--green)">提交判分</button>
+    <button class="tab" onclick="reset()">重做</button>
+    <a class="tab" href="english-redbook-unit2-vocab-review-single.html" style="text-decoration:none">回到 Unit 2 词表</a>
+  </div></div></div>
+<div class="wrap"><div class="quiz">
+<p class="hint">题目来自《红书Unit2词汇练习.docx》，共 15 题，全部落在 Unit 2 词表（p.49–50）的 35 个词与 2 条表达里。做完提交看错题，再回 Unit 2 词表页搜索该词对应的搭配。</p>
+<div class="q" id="m0"><div class="q-h">Q1</div><p class="stem">The manager tried to ____ the nervous new employees that their jobs were safe despite the company’s recent restructuring.</p><div class="opts"><label class="opt"><input type="radio" name="q0" value="0"><span class="lt">A</span><span>assure</span></label><label class="opt"><input type="radio" name="q0" value="1"><span class="lt">B</span><span>assume</span></label><label class="opt"><input type="radio" name="q0" value="2"><span class="lt">C</span><span>insure</span></label><label class="opt"><input type="radio" name="q0" value="3"><span class="lt">D</span><span>ensure</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m1"><div class="q-h">Q2</div><p class="stem">Graduation day was a ____ moment, filled with pride at what they had achieved and sadness at leaving friends behind.</p><div class="opts"><label class="opt"><input type="radio" name="q1" value="0"><span class="lt">A</span><span>distressing</span></label><label class="opt"><input type="radio" name="q1" value="1"><span class="lt">B</span><span>bittersweet</span></label><label class="opt"><input type="radio" name="q1" value="2"><span class="lt">C</span><span>clear-cut</span></label><label class="opt"><input type="radio" name="q1" value="3"><span class="lt">D</span><span>straightforward</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m2"><div class="q-h">Q3</div><p class="stem">Scientists believe that careful ____ of these rare birds in captivity may be their only chance of survival.</p><div class="opts"><label class="opt"><input type="radio" name="q2" value="0"><span class="lt">A</span><span>breeding</span></label><label class="opt"><input type="radio" name="q2" value="1"><span class="lt">B</span><span>brewing</span></label><label class="opt"><input type="radio" name="q2" value="2"><span class="lt">C</span><span>training</span></label><label class="opt"><input type="radio" name="q2" value="3"><span class="lt">D</span><span>adopting</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m3"><div class="q-h">Q4</div><p class="stem">Local farmers formed a ____ to buy equipment together, reducing costs and increasing their bargaining power in the market.</p><div class="opts"><label class="opt"><input type="radio" name="q3" value="0"><span class="lt">A</span><span>consolidation</span></label><label class="opt"><input type="radio" name="q3" value="1"><span class="lt">B</span><span>cooperation</span></label><label class="opt"><input type="radio" name="q3" value="2"><span class="lt">C</span><span>comparative</span></label><label class="opt"><input type="radio" name="q3" value="3"><span class="lt">D</span><span>cooperative</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m4"><div class="q-h">Q5</div><p class="stem">As the sun began to ____ behind the mountains, the hikers quickened their pace.</p><div class="opts"><label class="opt"><input type="radio" name="q4" value="0"><span class="lt">A</span><span>decline</span></label><label class="opt"><input type="radio" name="q4" value="1"><span class="lt">B</span><span>ascend</span></label><label class="opt"><input type="radio" name="q4" value="2"><span class="lt">C</span><span>descend</span></label><label class="opt"><input type="radio" name="q4" value="3"><span class="lt">D</span><span>decay</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m5"><div class="q-h">Q6</div><p class="stem">The new government promised to ____ corruption at every level, but critics doubted whether such a sweeping goal could ever be fully achieved.</p><div class="opts"><label class="opt"><input type="radio" name="q5" value="0"><span class="lt">A</span><span>prolong</span></label><label class="opt"><input type="radio" name="q5" value="1"><span class="lt">B</span><span>delete</span></label><label class="opt"><input type="radio" name="q5" value="2"><span class="lt">C</span><span>eradicate</span></label><label class="opt"><input type="radio" name="q5" value="3"><span class="lt">D</span><span>suspend</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m6"><div class="q-h">Q7</div><p class="stem">The farmers chose to plant their crops in the ____ soil near the river, where the harvest was always plentiful.</p><div class="opts"><label class="opt"><input type="radio" name="q6" value="0"><span class="lt">A</span><span>fertile</span></label><label class="opt"><input type="radio" name="q6" value="1"><span class="lt">B</span><span>barren</span></label><label class="opt"><input type="radio" name="q6" value="2"><span class="lt">C</span><span>rocky</span></label><label class="opt"><input type="radio" name="q6" value="3"><span class="lt">D</span><span>dry</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m7"><div class="q-h">Q8</div><p class="stem">The new bridge was ____ as an engineering masterpiece, with experts praising its bold design.</p><div class="opts"><label class="opt"><input type="radio" name="q7" value="0"><span class="lt">A</span><span>hailed</span></label><label class="opt"><input type="radio" name="q7" value="1"><span class="lt">B</span><span>welcomed</span></label><label class="opt"><input type="radio" name="q7" value="2"><span class="lt">C</span><span>ignored</span></label><label class="opt"><input type="radio" name="q7" value="3"><span class="lt">D</span><span>rejected</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m8"><div class="q-h">Q9</div><p class="stem">The small village ____ at the foot of the mountains, surrounded by forests and hidden from the busy world outside.</p><div class="opts"><label class="opt"><input type="radio" name="q8" value="0"><span class="lt">A</span><span>stems</span></label><label class="opt"><input type="radio" name="q8" value="1"><span class="lt">B</span><span>poses</span></label><label class="opt"><input type="radio" name="q8" value="2"><span class="lt">C</span><span>derives</span></label><label class="opt"><input type="radio" name="q8" value="3"><span class="lt">D</span><span>nestles</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m9"><div class="q-h">Q10</div><p class="stem">The little café ____ on the hillside above the harbor, offering customers a breathtaking view.</p><div class="opts"><label class="opt"><input type="radio" name="q9" value="0"><span class="lt">A</span><span>locates</span></label><label class="opt"><input type="radio" name="q9" value="1"><span class="lt">B</span><span>builds</span></label><label class="opt"><input type="radio" name="q9" value="2"><span class="lt">C</span><span>perches</span></label><label class="opt"><input type="radio" name="q9" value="3"><span class="lt">D</span><span>situates</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m10"><div class="q-h">Q11</div><p class="stem">Investing in employee training turned out to be a ____ decision, as productivity rose and staff turnover fell.</p><div class="opts"><label class="opt"><input type="radio" name="q10" value="0"><span class="lt">A</span><span>contentious</span></label><label class="opt"><input type="radio" name="q10" value="1"><span class="lt">B</span><span>profitable</span></label><label class="opt"><input type="radio" name="q10" value="2"><span class="lt">C</span><span>costly</span></label><label class="opt"><input type="radio" name="q10" value="3"><span class="lt">D</span><span>risky</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m11"><div class="q-h">Q12</div><p class="stem">The city’s tourism ____ rose sharply last year, allowing local officials to fund road repairs without raising taxes.</p><div class="opts"><label class="opt"><input type="radio" name="q11" value="0"><span class="lt">A</span><span>benefit</span></label><label class="opt"><input type="radio" name="q11" value="1"><span class="lt">B</span><span>revenue</span></label><label class="opt"><input type="radio" name="q11" value="2"><span class="lt">C</span><span>salary</span></label><label class="opt"><input type="radio" name="q11" value="3"><span class="lt">D</span><span>capital</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m12"><div class="q-h">Q13</div><p class="stem">The government introduced a ____ for electric vehicles, making them cheaper and encouraging more people to buy them.</p><div class="opts"><label class="opt"><input type="radio" name="q12" value="0"><span class="lt">A</span><span>fine</span></label><label class="opt"><input type="radio" name="q12" value="1"><span class="lt">B</span><span>tax</span></label><label class="opt"><input type="radio" name="q12" value="2"><span class="lt">C</span><span>subsidy</span></label><label class="opt"><input type="radio" name="q12" value="3"><span class="lt">D</span><span>loan</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m13"><div class="q-h">Q14</div><p class="stem">The sudden resignation of the CEO ____ the company’s future, leaving investors uncertain about its direction.</p><div class="opts"><label class="opt"><input type="radio" name="q13" value="0"><span class="lt">A</span><span>cast a shadow over</span></label><label class="opt"><input type="radio" name="q13" value="1"><span class="lt">B</span><span>cleared up</span></label><label class="opt"><input type="radio" name="q13" value="2"><span class="lt">C</span><span>brought light to</span></label><label class="opt"><input type="radio" name="q13" value="3"><span class="lt">D</span><span>made a difference to</span></label></div><div class="qmsg"></div><div class="ansline"></div></div><div class="q" id="m14"><div class="q-h">Q15</div><p class="stem">When the storm warning was issued, the campers decided to ____ their tents and head home before dark.</p><div class="opts"><label class="opt"><input type="radio" name="q14" value="0"><span class="lt">A</span><span>rack up</span></label><label class="opt"><input type="radio" name="q14" value="1"><span class="lt">B</span><span>build up</span></label><label class="opt"><input type="radio" name="q14" value="2"><span class="lt">C</span><span>hold up</span></label><label class="opt"><input type="radio" name="q14" value="3"><span class="lt">D</span><span>pack up</span></label></div><div class="qmsg"></div><div class="ansline"></div></div>
+</div></div>
+<script id="quiz-data" type="application/json">[{"stem": "The manager tried to ____ the nervous new employees that their jobs were safe despite the company’s recent restructuring.", "opts": ["assure", "assume", "insure", "ensure"], "ans": 0, "why": "assure sb that … = 向某人保证，让某人放心，宾语是人；ensure 后接“确保某事发生”，insure 是投保，assume 是假定。"}, {"stem": "Graduation day was a ____ moment, filled with pride at what they had achieved and sadness at leaving friends behind.", "opts": ["distressing", "bittersweet", "clear-cut", "straightforward"], "ans": 1, "why": "bittersweet = 苦乐参半，与“pride … and sadness”完全对应；distressing 只讲痛苦，clear-cut / straightforward 是“明确的、直截了当的”。"}, {"stem": "Scientists believe that careful ____ of these rare birds in captivity may be their only chance of survival.", "opts": ["breeding", "brewing", "training", "adopting"], "ans": 0, "why": "breeding = 繁殖、饲养（人工繁育珍稀鸟类）；brewing 酿造、training 训练、adopting 收养都不合 in captivity（圈养）语境。"}, {"stem": "Local farmers formed a ____ to buy equipment together, reducing costs and increasing their bargaining power in the market.", "opts": ["consolidation", "cooperation", "comparative", "cooperative"], "ans": 3, "why": "cooperative 作名词是“合作社”，formed a cooperative 与“集资买设备、增强议价能力”对应；cooperation 是抽象“合作”，不能 form a cooperation；consolidation 是合并。"}, {"stem": "As the sun began to ____ behind the mountains, the hikers quickened their pace.", "opts": ["decline", "ascend", "descend", "decay"], "ans": 2, "why": "descend = 下降（太阳下山）；ascend 上升，语义相反；decline 多指数量、质量下降或婉拒；decay 是腐烂。"}, {"stem": "The new government promised to ____ corruption at every level, but critics doubted whether such a sweeping goal could ever be fully achieved.", "opts": ["prolong", "delete", "eradicate", "suspend"], "ans": 2, "why": "eradicate = 根除，与 at every level、sweeping goal 呼应；prolong 延长、suspend 暂停、delete 删除（对象多为文字、文件）均不合。"}, {"stem": "The farmers chose to plant their crops in the ____ soil near the river, where the harvest was always plentiful.", "opts": ["fertile", "barren", "rocky", "dry"], "ans": 0, "why": "fertile soil = 肥沃土壤，与 the harvest was always plentiful 对应；barren 贫瘠、rocky 多石、dry 干旱都是反义。"}, {"stem": "The new bridge was ____ as an engineering masterpiece, with experts praising its bold design.", "opts": ["hailed", "welcomed", "ignored", "rejected"], "ans": 0, "why": "be hailed as = 被誉为，与 experts praising 呼应；welcomed as 搭配弱且不表“赞誉”；ignored、rejected 与赞扬矛盾。"}, {"stem": "The small village ____ at the foot of the mountains, surrounded by forests and hidden from the busy world outside.", "opts": ["stems", "poses", "derives", "nestles"], "ans": 3, "why": "nestle = 依偎、坐落于（隐蔽处），与 surrounded by forests、hidden 呼应；stem from 源于、derive from 源自、pose 造成，都要介词且语义不合。"}, {"stem": "The little café ____ on the hillside above the harbor, offering customers a breathtaking view.", "opts": ["locates", "builds", "perches", "situates"], "ans": 2, "why": "perch = （建筑物）高踞、坐落于高处，与 on the hillside、breathtaking view 呼应；locate / situate 常用 be located / be situated，且不强调“高处”。"}, {"stem": "Investing in employee training turned out to be a ____ decision, as productivity rose and staff turnover fell.", "opts": ["contentious", "profitable", "costly", "risky"], "ans": 1, "why": "profitable = 有利可图的，与 productivity rose and staff turnover fell 一致；contentious 有争议的、costly 昂贵的、risky 有风险的都不合“投入见效”的结果。"}, {"stem": "The city’s tourism ____ rose sharply last year, allowing local officials to fund road repairs without raising taxes.", "opts": ["benefit", "revenue", "salary", "capital"], "ans": 1, "why": "revenue = （政府、机构的）收入、税收，tourism revenue 与 fund road repairs without raising taxes 对应；benefit 好处、salary 薪水、capital 资本均不合。"}, {"stem": "The government introduced a ____ for electric vehicles, making them cheaper and encouraging more people to buy them.", "opts": ["fine", "tax", "subsidy", "loan"], "ans": 2, "why": "subsidy = 补贴，与 making them cheaper 对应；fine 罚款、tax 税都会让车更贵；loan 是贷款，不直接降价。"}, {"stem": "The sudden resignation of the CEO ____ the company’s future, leaving investors uncertain about its direction.", "opts": ["cast a shadow over", "cleared up", "brought light to", "made a difference to"], "ans": 0, "why": "cast a shadow over = 给……蒙上阴影，与 leaving investors uncertain 一致；cleared up、brought light to 语义相反。"}, {"stem": "When the storm warning was issued, the campers decided to ____ their tents and head home before dark.", "opts": ["rack up", "build up", "hold up", "pack up"], "ans": 3, "why": "pack up = 收拾（行李、帐篷），与 head home 一致；rack up 累积、build up 逐步增强、hold up 支撑／延误，均不合“收帐篷回家”。"}]</script>
+<script>
+const data=JSON.parse(document.getElementById('quiz-data').textContent);
+const bar=document.getElementById('score');
+function grade(){
+  let right=0;
+  data.forEach((q,i)=>{
+    const picked=document.querySelector('input[name="q'+i+'"]:checked');
+    const val=picked?+picked.value:-1;
+    const card=document.getElementById('m'+i);
+    card.querySelectorAll('.opt').forEach((o,j)=>{
+      o.classList.remove('right','wrong');
+      if(j===q.ans)o.classList.add('right');
+      else if(j===val)o.classList.add('wrong');
+    });
+    const msg=card.querySelector('.qmsg');
+    if(val===q.ans){right++;msg.className='qmsg show ok';msg.textContent='✓ 正确。'+q.why;}
+    else if(val===-1){msg.className='qmsg show no';msg.textContent='未作答。正确答案：'+'ABCD'[q.ans]+'。'+q.why;}
+    else {msg.className='qmsg show no';msg.textContent='✗ 正确答案：'+'ABCD'[q.ans]+'。'+q.why;}
+    card.classList.add('revealed');
+    card.querySelector('.ansline').textContent='答案：'+'ABCD'[q.ans]+'　'+q.opts[q.ans];
+  });
+  bar.innerHTML='得分 <b>'+right+'</b> / '+data.length;
+}
+function reset(){
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+  document.querySelectorAll('.qmsg').forEach(m=>{m.className='qmsg';m.textContent='';});
+  document.querySelectorAll('.q').forEach(c=>c.classList.remove('revealed'));
+  bar.innerHTML='得分 <b>–</b> / '+data.length;
+}
+</script>
+</body>
+</html>

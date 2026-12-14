@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红书 Unit 2 · From vine ladder to steel ladder</title>
+<meta name="description" content="自学教材 Unit 2 词表 35 词、2 条表达、1 个专名，配套《红书Unit2词汇练习.docx》15 道单选。">
+<style>
+:root{
+  --ink:#1c2a23; --muted:#66776d; --paper:#f6f4ee; --card:#fffdf8;
+  --line:#e2dccd; --green:#1f6b4a; --green-d:#124430; --green-l:#e9f2ec;
+  --gold:#a8762a; --red:#a5432f; --shadow:0 1px 2px rgba(28,42,35,.05),0 10px 26px rgba(28,42,35,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 72px}
+header.hero{background:linear-gradient(135deg,#124430 0%,#1f6b4a 58%,#2c8a5f 100%);
+  color:#f4f8f4;padding:46px 0 40px;margin-bottom:26px}
+header.hero .wrap{padding-bottom:0}
+.kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.78;margin:0 0 10px}
+header.hero h1{margin:0;font-size:34px;line-height:1.25;font-weight:650;letter-spacing:.01em}
+header.hero .sub{margin:10px 0 0;font-size:15px;opacity:.85;max-width:760px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;padding:8px 13px;font-size:13px;letter-spacing:.02em}
+.stats b{font-size:16px;font-weight:700;margin-right:4px}
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(246,244,238,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;margin-bottom:24px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;cursor:pointer;transition:.16s}
+.tab:hover{border-color:var(--green);color:var(--green)}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+input.search{flex:1 1 220px;min-width:180px;border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:14px;background:#fff;color:var(--ink);outline:none}
+input.search:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-l)}
+.section{margin:0 0 40px}
+.section > h2{font-size:19px;margin:0 0 4px;letter-spacing:.01em;display:flex;align-items:baseline;gap:10px}
+.section > h2 .cn{font-size:12.5px;font-weight:400;color:var(--muted);letter-spacing:.14em}
+.section > .lead{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+h3.group{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  margin:26px 0 12px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;
+  box-shadow:var(--shadow);transition:.18s}
+.card:hover{transform:translateY(-2px);border-color:#cfd8cf}
+.card .w{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card .w b{font-size:18px;letter-spacing:.01em}
+.card .ipa{color:var(--muted);font-size:12.5px;font-family:"Cambria","Times New Roman",serif}
+.card .pos{font-size:11.5px;color:var(--green);background:var(--green-l);
+  border-radius:5px;padding:1px 6px;font-style:italic}
+.card .def{font-size:13.5px;margin:8px 0 0;color:#33453c}
+.card .zh{font-size:13px;color:var(--muted);margin:6px 0 0}
+.card .ex{font-size:12.5px;margin:8px 0 0;padding-left:11px;border-left:2px solid var(--green-l);color:#3d4f45}
+.card .ex i{color:var(--muted);font-style:normal;display:block;margin-top:2px}
+.card .collos{font-size:12px;color:var(--gold);margin-top:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);
+  border-radius:4px;padding:0 5px}
+.lp{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);
+  border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.lp .lp-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.lp .lp-h .num{font-size:12px;letter-spacing:.16em;color:var(--gold);font-weight:700}
+.lp .lp-h .name{font-size:15.5px;font-weight:650}
+.lp .lp-h .loc{font-size:12px;color:var(--muted)}
+.lp .sent{font-family:"Cambria","Georgia",serif;font-size:15px;background:var(--green-l);
+  border-radius:8px;padding:10px 13px;margin:0 0 10px;color:#22392c}
+.lp .note{font-size:13.5px;color:#374a40;margin:0}
+.lp .note p{margin:0 0 6px}
+.lp .note p:last-child{margin-bottom:0}
+.lp .eg{font-size:12.8px;color:var(--muted);margin:8px 0 0}
+.lp .eg b{color:#374a40;font-weight:600}
+.para{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.para .p-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.para .p-h .badge{background:var(--green);color:#fff;font-size:11.5px;letter-spacing:.1em;
+  border-radius:5px;padding:2px 8px}
+.para .p-h .cap{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.para p{margin:0 0 8px;font-size:14.4px;line-height:1.95;text-indent:2em;color:#2d4037}
+.para p:last-child{margin-bottom:0}
+.pn{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pn div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.pn .pn-en{display:block;font-size:13.8px;font-weight:600;color:#2b3d33;line-height:1.4}
+.pn .pn-zh{display:block;color:var(--muted);font-size:12.6px;margin-top:3px;line-height:1.5}
+.pp{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 13px;
+  display:flex;justify-content:space-between;gap:12px;font-size:13.4px}
+.pp span:first-child{color:#2b3d33}
+.pp span:last-child{color:var(--muted);font-size:12.8px;text-align:right}
+.practice-box{background:linear-gradient(135deg,#173d2c,#245c42);color:#eef5ee;
+  border-radius:16px;padding:24px 26px;display:flex;flex-wrap:wrap;gap:18px;
+  align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.practice-box h3{margin:0 0 6px;font-size:19px}
+.practice-box p{margin:0;font-size:13.5px;opacity:.85;max-width:620px}
+.btn{display:inline-block;background:#f6f1e6;color:#173d2c;border-radius:10px;
+  padding:11px 20px;font-size:14px;font-weight:650;white-space:nowrap}
+.btn:hover{text-decoration:none;background:#fff}
+.btn.ghost{background:transparent;color:#eef5ee;border:1px solid rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+footer.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px}
+.empty{padding:30px;text-align:center;color:var(--muted);font-size:14px;display:none}
+
+/* practice */
+.quiz{max-width:900px;margin:0 auto}
+.q{background:var(--card);border:1px solid var(--line);border-radius:13px;
+  padding:16px 19px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q .q-h{font-size:12px;letter-spacing:.14em;color:var(--gold);margin-bottom:6px;font-weight:700}
+.q .stem{font-size:14.6px;margin:0 0 12px;color:#26382e;line-height:1.7}
+.q .stem em{font-style:normal;border-bottom:1.5px solid var(--green);padding:0 2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;
+  padding:9px 12px;font-size:13.8px;cursor:pointer;background:#fff;transition:.14s}
+.opt:hover{border-color:#bfd0c4;background:#fbfdfa}
+.opt input{margin:3px 0 0;accent-color:var(--green)}
+.opt .lt{color:var(--muted);font-weight:700;font-size:12.5px}
+.opt.right{border-color:#2f8a5f;background:#eef8f1}
+.opt.wrong{border-color:#c26a52;background:#fdf0ec}
+.blank{border:none;border-bottom:1.6px solid var(--green);background:transparent;
+  font-size:14px;min-width:150px;padding:2px 6px;color:var(--ink);outline:none;font-family:inherit}
+.blank:focus{background:var(--green-l)}
+.blank.right{border-color:#2f8a5f;color:#1d6b46;font-weight:600}
+.blank.wrong{border-color:#c26a52;color:#a5432f}
+.ansline{font-size:12.8px;color:#1d6b46;margin-top:8px;display:none}
+.q.revealed .ansline{display:block}
+.qmsg{margin-top:8px;font-size:12.8px;display:none}
+.qmsg.show{display:block}
+.qmsg.ok{color:#1d6b46}.qmsg.no{color:#a5432f}
+.scorebar{position:sticky;top:0;z-index:20;background:rgba(246,244,238,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:22px}
+.scorebar .inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;
+  align-items:center;justify-content:space-between}
+.scorebar .sc{font-size:14px;color:var(--muted)}
+.scorebar .sc b{font-size:20px;color:var(--green)}
+.hint{font-size:12.6px;color:var(--muted);margin:0 0 18px}
+@media (max-width:640px){
+  header.hero h1{font-size:26px}
+  .wrap{padding:0 16px 56px}
+  .grid{grid-template-columns:1fr}
+  .pn{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Red Book · Unit 2</p>
+    <h1>红书 Unit 2 · From vine ladder to steel ladder</h1>
+    <p class="sub">自学教材第 49–50 页 New words、Expressions、Proper nouns，与《红书Unit2词汇练习.docx》15 道单选配套。</p>
+    <ul class="stats"><li><b>35</b>词汇</li><li><b>2</b>表达</li><li><b>1</b>专有名词</li><li><b>15</b>选择题</li></ul>
+  </div>
+</header>
+<div class="wrap">
+<div class="toolbar">
+  <div class="tabs"><button class="tab active" data-tab="all">全部</button><button class="tab" data-tab="vocabulary">词汇</button><button class="tab" data-tab="phrase">短语</button><button class="tab" data-tab="proper">专名</button><button class="tab" data-tab="language">语言点</button><button class="tab" data-tab="translation">译文</button><button class="tab" data-tab="practice">练习</button></div>
+  <input class="search" id="q" type="search" placeholder="搜索本单元单词、表达或专名…">
+</div>
+
+<section class="section" id="sec-vocabulary">
+  <h2>New words <span class="cn">VOCABULARY · 35</span></h2>
+  <p class="lead">按课本第 49–50 页顺序，p.49 / p.50 标注页码。第 49 页起 From vine ladder to steel ladder 共 31 词；第 50 页下接 Global strides in poverty alleviation，照片只拍到该文开头的 absolute / accountability / adolescent / allowance 4 词（页面下缘截断），后续页未拍到，未收录。</p>
+  <h3 class="group">From vine ladder to steel ladder · 31 词</h3>
+  <div class="grid"><article class="card" data-kind="vocabulary" data-search="ash"><div class="w"><b>ash</b><span class="ipa">/æʃ/</span><span class="pos">n. [C, U]</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def"></p><p class="zh">灰；灰烬</p></article><article class="card" data-kind="vocabulary" data-search="assure"><div class="w"><b>assure</b><span class="ipa">/əˈʃɔː/</span><span class="pos">vt.</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">tell sb. that sth. will definitely happen or is definitely true so that they are less worried</p><p class="zh">向…保证；使确信</p></article><article class="card" data-kind="vocabulary" data-search="bittersweet"><div class="w"><b>bittersweet</b><span class="ipa">/ˈbɪtəswiːt/</span><span class="pos">a.</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">containing a mixture of sadness and happiness</p><p class="zh">苦中有乐的</p></article><article class="card" data-kind="vocabulary" data-search="breeding"><div class="w"><b>breeding</b><span class="ipa">/ˈbriːdɪŋ/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">1 the activity of keeping animals or plants in order to produce animals or plants that have particular qualities; 2 when animals produce babies</p><p class="zh">培育；育种；繁殖；生育</p></article><article class="card" data-kind="vocabulary" data-search="cliff"><div class="w"><b>cliff</b><span class="ipa">/klɪf/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">a large area of rock or a mountain with a very steep side, often at the edge of the sea or a river</p><p class="zh">（常指海边的）悬崖，峭壁</p></article><article class="card" data-kind="vocabulary" data-search="consideration"><div class="w"><b>consideration</b><span class="ipa">/kənˌsɪdəˈreɪʃn/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">(fml.) careful thought and attention, esp. before making an official or important decision</p><p class="zh">考虑；斟酌</p></article><article class="card" data-kind="vocabulary" data-search="cooperative"><div class="w"><b>cooperative</b><span class="ipa">/kəʊˈɒp(ə)rətɪv/</span><span class="pos">n. [C] / a.</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">n. [C] a business or organization owned equally by all the people working there; a. willing to cooperate</p><p class="zh">合作性组织；合作企业；合作商店；合作的</p></article><article class="card" data-kind="vocabulary" data-search="descend"><div class="w"><b>descend</b><span class="ipa">/dɪˈsend/</span><span class="pos">v.</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">(fml.) move from a higher level to a lower one</p><p class="zh">下来；下降</p></article><article class="card" data-kind="vocabulary" data-search="drip irrigation"><div class="w"><b>drip irrigation</b><span class="ipa">/drɪp ˌɪrɪˈɡeɪʃn/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">(agriculture) a system of crop irrigation involving the controlled delivery of water directly to individual plants through a network of tubes or pipes</p><p class="zh">滴灌</p></article><article class="card" data-kind="vocabulary" data-search="eradicate"><div class="w"><b>eradicate</b><span class="ipa">/ɪˈrædɪkeɪt/</span><span class="pos">vt.</span><span class="tag" style="margin-left:auto">p.49</span></div><p class="def">completely get rid of sth. such as a disease or a social problem</p><p class="zh">根除；消灭</p></article><article class="card" data-kind="vocabulary" data-search="fame"><div class="w"><b>fame</b><span class="ipa">/feɪm/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">the state of being known about by a lot of people because of your achievements</p><p class="zh">名气；名声；名誉</p></article><article class="card" data-kind="vocabulary" data-search="fertile"><div class="w"><b>fertile</b><span class="ipa">/ˈfɜːtaɪl/</span><span class="pos">a.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">fertile land or soil is able to produce good crops</p><p class="zh">肥沃的；富饶的</p></article><article class="card" data-kind="vocabulary" data-search="firepit"><div class="w"><b>firepit</b><span class="ipa">/ˈfaɪəpɪt/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">a dug-out area or open container in which a fire can be lit</p><p class="zh">火塘；烧火坑</p></article><article class="card" data-kind="vocabulary" data-search="hail"><div class="w"><b>hail</b><span class="ipa">/heɪl/</span><span class="pos">vt.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">describe sb. or sth. as being very good</p><p class="zh">把…称赞为；把…誉为</p></article><article class="card" data-kind="vocabulary" data-search="ladder"><div class="w"><b>ladder</b><span class="ipa">/ˈlædə/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def"></p><p class="zh">梯子</p></article><article class="card" data-kind="vocabulary" data-search="lifeline"><div class="w"><b>lifeline</b><span class="ipa">/ˈlaɪfˌlaɪn/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">sth. which sb. depends on completely</p><p class="zh">生命线；命脉</p></article><article class="card" data-kind="vocabulary" data-search="navel orange"><div class="w"><b>navel orange</b><span class="ipa">/ˈneɪvl/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def"></p><p class="zh">脐橙</p></article><article class="card" data-kind="vocabulary" data-search="nestle"><div class="w"><b>nestle</b><span class="ipa">/ˈnesl/</span><span class="pos">v.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">1 be located in a position that is protected, sheltered, or partly hidden; 2 move into a comfortable position, pressing your head or body against sb. or against sth. soft</p><p class="zh">位处，坐落（于安全、隐藏之处）；（使）舒适地安顿下来；（使）偎依；（使）依靠</p></article><article class="card" data-kind="vocabulary" data-search="perch"><div class="w"><b>perch</b><span class="ipa">/pɜːtʃ/</span><span class="pos">vt.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">(be ~ed on / above sth.) be in a position on top of sth. or on the edge of sth.</p><p class="zh">处在某物的上面或边上</p></article><article class="card" data-kind="vocabulary" data-search="profitable"><div class="w"><b>profitable</b><span class="ipa">/ˈprɒfɪtəbl/</span><span class="pos">a.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">producing a profit or a useful result</p><p class="zh">有利可图的；有益的；有用的</p></article><article class="card" data-kind="vocabulary" data-search="rack"><div class="w"><b>rack</b><span class="ipa">/ræk/</span><span class="pos">vt.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">1 (~ up sth.) (infml.) get a large number or amount of sth.; 2 (usu. passive) make sb. suffer great mental or physical pain</p><p class="zh">大量获得；使（精神或肉体）遭受巨大痛苦</p></article><article class="card" data-kind="vocabulary" data-search="relocate"><div class="w"><b>relocate</b><span class="ipa">/ˌriːləʊˈkeɪt/</span><span class="pos">v.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">move or move sth. or sb. from one place to another</p><p class="zh">迁移；搬迁；重新安置</p></article><article class="card" data-kind="vocabulary" data-search="resettlement"><div class="w"><b>resettlement</b><span class="ipa">/ˌriːˈsetlmənt/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">the act or process of helping sb. move to another place to live, or the act of moving to another place to live</p><p class="zh">重新定居；重新安置；到别的地方定居</p></article><article class="card" data-kind="vocabulary" data-search="revenue"><div class="w"><b>revenue</b><span class="ipa">/ˈrevənjuː/</span><span class="pos">n. [C, U]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">income from business activities or taxes</p><p class="zh">（商业或税务方面的）收入，收益</p></article><article class="card" data-kind="vocabulary" data-search="slant"><div class="w"><b>slant</b><span class="ipa">/slɑːnt/</span><span class="pos">v.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">slope or make sth. slope in a particular direction</p><p class="zh">（使）倾斜；（使）歪斜；斜移</p></article><article class="card" data-kind="vocabulary" data-search="stairway"><div class="w"><b>stairway</b><span class="ipa">/ˈsteəweɪ/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">a staircase, esp. a large or impressive one</p><p class="zh">（尤指大的或有气派的）楼梯</p></article><article class="card" data-kind="vocabulary" data-search="subsidy"><div class="w"><b>subsidy</b><span class="ipa">/ˈsʌbsədi/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">money that is paid by a government or organization to make prices lower, reduce the cost of producing goods, etc.</p><p class="zh">（政府或组织为平抑物价，降低生产成本等而提供的）津贴，补贴，补助金</p></article><article class="card" data-kind="vocabulary" data-search="terrace"><div class="w"><b>terrace</b><span class="ipa">/ˈterəs/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">1 a flat raised area; 2 a row of houses that are joined to each other, or a street with one of these rows in it</p><p class="zh">台地；（互相连接的）一排房屋，排屋；（排屋面对的）街道</p></article><article class="card" data-kind="vocabulary" data-search="trek"><div class="w"><b>trek</b><span class="ipa">/trek/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">a long and difficult journey, made esp. on foot as an adventure</p><p class="zh">（尤指徒步的）艰苦长途旅行</p></article><article class="card" data-kind="vocabulary" data-search="vine"><div class="w"><b>vine</b><span class="ipa">/vaɪn/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">1 a plant with long thin stems that attach themselves to other plants, trees, buildings, etc.; 2 (also grapevine) a plant that produces grapes</p><p class="zh">攀缘植物；蔓生植物；葡萄属植物；葡萄藤</p></article><article class="card" data-kind="vocabulary" data-search="wooden"><div class="w"><b>wooden</b><span class="ipa">/ˈwʊdn/</span><span class="pos">a.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">made of wood</p><p class="zh">木制的</p></article></div>
+  <h3 class="group">Global strides in poverty alleviation · p.50 拍到 4 词</h3>
+  <div class="grid"><article class="card" data-kind="vocabulary" data-search="absolute"><div class="w"><b>absolute</b><span class="ipa">/ˈæbsəluːt/</span><span class="pos">a.</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">complete or total</p><p class="zh">完全的；彻底的</p></article><article class="card" data-kind="vocabulary" data-search="accountability"><div class="w"><b>accountability</b><span class="ipa">/əˌkaʊntəˈbɪləti/</span><span class="pos">n. [U]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">the fact of being responsible for what you do and able to give a satisfactory reason for it, or the degree to which this happens</p><p class="zh">负责；问责</p></article><article class="card" data-kind="vocabulary" data-search="adolescent"><div class="w"><b>adolescent</b><span class="ipa">/ˌædəˈlesnt/</span><span class="pos">n. [C]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">a young person, usu. between the ages of 12 and 18, who is developing into an adult</p><p class="zh">青少年</p></article><article class="card" data-kind="vocabulary" data-search="allowance"><div class="w"><b>allowance</b><span class="ipa">/əˈlaʊəns/</span><span class="pos">n. [C, usu. sing.]</span><span class="tag" style="margin-left:auto">p.50</span></div><p class="def">an amount of money that you are given regularly or for a special purpose</p><p class="zh">（定期或出于特殊原因而给予的）一笔钱，津贴，补助</p></article></div>
+</section>
+
+<section class="section" id="sec-phrase">
+  <h2>Expressions <span class="cn">PHRASES · 2</span></h2>
+  <p class="lead">课本 Expressions 栏目共 2 条，cast a shadow over sth. 与 pack up 都被 Unit 2 练习直接考到，先记整条搭配。</p>
+  <div class="grid"><article class="card" data-kind="phrase" data-search="cast a shadow over sth."><div class="w"><b>cast a shadow over sth.</b><span class="ipa">/kɑːst ə ˈʃædəʊ ˈəʊvə(r)/</span></div><p class="def">给…蒙上阴影 make a situation seem less hopeful and more likely to end badly</p></article><article class="card" data-kind="phrase" data-search="pack up"><div class="w"><b>pack up</b><span class="ipa">/pæk ʌp/</span></div><p class="def">打点行李；收拾行李 put things into cases, bags, etc. ready for a trip somewhere</p></article></div>
+</section>
+
+<section class="section" id="sec-proper">
+  <h2>专有名词 <span class="cn">PROPER NAMES · 1</span></h2>
+  <p class="lead">阅读里出现的中国地名，认得即可。</p>
+  <div class="pn"><div data-kind="proper" data-search="liangshan yi autonomous prefecture 凉山彝族自治州（位于中国四川省西南部）"><span class="pn-en">Liangshan Yi Autonomous Prefecture /ˌljɑːŋˈʃɑːn ˈjiː ɔːˈtɒnəməs ˈpriːfektʃə(r)/</span><span class="pn-zh">凉山彝族自治州（位于中国四川省西南部）</span></div></div>
+</section>
+
+<section class="section" id="sec-practice">
+  <h2>练习入口 <span class="cn">PRACTICE</span></h2>
+  <p class="lead">配套练习来自《红书Unit2词汇练习.docx》：15 道单项选择，15 个考点全部落在本页词表里——assure、bittersweet、breeding、cooperative、descend、eradicate、fertile、hail、nestle、perch、profitable、revenue、subsidy、cast a shadow over sth.、pack up。</p>
+  <div class="practice-box" data-kind="practice">
+    <div>
+      <h3>Unit 2 词汇练习 · 15 题</h3>
+      <p>单项选择，提交后即时判分，并显示正确答案与解析。</p>
+    </div>
+    <a class="btn" href="english-redbook-unit2-practice.html">开始练习 →</a>
+  </div>
+</section>
+
+<div class="empty" id="empty">没有匹配的内容，换个关键词试试。</div>
+
+<footer class="foot">
+  资料整理：2026-12-15 · 来源：自学教材 Unit 2 词表（第 49–50 页照片）、《红书Unit2词汇练习.docx》。<br>
+  词表收录范围：From vine ladder to steel ladder 全篇 31 词 + Global strides in poverty alleviation 开头 4 词；后文页面未拍到。
+</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('.tab');
+const q=document.getElementById('q');
+const empty=document.getElementById('empty');
+let active='all';
+function apply(){
+  const kw=(q.value||'').trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('[data-kind]').forEach(el=>{
+    const okTab=(active==='all'||el.dataset.kind===active);
+    const okKw=!kw||(el.dataset.search||'').includes(kw)||el.textContent.toLowerCase().includes(kw);
+    const vis=okTab&&okKw; el.style.display=vis?'':'none'; if(vis)shown++;
+  });
+  document.querySelectorAll('h3.group').forEach(h=>{
+    const nx=h.nextElementSibling;
+    if(nx&&(nx.classList.contains('grid')||nx.classList.contains('pn'))){
+      const any=[...nx.children].some(c=>c.style.display!=='none');
+      h.style.display=any?'':'none';
+      nx.style.display=any?'':'none';
+    }
+  });
+  empty.style.display=shown?'none':'block';
+}
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');active=t.dataset.tab;apply();
+}));
+tabs.forEach(t=>{
+  if(t.dataset.tab==='all')return;
+  if(!document.querySelector('[data-kind="'+t.dataset.tab+'"]'))t.style.display='none';
+});
+q.addEventListener('input',apply);
+</script>
+</body>
+</html>
