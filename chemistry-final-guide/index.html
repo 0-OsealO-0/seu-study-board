@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f0e5">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="小海豹化学书桌：依据 14 份大学化学课件整理的期末陪读指南，含考点地图、公式口袋、原创巩固题和会鼓励你的小海豹。">
+  <title>小海豹化学书桌 · 期末陪读指南</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到正文</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/home" aria-label="小海豹化学书桌，回到今日">
+        <span class="brand__mark" id="brandMark" aria-hidden="true"></span>
+        <span class="brand__words">
+          <strong>小海豹化学书桌</strong>
+          <small>CHEMISTRY, GENTLY.</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#/home" data-nav="home">今日</a>
+        <a href="#/map" data-nav="map">知识地图</a>
+        <a href="#/formulas" data-nav="formulas">公式口袋</a>
+        <a href="#/quiz" data-nav="quiz">自测</a>
+      </nav>
+
+      <a class="top-progress" href="#/map" aria-label="查看复习进度">
+        <span class="top-progress__label">已拿下</span>
+        <span class="top-progress__value"><b id="topMastered">0</b><span id="topTotal">/ 0</span></span>
+        <svg class="progress-ring" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="progress-ring__track" cx="12" cy="12" r="9"></circle>
+          <circle class="progress-ring__fill" id="topRing" cx="12" cy="12" r="9"></circle>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div id="viewRoot" class="view-root">
+      <noscript>
+        <section class="noscript-card">
+          <h1>小海豹在等你打开 JavaScript</h1>
+          <p>这份复习站按章筛选、标记掌握程度和自测反馈都写在浏览器里。请允许本页运行 JavaScript 后刷新。</p>
+        </section>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-seal">
+        <span class="footer-seal__dot" aria-hidden="true"></span>
+        <p><strong>这份书桌的底稿</strong><br>依据你给的 14 份化学课件整理，共 774 页。知识点旁标的是<strong>原课件页码</strong>；例题保留了课件里的解法要点；所有“小测”均为根据课件内容编写的原创巩固题，<strong>不是历年真题</strong>。</p>
+      </div>
+      <div class="footer-actions">
+        <button class="text-button" type="button" id="resetProgress">清空这台设备上的学习记录</button>
+        <p class="local-note">进度只保存在当前浏览器，不会上传，也不会同步到其他设备。</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="petDock" class="pet-dock" hidden>
+    <div class="pet-bubble" id="petBubble" role="status" aria-live="polite" hidden>
+      <p id="petBubbleText"></p>
+      <button type="button" class="pet-bubble__quiet" id="petQuietBtn">让我安静 30 分钟</button>
+    </div>
+    <button class="pet-dock__button" id="petDockButton" type="button" aria-label="摸摸小海豹，听一句鼓励">
+      <span class="pet-dock__halo" aria-hidden="true"></span>
+      <span class="pet-dock__art" id="petDockArt" aria-hidden="true"></span>
+      <span class="pet-dock__tag" aria-hidden="true">摸摸</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
