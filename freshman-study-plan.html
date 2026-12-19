@@ -724,8 +724,31 @@
       <button class="tab" type="button" data-view="method">学习方法</button>
       <button class="tab" type="button" data-view="resources">学习资料整理</button>
       <button class="tab" type="button" data-view="fitness">健身</button>
+      <button class="tab" type="button" data-view="research-film">科研与拍摄</button>
     </nav>
 
+    <section class="view" id="research-film">
+      <div class="callout success">
+        <strong>雨休住 · 第一季　手机知道我在做什么吗？</strong>
+        <p id="filmSummary">14 天复现论文，4 天剪辑、发布与复盘。</p>
+        <a class="resource-link" href="research-film.html">打开今日工作台 →</a>　<a class="resource-link" href="research-film.html#camera">单镜头拍摄 →</a>
+        <p>首次使用可导入原手记 JSON。手机换机前请在工作台手动同步进度，私人日记仅存本机。</p>
+      </div>
+    </section>
+    <script>
+    function refreshFilm(){
+      try {
+        const d=JSON.parse(localStorage.getItem('yuxiuzhu-har-01-v1'))
+        if(!d?.shots)return
+        const t=new Date(),n=Math.floor((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.parse(d.start))/86400000)
+        const j=Math.max(0,Math.min(n,17)),a=d.days[j].check,b=d.shots[j]
+        document.getElementById('filmSummary').textContent=(n<0?'尚未开始 · ':n>17?'回顾 · ':'')+'Day '+(j+1)+'　'+["先写下你的猜测", "认清数据里的每一行", "让动作变成波形", "讲清手机如何感知运动", "给模型找个对手", "把算法讲给室友听", "让第一次结果出现", "只用训练数据选参数", "揭晓测试结果", "找到最容易认错的动作", "拿掉陀螺仪试试", "把实验带到校园", "让别人能够重跑", "回到第一天的位置", "精剪与补录", "发布第一季正片", "整理反馈与归档", "发布后 48 小时复盘"][j]+'　任务 '+a.filter(Boolean).length+'/'+a.length+'　镜头 '+b.filter(Boolean).length+'/'+b.length
+      } catch {}
+    }
+    refreshFilm()
+    window.addEventListener('pageshow',refreshFilm)
+    window.addEventListener('storage',refreshFilm)
+    </script>
     <section class="view active" id="overview">
       <div class="callout">
         <strong>本学期主线</strong>
@@ -2931,11 +2954,13 @@
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
         const target = tab.dataset.view;
+        if(target==='research-film')refreshFilm();
         tabs.forEach((item) => item.classList.toggle("active", item === tab));
         views.forEach((view) => view.classList.toggle("active", view.id === target));
       });
     });
 
+    if(location.hash==='#research-film')document.querySelector('[data-view="research-film"]').click()
     function getTodoState() {
       return Object.fromEntries(
         todoChecks.map((item) => [item.dataset.taskId, item.checked])
@@ -3057,7 +3082,7 @@
       if (cloudEnabled && cloudSession) {
         const { data, error } = await supabaseClient
           .from("todo_states")
-          .select("task_id,checked,updated_at");
+          .select("task_id,checked,updated_at").not("task_id","like","film01:%");
         if (error) {
           cloudStatus.textContent = `读取失败：${error.message}`;
           return null;
