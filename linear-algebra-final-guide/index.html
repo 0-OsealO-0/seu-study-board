@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="线性代数期末冲刺指南：八套期末试题共134题、82空答案、15道补全过程。含命题雷达、12个考点图谱、134题完整题干、答案墙、三档冲刺计划和一页救命卡。依据本地上传的线性代数习题册与参考答案整理，仅供个人复习。">
+  <meta name="theme-color" content="#122b4a">
+  <title>线性代数 · 期末冲刺指南</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress"></span></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="返回指南顶部">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-text"><strong>线代 · 期末冲刺</strong><small>LINEAR ALGEBRA FIELD NOTES</small></span>
+      </a>
+      <nav class="primary-nav" id="primary-nav" aria-label="章节导航">
+        <a href="#overview">全景</a>
+        <a href="#radar">考点</a>
+        <a href="#atlas">图谱</a>
+        <a href="#index">题库</a>
+        <a href="#answer-wall">答案</a>
+        <a href="#plan">计划</a>
+        <a href="#cheat">救命页</a>
+        <a href="#recall">自测</a>
+      </nav>
+      <div class="header-actions">
+        <button class="print-top" id="printTop" type="button" title="只打印一页救命卡" aria-label="只打印一页救命卡">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>打印救命页</span>
+        </button>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="打开章节导航"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="kicker"><span class="kicker-line"></span>线性代数 · 期末冲刺 · 习题册配套模拟卷</div>
+          <h1 id="hero-title">八套模拟卷，<br><em>一张线代得分地图</em></h1>
+          <p class="hero-lede" id="heroLede">不从第一章硬啃。用 8 套卷先拿走九成基础分，再按四类综合主线补齐计算与证明。</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#cheat">先看救命页 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#index">直接刷 134 题索引 <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-metrics" aria-label="样本规模">
+            <div><b id="heroPapers">8</b><span>套期末模拟卷</span></div>
+            <div><b id="heroBook">134</b><span>题完整题干与答案</span></div>
+            <div><b id="heroFill">82</b><span>个填空全有答案</span></div>
+          </div>
+          <p class="hero-boundary" id="heroBoundary">依据上传的 8 套卷（134 题）与 53 张照片整理；“覆盖/题数”是样本描述，不是命中概率，也不是东大官方历年统考。</p>
+        </div>
+
+        <aside class="hero-slip reveal" aria-label="考前优先级速览">
+          <div class="slip-tape" aria-hidden="true"></div>
+          <div class="slip-head"><span>EXAM PRIORITY</span><span class="slip-no">LA · 01 / 2026</span></div>
+          <div class="slip-hero-stat">
+            <div class="slip-percent"><span id="heroFoundationPct">90</span><small>%</small></div>
+            <div><strong>基础盘，先装进口袋</strong><p>82 个空共 30 分 + 40 道计算题<br>= 721 / 800 分</p></div>
+          </div>
+          <div class="slip-rule"></div>
+          <ol class="slip-list">
+            <li><span class="slip-rank">01</span><div><b>先拿稳：<em>82 个空</em></b><p>每空 3 分，共 240 分。行列式、逆矩阵、特征值、二次型——先破“会算却写错形式”。</p></div></li>
+            <li><span class="slip-rank">02</span><div><b>再抢分：<em>40 道计算</em></b><p>每套 5 道，共 481 分。方程组含参讨论、特征值与二次型正交化，是反复出现的主干。</p></div></li>
+            <li><span class="slip-rank">03</span><div><b>最后攻：<em>79 分综合</em></b><p>16 道证明 + 1 道应用。秩夹逼、线性无关、Schur 补、正定平方和与含参综合按步骤拿分。</p></div></li>
+          </ol>
+          <div class="slip-foot"><span class="stamp">闭卷训练 · 100 分 · 8 套</span><span class="slip-source" id="heroSourceNote">本地生成于 2026-12-20 · 仅供个人复习</span></div>
+        </aside>
+      </div>
+      <a class="scroll-cue" href="#anatomy" aria-label="向下查看卷面结构"><span class="scroll-mouse"></span><span>八套卷长什么样？</span></a>
+    </section>
+
+    <section class="section anatomy" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>01</b><span>先看卷面</span></div>
+        <h2 id="anatomy-title">八套卷子，<em>一套骨架</em>。</h2>
+        <p>年年换条件，不换骨架：最前面 30 分填空稳基础，中间 59–62 分计算拉开差距，最后 8–11 分综合题决定上限。卡片里的色条是“填空 / 计算 / 综合”的分值占比，点任一卡可直接筛出那套试题。</p>
+      </div>
+      <div class="exam-strip" id="examStrip" aria-label="八套试卷结构与答案覆盖"></div>
+      <div class="anatomy-legend"><span><i class="lg-fill"></i>填空</span><span><i class="lg-calc"></i>计算</span><span><i class="lg-other"></i>综合</span><span class="legend-note">色条按卷面总分占比绘制 · 建议按 150 分钟整卷训练</span></div>
+      <div class="insight-grid" id="insightGrid"></div>
+    </section>
+
+    <section class="section radar-section" id="radar" aria-labelledby="radar-title">
+      <div class="section-head light">
+        <div class="eyebrow"><b>02</b><span>命题雷达</span></div>
+        <h2 id="radar-title">先打穿题量最大的，<em>再补低频缺口</em>。</h2>
+        <p>把 134 个主问题按“主考点”各归一次，共 12 类。题量排序帮你排复习优先级；覆盖套数提醒你哪些动作年年出现、哪些只是轮换。点任一行，下面的题库立刻只保留该考点。</p>
+      </div>
+      <div class="radar-layout">
+        <div class="radar-rows" id="radarRows"></div>
+        <aside class="radar-aside">
+          <div class="aside-sticky">
+            <div class="aside-kicker">HOW TO READ</div>
+            <h3>题量不是押题。</h3>
+            <p>它是你的<strong>时间预算</strong>。8 套模拟卷足以看清题型结构与主干动作，但不是官方真题库，更不保证老师今年怎么出。</p>
+            <ul>
+              <li><span>看覆盖</span>8 / 8 套都出现的动作，先练到不用想。</li>
+              <li><span>看变式</span>同名考点在换什么条件？把参数和结论遮住再推一遍。</li>
+              <li><span>看分值</span>一个填空 3 分、一道计算约 12 分；先判断是否有把握再动笔。</li>
+            </ul>
+            <div class="aside-quote">“会做的题不丢分，<br>就是最直接的提分。”</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section atlas" id="atlas" aria-labelledby="atlas-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>03</b><span>知识图谱</span></div>
+        <h2 id="atlas-title">十二个考点，<em>十二套起手动作</em>。</h2>
+        <p>不要按教材目录从头学。每个模块只回答四件事：一句话核心、必须写对的公式、上考场的第一步、最容易丢分的坑；末尾的“试题锚点”点开就是原题、原答案和已校核的思路。</p>
+      </div>
+      <div class="atlas-layout">
+        <aside class="module-side"><div class="module-side-sticky"><div class="aside-kicker">12 MODULES</div><nav class="module-nav" id="moduleNav" aria-label="考点快速跳转"></nav><a class="module-back" href="#index">去题库按考点筛选 <span aria-hidden="true">→</span></a></div></aside>
+        <div class="module-list" id="moduleList"></div>
+      </div>
+    </section>
+
+    <section class="section index-section" id="index" aria-labelledby="index-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>04</b><span>试题索引</span></div>
+        <h2 id="index-title">134 道题，<em>全量可筛可搜</em>。</h2>
+        <p>年份、题型、主考点和关键词可以交叉筛选，搜题干、答案或思路都能命中。<strong>134 / 134 题都有完整题干与答案或关键结果</strong>；另有 <strong>15 道重点计算 / 综合题的分步详解</strong>。每张卡都标了试题册页码与原书答案位置，方便你对照纸质材料。</p>
+      </div>
+      <div class="index-toolbar">
+        <label class="searchbox" for="search">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="搜题干、答案、题号，如：合同、正交变换、二次型、L3-C4" autocomplete="off" spellcheck="false">
+          <span class="search-hint">题干也能搜，例如 <kbd>Jordan 标准形</kbd></span>
+        </label>
+        <div class="toolbar-actions">
+          <button class="btn btn-sm btn-primary" id="randomQuestion" type="button">随机抽一题 <span aria-hidden="true">↗</span></button>
+          <button class="btn btn-sm btn-quiet" id="collapseQuestions" type="button">收起已展开</button>
+          <button class="btn btn-sm btn-quiet" id="resetFilters" type="button">清空筛选</button>
+        </div>
+      </div>
+      <div class="filter-panel" aria-label="筛选条件">
+        <div class="filter-row" id="yearFilters"></div>
+        <div class="filter-row" id="kindFilters"></div>
+        <div class="filter-row" id="moduleFilters"></div>
+      </div>
+      <div class="index-count" id="indexCount" aria-live="polite"></div>
+      <div class="question-list" id="questionList"></div>
+    </section>
+
+    <section class="section answer-section" id="answer-wall" aria-labelledby="answers-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>05</b><span>82 空速查墙</span></div>
+        <h2 id="answers-title">填空答案，<em>按套排好</em>。</h2>
+        <p>适合做完一套后立刻自批：先只看每个空的结果对错，再把错题回到上面的题库看完整题干、思路和同考点锚点。每套 10 个空、30 分；矩阵、向量和范围请按题目要求写全。</p>
+      </div>
+      <div class="answer-wall" id="answerWall"></div>
+    </section>
+
+    <section class="section strategy-section" id="strategy" aria-labelledby="strategy-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>06</b><span>训练时间线</span></div>
+        <h2 id="strategy-title">150 分钟，<em>先做完会做的</em>。</h2>
+        <p>下面给的是建议顺序，不是死板时间表；若任课老师公布的时长不同，以通知为准。每做完一栏就检查一次最终形式，别让最后一道综合题吃掉前面核对符号、负号与自由变量的时间。</p>
+      </div>
+      <div class="strategy-timeline" id="strategyTimeline"></div>
+    </section>
+
+    <section class="section plan-section" id="plan" aria-labelledby="plan-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>07</b><span>倒计时计划</span></div>
+        <h2 id="plan-title">把“要复习”，<em>变成今天的三个勾</em>。</h2>
+        <p>选你实际剩下的天数。每天任务完成就打勾，进度只保存在当前浏览器（localStorage），不上传；换设备不同步。任务按每天 2–3 个 90 分钟学习块设计，不靠熬夜换时长。</p>
+      </div>
+      <div class="plan-shell">
+        <div class="plan-top">
+          <div class="plan-tabs" id="planTabs" role="tablist" aria-label="选择剩余复习天数"></div>
+          <div class="plan-progress-box"><span>本计划进度</span><b id="planProgressText">0 / 0</b><button type="button" id="planReset">重置本计划</button></div>
+        </div>
+        <div class="plan-progress-track"><span id="planProgressFill"></span></div>
+        <p class="plan-lead" id="planLead"></p>
+        <div class="plan-days" id="planDays"></div>
+      </div>
+    </section>
+
+    <section class="section cheat-section" id="cheat" aria-labelledby="cheat-title">
+      <div class="cheat-intro">
+        <div class="eyebrow light"><b>08</b><span>考前十分钟 · 一页救命卡</span></div>
+        <h2 id="cheat-title">进考场前，<em>只翻这一页</em>。</h2>
+        <p>矩阵与行列式、方程组、特征值、二次型、正交化，全部压在一张 A4 里。不要现场重看整套过程——扫一遍，让手先记住“先写什么、条件是什么、最后查什么”。</p>
+        <div class="cheat-actions"><button class="btn btn-light" id="cheatPrint" type="button">打印 / 另存为 PDF <span aria-hidden="true">↗</span></button><span>打印自动只输出本页</span></div>
+      </div>
+      <div class="cheat-paper" id="cheat-paper">
+        <header class="cheat-head"><div><span class="cheat-overline">LINEAR ALGEBRA · FINAL RECALL</span><h3 id="cheatTitle">线代期末 · 考前救命卡</h3></div><div class="cheat-code">|A|<span></span></div></header>
+        <p class="cheat-sub" id="cheatSubtitle"></p>
+        <div class="cheat-grid" id="cheatGrid"></div>
+        <footer class="cheat-footer"><span>依据上传的 8 套模拟卷与参考答案整理</span><span>先写对象 · 再写条件 · 最后查方向与尺寸</span></footer>
+      </div>
+    </section>
+
+    <section class="section recall-section" id="recall" aria-labelledby="recall-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>09</b><span>合上书自测</span></div>
+        <h2 id="recall-title">20 个问题，<em>先开口再翻开</em>。</h2>
+        <p>每个问题都能在 30 秒内讲清楚就算过关；卡住的那一张，点击翻面看答案，再回到对应模块补动作。不是选择题，靠主动回忆比反复看答案有效得多。</p>
+      </div>
+      <div class="recall-toolbar"><span id="recallCount" aria-live="polite">已翻开 <b>0</b> / 20 题 · 先说出口，再核对</span><div><button class="btn btn-sm btn-quiet" id="recallClose" type="button">全部合上</button><button class="btn btn-sm btn-primary" id="recallAll" type="button">全部翻开</button></div></div>
+      <div class="recall-grid" id="recallGrid"></div>
+    </section>
+
+    <section class="section sources" id="sources" aria-labelledby="sources-title">
+      <div class="section-head">
+        <div class="eyebrow"><b>10</b><span>证据与边界</span></div>
+        <h2 id="sources-title">每个结论，<em>能回到哪一页</em>。</h2>
+        <p>这份指南不冒充官方押题。它只把本地试卷、原书参考答案和重新整理的过程摆清楚，让你知道哪些可追溯、哪些是帮助理解的再整理。</p>
+      </div>
+      <div class="source-notes">
+        <article><span>01 / 样本</span><h3>八套期末试题，不是官方汇编</h3><p>题面取自《线性代数习题册（第2版）》期末试题一～八，共 32 张试题照片；另有 21 张参考答案照片，页码 p.156–176。属于教材配套模拟卷，不应描述为东南大学官方发布的历年统考。</p></article>
+        <article><span>02 / 答案链</span><h3>试题与原书答案怎样对应</h3><p>按期末试题一～八标题、题号顺序和关键数字逐题对照，试卷的 10 个填空、5 道计算及证明题与答案页一致。原书答案作为最终结果依据；照片模糊或公式转换有歧义处，回到试题照片与同题演算核对。</p></article>
+        <article><span>03 / 再整理</span><h3>15 道详解的边界</h3><p>原书主要给最终答案与部分关键演算，不等于每题都有完整步骤。本指南精选 15 道计算 / 综合题，补成从条件、公式到结论的分步解答；关键结果对照原书答案，其余题目给答案或关键思路，不冒充原书逐题完整解答。</p></article>
+      </div>
+      <div class="table-wrap">
+        <table class="source-table"><caption class="sr-only">八套试卷与参考答案来源对应表</caption><thead><tr><th>卷套</th><th>试题册 · 题型</th><th>原书答案对应</th><th>覆盖程度</th></tr></thead><tbody id="sourceBody"></tbody></table>
+      </div>
+      <p class="source-disclaimer"><strong>使用边界：</strong>“出现 8 次 / 7 次”等只是这 8 套模拟卷中的历史频率，不是 2026 年命中概率；指南的公式和步骤是复习提示，考场以任课老师范围、教材定义和卷面要求为准。原始试卷和手写照片只留在本机，不随页面发布。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="brand-mark small" aria-hidden="true">A</span><div><b>线性代数 · 期末冲刺指南</b><p>8 套模拟卷 · 134 道题 · 82 个空 · 15 道详解 · 12 个考点</p></div></div>
+    <p class="footer-note">仅供个人复习 · 不冒充官方真题 · 不上传原卷与照片到公开仓库 · 祝你会算的题一分不丢。</p>
+  </footer>
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <noscript><div class="noscript-note">此页的题库、答案墙与复习打卡需要 JavaScript 才能展开。请用支持 JavaScript 的浏览器打开。</div></noscript>
+  <!-- Scripts sit at the end of the document so the standalone build's inline copies execute after the DOM exists. -->
+  <script src="assets/katex/katex.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
