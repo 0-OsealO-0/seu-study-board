@@ -14,6 +14,8 @@ dialog{width:min(92vw,520px);border:0;border-radius:18px;background:#143731;colo
 @media(max-width:600px){button{font-size:14px;padding:8px}}
 #voicePick{max-width:100%;width:100%;font:inherit;color:#164940;background:white;padding:10px;border-radius:8px;margin:12px 0}#voiceText{font-size:17px;line-height:1.8;height:42vh}#voiceBox{padding:14px}#prompter{white-space:pre-wrap;font-size:19px;line-height:1.8;max-height:45vh;overflow:auto}#camera{max-height:90dvh;overflow:auto}#camera details{background:#254f48;color:white;padding:10px}#camera #action{min-height:0}#sequence{font-size:15px;padding:10px 0}
  .dest{display:inline-block;border-radius:6px;padding:3px 8px;font-size:14px;line-height:1.6;margin:3px 5px 3px 0;font-weight:bold;color:#20485e;background:#dfedf8}.d4{background:#ffe1b8;color:#753e19}.d5{background:#eee;color:#444}.useNote{display:block;font-size:15px;line-height:1.6;color:#435f56;margin:5px 0 9px}#camera .useNote{color:#d4e6de}#camera{overflow-wrap:anywhere}#camera h2{margin-bottom:4px}#collections{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#collections .selected{background:#164940;color:white}#reel button{display:block;text-align:left;width:100%;margin:6px 0}#reel small{display:block}#shotList label>span{min-width:0}#shoot .jumpShot{margin:0 0 12px 44px;font-size:14px}#intent{margin:10px 0;padding:12px 14px;border-left:3px solid #bc7b40;background:#fff7ed}
+body.lite #films,body.lite #films+small,body.lite #sequence,body.lite #intent+b,body.lite #byFilm,body.lite #voiceBox,body.lite #release,body.lite article+details{display:none}
+#mode{background:#e2ede4;padding:14px;border-radius:14px;margin-top:14px}#mode button{font-size:14px}#mode small{display:block;margin-top:6px}
 </style><main><div class=line><a href="index.html#research-film" id=back>← 学习看板</a><button id=cam>单镜头拍摄</button><button id=syncOpen>跨设备同步</button></div>
 <details id=cloud><summary>同步日期和勾选 · 手动</summary>
 <p>先在学习看板登录。同一账号换设备时，先在旧设备上传，再在新设备读取。两端不会自动合并。只有日期、任务与镜头勾选参与同步，日记、文稿、选题和素材留在本机。共用设备请用独立浏览器配置。</p>
@@ -21,7 +23,7 @@ dialog{width:min(92vw,520px);border:0;border-radius:18px;background:#143731;colo
 <dialog id=camera><div class=line><b id=pos></b><button id=exitCam>关闭</button></div><h2 id=what></h2><div id=purpose></div><b id=how></b><p id=action></p><details id=tv><summary id=tvTitle></summary><div id=prompter></div></details><button id=take></button><div class=line><button id=before>当天上一镜</button><button id=after>当天下一镜</button></div></dialog><header><b>雨休住　/　实验手记　01</b><label>第 1 天 <input type=date id=start></label></header><div id=datebar class=line><button id=resetDay>今天设为 Day 1</button><button hidden id=undo></button><button id=jump>直达当天拍摄清单 ↓</button></div><small>可点上方日期自由改期开拍，所有进度随 Day 编号保留。点数字可提前查看或补做。</small>
 <h1>手机知道我在做什么吗？</h1>
 <small>第一季　/　14 天复现 · 4 天后期与回访</small>
-<section id=films></section><small>点击作品跳到下一项制作任务。发布日期为建议，按实际发布时刻顺延 48 小时复盘。</small>
+<section id=mode><div class=line><b id=modeName></b><button id=switchMode></button></div><small id=modeHelp></small></section><section id=films></section><small>点击作品跳到下一项制作任务。发布日期为建议，按实际发布时刻顺延 48 小时复盘。</small>
 <div class=line><small id=status></small><button id=today>回到今天</button></div><progress id=bar max=56></progress><nav id=days></nav>
 <details id=byFilm><summary>按作品找镜头 · 哪些还没拍？</summary>
 <small>点作品查看跨天清单，点镜头进入对应日期。两枚标签代表一组素材供两部作品剪辑，共用一个勾选。</small>
@@ -145,10 +147,31 @@ $('ideas').value=s.ideas;$('ideas').oninput=e=>{s.ideas=e.target.value;save()}
 function current(){return (Date.parse(iso(new Date))-Date.parse(s.start))/86400000}
 let i=Math.max(0,Math.min(17,current()))
 function save(){try{if(err)throw Error();localStorage.setItem(key,JSON.stringify(s));$('msg').textContent='本机已保存'}catch{$('msg').textContent='无法自动保存，请导出进度'}}
+const basics={
+0:[[1,'14','开场 · 说出挑战','横屏居中 · 30～45 秒','手机靠书固定，胸口以上入镜，脸放中间，竖版裁切。一遍说清即可。','我做了两个帮大学生搞科研的软件。朋友看了，劝我直接删库。我想了一下，自己好像还没完整复现过一篇论文。所以我给自己十四天，试试只靠手机传感器，能不能分清一个人在走路还是上楼。顺便看看，真遇到困难，我会不会打开自己的软件。'],
+[3,'14','项目与论文','截图 · 约 1 分钟','保存项目首页和论文表 4 截图，隐藏私人信息。短片①盖在口播上，长片作背景。']],
+2:[[0,'24','猜动作','导出图片 · 约 1 分钟','保存走路和坐姿两条波形，标注 UCI 来源。短片②用字幕先遮后显，长片解释信号。','只看这两条线，你猜哪条是走路？停两秒，亮出答案。每条曲线来自两秒多的公开手机信号。']],
+6:[[1,'4','一次真实卡点','语音或文字 · 20 秒','说或写一句哪里卡住、试了什么、结果如何。可直接写在下方日记里，长片剪辑时转为字幕。','我原先以为最难的是［预期］，真正让我停下来的却是［卡点］。我试了［做法］，结果［观察］。']],
+8:[[1,'34','第一次出分','录屏或截图 · 约 15 秒','只留运行结果，未跑通就留报错。短片③和长片共用，无需单独拍反应。']],
+9:[[0,'34','最容易认错的动作','导出图片 · 约 1 分钟','保存混淆矩阵，用箭头标一格。短片③用字幕揭晓，长片用同一张图解释。','论文里有 57 段坐姿被猜成了站立。我这次最常见的错误是［实际结果］。']],
+13:[[0,'4','结尾 · 回答开头','横屏固定 · 45～60 秒','回到开场机位。说清做到哪、AI 帮了什么、是否用过研迹，以及你的决定。','十四天前我想知道两件事。论文我复现到了［进度］。真正卡住时，我打开了［工具］，因为［原因］。所以那两个仓库，我现在打算［决定］。']]
+}
+let lite=true
+try{lite=localStorage.getItem(key+'-mode')!=='full'}catch{}
+const essential=j=>basics[j]||[]
+const visibleChecks=j=>s.days[j].check.filter((_,k)=>!lite||j>=14||k<2)
+const flags=j=>lite?[...visibleChecks(j),...essential(j).map(v=>s.shots[j][v[0]])]:s.days[j].check
+const firstOpen=j=>flags(j).includes(false)
+$('switchMode').onclick=()=>{lite=!lite;try{localStorage.setItem(key+'-mode',lite?'lite':'full')}catch{}show(i)}
 function draw(){
-let c=current(),n=s.days.flatMap(d=>d.check).filter(Boolean).length
-$('status').textContent=(c<0?'尚未开始':c>17?'计划期已结束':'今天是第 '+(c+1)+' 天')+'　·　已完成 '+n+' / '+s.days.flatMap(d=>d.check).length+' 项'
-$('bar').max=s.days.flatMap(d=>d.check).length;$('bar').value=n;
+ document.body.classList.toggle('lite',lite)
+ $('modeName').textContent=lite?'轻量拍摄 · 6 天 7 组素材':'完整拍摄 · 38 组素材'
+ $('switchMode').textContent=lite?'切换完整分镜':'切换轻量拍摄'
+ $('modeHelp').textContent=lite?'只出镜两次，其他用截图和一句记录。短片①用开场，②用波形猜题，③用误判对比，长片串起全过程。剪辑可集中到周末，发布日可顺延。切换模式保留勾选。':'恢复完整分镜、详细口播和制作日程。'
+
+let c=current(),n=s.days.flatMap((d,j)=>flags(j)).filter(Boolean).length
+$('status').textContent=(c<0?'尚未开始':c>17?'计划期已结束':'今天是第 '+(c+1)+' 天')+'　·　已完成 '+n+' / '+s.days.flatMap((d,j)=>flags(j)).length+' 项'
+$('bar').max=s.days.flatMap((d,j)=>flags(j)).length;$('bar').value=n;
 $('films').replaceChildren()
 films.forEach(([name,pub,len],k)=>{
  let date=new Date(s.start+'T12:00:00');date.setDate(date.getDate()+pub-1)
@@ -161,7 +184,7 @@ films.forEach(([name,pub,len],k)=>{
  $('films').append(b)
 })
 $('days').replaceChildren()
-s.days.forEach((d,j)=>{let b=document.createElement('button');b.textContent=pad(j+1)+(d.check.every(Boolean)?' ✓':'');b.className=j===i?'on':d.check.every(Boolean)?'done':'';b.title=data[j][0];b.onclick=()=>show(j);$('days').append(b)})
+s.days.forEach((d,j)=>{let b=document.createElement('button');b.textContent=pad(j+1)+(!firstOpen(j)?' ✓':'');b.className=j===i?'on':!firstOpen(j)?'done':'';b.title=data[j][0];b.onclick=()=>show(j);$('days').append(b)})
 }
 const routes=[[["4","横屏","00:35–01:15 交代起点，结尾可回扣。留长回答，短片另录。","1"],["1","竖屏","00–55 秒主音轨。录完整两遍，手持手机的结尾也一起拍。","0"],["14","横屏居中","短① 00–05 秒开场备选 · 长片 00:00–00:35 交代环境。人和电脑靠中间，短片裁竖屏。"],["14","录屏＋横屏","短① 00–15 秒项目页、45–55 秒论文 · 长片前 75 秒。分别录屏一次，再横拍肩后画面。竖版放大局部文字。"],["14","横屏居中","短① 15–30 秒侧脸、30–45 秒合电脑 · 长片前 35 秒手和桌面。聊天改用匿名文字卡。"],["14","横屏居中","短① 30–45 秒只用走路背影 · 长片 00:35–01:15 还可用校名和树影。背影留在画面中间。"]],[["4","录屏","01:15–02:00 数据从哪里来。放大一行和动作标签。"],["4","横屏","00:35–01:15 刚打开论文的困惑。"],["1","竖屏","30–45 秒自问。只在第一天主音轨缺这句时补拍。","0"]],[["24","录屏","短② 00–24 秒猜题和揭晓 · 长片 01:15–02:00 信号解释。保留无标签原图，两版重新排图。"],["24","竖屏","短② 00–24 秒动作示意 · 长片 01:15–02:00 把竖画面和波形左右并排，无需再横拍。"]],[["4","横屏","01:15–02:00 解释分窗和特征。"],["2","竖屏","08–45 秒揭晓和追问，前八秒提问也录作画外音。","2"]],[["4","录屏","02:00–03:00 展示最简单的参照成绩。"],["4","横屏","02:00–03:00 解释基线。短②若缺镜，另外竖拍手机特写。"]],[["4","横屏","02:00–03:00 解释模型的插画。"],["4","横屏","02:00–03:00 选一句最通俗的解释。","3"]],[["4","录屏","02:00–03:00 第一次分类和调试过程。"],["4","横屏","02:00–03:00 第一周日记，保留一段原声。","4"]],[["4","横屏","02:00–03:00 等待训练的过渡。"],["3","竖屏","00–10 秒提问和坐站切换。此时不说本次实验结果。","5"]],[["4","横屏","03:00–04:00 揭晓前的预测。"],["34","录屏＋横屏","短③ 25–45 秒取结果截图 · 长片 03:00–04:00 保留第一反应。录一次就够。"]],[["34","录屏","短③ 10–45 秒圈出两张表的数字 · 长片 03:00–04:00 完整矩阵。留高清图。"],["3","竖屏","25 秒后解释本次结果与局限。补录前段论文旁白。","5"]],[["4","录屏","04:00–04:50 特征对照实验。"],["4","横屏","04:00–04:50 设备放置特写，提前试录。"]],[["4","横屏","04:00–04:50 收同步声和动作口令。","6"],["4","横屏","04:00–04:50 真人动作对照波形。"],["4","竖屏可选","04:00–04:50 竖画面与波形并排。只供长片拓展，短③无需等这条。"]],[["4","录屏","04:50 后展示成果与仓库。"],["4","横屏","按粗剪缺口补转场，优先 02:00–03:00。"]],[["4","横屏","04:50–05:50 回答第一天的问题。","7"],["4","横屏","长片片尾，留脚步声。"]],[["4","录音为主","全片串联，横版补缺镜。","8"]],[["5","可选录屏","已发布页面存档，不进本季正片。"]],[["5","可选录音","匿名反馈，只作复盘。"]],[["5","可选横屏","下一季备选素材，不进本季正片。"]]]
 const names=['','短片① 删库','短片② 猜动作','短片③ 误判','长片 纪录片','留档']
@@ -187,6 +210,24 @@ function roll(){
 names.forEach((name,k)=>{if(!k)return;let b=document.createElement('button');b.textContent=name;b.value=String(k);b.onclick=()=>{group=b.value;roll()};$('collections').append(b)})
 function openShot(k){lens=k;$('camera').showModal();frame()}
 function shotPanel(){
+ if(lite){
+ const a=essential(i)
+ $('intent').textContent=a.length?'今天只留下面的素材。已有可用画面就直接勾选，无需重拍。':'今天不用拍。可以按原计划学习，空镜和视频日记都省掉。'
+ $('cam').disabled=!a.length
+ $('shotHeading').textContent=a.length?'今天留下什么':'无拍摄任务'
+ $('shotCount').textContent=a.length?a.filter(v=>s.shots[i][v[0]]).length+' / '+a.length+' 组':''
+ $('shotHint').textContent=a.length?'点击「拍这一组」可查看简短提示，按真实情况调整。':''
+ const box=$('shotList');box.replaceChildren()
+ for(const [k,code,title,format,act] of a){
+ let l=document.createElement('label')
+ l.innerHTML='<input type=checkbox><span><b>'+title+'</b>'+tags(code)+'<small>'+format+'</small>'+act+'</span>'
+ l.firstChild.checked=s.shots[i][k];l.firstChild.onchange=e=>{s.shots[i][k]=e.target.checked;save();draw();shotPanel()}
+ let b=document.createElement('button');b.className='jumpShot';b.textContent='拍这一组 →';b.onclick=()=>openShot(k)
+ box.append(l,b)
+ }
+ return
+ }
+ $('cam').disabled=false
  roll()
  $('intent').innerHTML='<b>今天拍给谁</b><br>'+routes[i].map(([code,format],k)=>pad(k+1)+' '+tags(code)+format).join('<br>')+(i===0?'<br>只赶短片①，先录 02，再拍 04–06。01 留给长片，03 是共用备选。':'')
  const box=$('shotList'),a=s.shots[i]
@@ -213,14 +254,21 @@ $('undo').onclick=()=>reschedule(s.oldDate)
 function show(j){i=j;draw();shotPanel();scriptPanel();let [t,m,a,b,f,g,r,q]=data[i],d=s.days[i],date=new Date(s.start+'T12:00:00');date.setDate(date.getDate()+i)
 $('start').value=s.start;$('day').textContent='DAY '+pad(i+1)+'　/　'+(i<4?'读懂信号':i<10?'复现表 4':i<12?'拓展实验':i<14?'整理与讲述':'后期与回访')
 $('time').textContent=iso(date)+'　约 '+m+' 分钟'+(mins[i]?' ＋ 制作约 '+mins[i]+' 分钟':'');$('titleDay').textContent=t;$('goal').textContent='今天留下　'+g;$('tasks').replaceChildren()
-;(i>=14?[a,b,f,"在下方记录结果、链接或待办，备份今日进度。"]: [a,b,'已检查上方拍摄清单，保存可用原片，记下待补镜头。','录 30～120 秒日记，回答下方问题。科研成果放 03_科研过程 / Day'+pad(i+1)+'，日记放 05，录屏放 06。']).concat(extra[i].slice(1)).forEach((str,k)=>{if(k===4){let heading=document.createElement('h3');heading.textContent=extra[i][0];$('tasks').append(heading)}
+;(i>=14?[a,b,f,"在下方记录结果、链接或待办，备份今日进度。"]: [a,b,'已检查上方拍摄清单，保存可用原片，记下待补镜头。','录 30～120 秒日记，回答下方问题。科研成果放 03_科研过程 / Day'+pad(i+1)+'，日记放 05，录屏放 06。']).concat(extra[i].slice(1)).forEach((str,k)=>{if(lite&&i<14&&k>=2)return;if(k===4){let heading=document.createElement('h3');heading.textContent=extra[i][0];$('tasks').append(heading)}
 let l=document.createElement('label');l.innerHTML='<input type=checkbox><span><b>'+(k>3?'制作任务 '+(k-3):['先做','再做',i>=14?'行动':'拍摄',i>=14?'收工':'日记与归档'][k])+'</b>'+str+'</span>';let x=l.firstChild;x.checked=d.check[k];x.onchange=()=>{d.check[k]=x.checked;save();draw()};$('tasks').append(l)})
-let tasks=$('tasks');if(i<14)tasks.append(tasks.children[3]);
-$('release').textContent=i<14?'素材与成片按编号整理到 10_成片。发布前检查隐私与授权，本页不会自动发布。':r;$('question').textContent=q;$('note').value=d.note;$('prev').disabled=!i;$('next').disabled=i===17}
+let tasks=$('tasks');if(i<14&&!lite)tasks.append(tasks.children[3]);
+if(lite){
+ $('time').textContent=iso(date)+(essential(i).length?' · 额外留素材约 1～5 分钟':' · 不用拍摄')
+ $('goal').textContent=({0:'阅读论文，录开场，保存截图。',2:'生成波形图，留给短片②。',6:'保存验证结果和一句卡点。',8:'留一张真实结果或报错截图。',9:'导出混淆矩阵，保留误判细节。',11:'拓展可选，用现有公开数据即可，无需外拍。',12:'整理实验结果和 7 组素材，不补拍。',13:'一句真实结论，完成复盘。',14:'用已有 7 组素材剪一版，无需补拍。',15:'只发布准备好的作品，其他顺延。'})[i]||g
+ if(i===11)tasks.children[0].lastChild.innerHTML='<b>轻量拓展</b>用公开数据中另一位受试者做对照，不用外出采集。'
+ if(i===14)tasks.children[0].lastChild.innerHTML='<b>剪辑</b>用开场、截图、卡点、结果和结尾串成 2～4 分钟。需要解释处加字幕即可。'
+ $('question').textContent='可选记录 · '+q
+}
+$('release').textContent=i<14?'素材与成片按编号整理到 10_成片。发布前检查隐私与授权，本页不会自动发布。':r;if(!lite)$('question').textContent=q;$('note').value=d.note;$('prev').disabled=!i;$('next').disabled=i===17}
 $('note').oninput=e=>{s.days[i].note=e.target.value;save()}
 $('start').onchange=e=>{let v=e.target.value;if(v&&v.length===10)reschedule(v);else show(i)}
 $('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('today').onclick=()=>show(Math.max(0,Math.min(17,current())))
-$('left').onclick=()=>{let j=s.days.findIndex(d=>d.check.includes(false));if(j>=0)show(j);else alert('第一季任务已全部勾选，记得导出备份。')}
+$('left').onclick=()=>{let j=s.days.findIndex((d,j)=>firstOpen(j));if(j>=0)show(j);else alert('第一季任务已全部勾选，记得导出备份。')}
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));a.download='实验手记-'+iso(new Date)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('restore').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let o=JSON.parse(await e.target.files[0].text());if(!valid(o))throw Error();if(confirm('用备份覆盖当前勾选和日记？')){s=migrate(o);s.schedule3=true;$('ideas').value=s.ideas;err=false;save();show(i)}}catch{alert('未导入，请选择本手记导出的 JSON。')}e.target.value=''}
@@ -228,6 +276,16 @@ show(i);save()
 if(location.protocol==='file:'&&!location.pathname.includes('/github-pages/'))$('back').href='freshman-study-plan.html#research-film'
 let lens=0
 function frame(){
+ if(lite){
+ const items=essential(i),j=items.findIndex(v=>v[0]===lens)
+ const [k,c,t,f,a,v]=items[j]
+ $('pos').textContent='DAY '+pad(i+1)+' · '+(j+1)+' / '+items.length
+ $('purpose').innerHTML=tags(c);$('what').textContent=t;$('how').textContent=f;$('action').textContent=a
+ $('tv').hidden=!v;$('tv').open=!!v;$('tvTitle').textContent='可选口播或字幕';$('prompter').textContent=v||''
+ $('take').textContent=s.shots[i][k]?'已保留 · 撤销':'已保留 ✓'
+ $('before').disabled=!j;$('after').disabled=j===items.length-1;$('camera').scrollTop=0
+ return
+ }
  const [title,setup,act]=shots[i][lens]
  $('purpose').innerHTML=use(i,lens)
  const assigned=routes[i][lens][3],id=Number(assigned??0)
@@ -241,11 +299,12 @@ function frame(){
  $('take').textContent=s.shots[i][lens]?'已拍 · 撤销':'拍好了 ✓'
  $('before').disabled=lens===0;$('after').disabled=lens===shots[i].length-1
 }
-$('cam').onclick=()=>openShot(Math.max(0,s.shots[i].indexOf(false)))
+$('cam').onclick=()=>{if(!lite)return openShot(Math.max(0,s.shots[i].indexOf(false)))
+ const a=essential(i);if(a.length)openShot((a.find(v=>!s.shots[i][v[0]])||a[0])[0]);else $('intent').scrollIntoView()}
 $('exitCam').onclick=()=>$('camera').close()
-$('before').onclick=()=>{lens--;frame()};$('after').onclick=()=>{lens++;frame()}
-$('take').onclick=()=>{const a=s.shots[i];a[lens]=!a[lens];save();shotPanel();if(a[lens]&&a.includes(false)){let n=a.indexOf(false,lens+1);lens=n<0?a.indexOf(false):n}frame()}
-if(location.hash==='#camera')$('cam').click()
+$('before').onclick=()=>{lens=lite?essential(i)[0][0]:lens-1;frame()};$('after').onclick=()=>{lens=lite?essential(i)[1][0]:lens+1;frame()}
+$('take').onclick=()=>{const a=s.shots[i];a[lens]=!a[lens];save();shotPanel();if(lite){draw();let next=essential(i).find(v=>!a[v[0]]);if(a[lens]&&next)lens=next[0];frame();return}if(a[lens]&&a.includes(false)){let n=a.indexOf(false,lens+1);lens=n<0?a.indexOf(false):n}frame()}
+if(location.hash==='#camera'){if(lite&&!essential(i).length)$('intent').scrollIntoView();else $('cam').click()}
 $('syncOpen').onclick=()=>{$('cloud').open=true;$('cloud').scrollIntoView()}
 const prefix='film01:'
 function pack(){
