@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>线性代数 课后复习题</title>
+  <style>
+    :root { --bg:#f4f6f8; --surface:#fff; --text:#18212b; --muted:#5f6b76; --line:#d9e0e6; --blue:#1769aa; --amber:#9a6500; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.65; }
+    .page { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:28px 0 48px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    .subtitle,.meta { color:var(--muted); }
+    .notice { margin:20px 0; padding:14px 16px; border-left:4px solid var(--amber); background:#fbf0d5; border-radius:5px; }
+    ol { margin:0; padding:18px 18px 8px 46px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    li { margin-bottom:16px; }
+    .answers { margin-top:28px; }
+    .answers h2 { margin:0 0 6px; font-size:21px; }
+    .answers .hint { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    details { margin-bottom:10px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    summary { cursor:pointer; color:var(--blue); font-weight:600; }
+    details p { margin:10px 0 2px; white-space:pre-wrap; }
+    @media (max-width:620px) { .page { width:min(100% - 20px,900px); padding-top:18px; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>线性代数 课后复习题</h1>
+    <p class="subtitle">2026-12-21 课堂内容。先独立作答，不查课件或答案。</p>
+    <p class="meta">共 13 题</p>
+    <div class="notice">先独立作答，不查课件、不看解答，写完整推导，不要只写最终答案。 做完再逐题核对；错题回到 chapters.yaml 中对应编号重读，并整理到笔记的错因区。</div>
+    <ol><li id="q1">写出 $n$ 元实二次型的一般表达式、矩阵表示，以及「化标准形」和「两矩阵合同」的定义。 说明为什么可逆线性替换 $x=Cy$ 使矩阵从 $A$ 变为 $C^{T}AC$，并比较合同与相似的核心区别。</li>
+<li id="q2">用正交变换化 $f(x_1,x_2,x_3)=2x_1x_2+2x_1x_3+2x_2x_3$ 为标准形，写出正交矩阵 $Q$ 和所用变换，并指出标准形系数与原矩阵特征值的关系。</li>
+<li id="q3">用配方法分别化下列二次型为标准形，写出可逆线性替换并指出正负惯性指数： （1）$f_1=4x_1^2+3x_2^2+3x_3^2+2x_2x_3$； （2）$f_2=2x_1x_2+2x_1x_3-2x_2x_3$（没有平方项）。 比较配方法所得系数与特征值，说明标准形是否唯一。</li>
+<li id="q4">设 $A_k=\begin{pmatrix}1&amp;k&amp;0\\k&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}$。讨论实数 $k$ 取不同值时 $A_k$ 的正、负惯性指数与合同规范形；并求使 $A_k$ 与 $\operatorname{diag}(1,1,-1)$ 合同的 $k$。</li>
+<li id="q5">设 $A$ 是 $n$ 阶实对称矩阵。证明：$A$ 正定当且仅当 $A$ 的全部特征值都大于 $0$，并由此说明正定等价于存在可逆矩阵 $C$ 使 $A=C^{T}C$。</li>
+<li id="q6">设 $f_a(x)=x_1^2+2x_2^2+ax_3^2+2x_1x_2+2x_1x_3$（$x_2x_3$ 的系数为 $0$）。用顺序主子式求 $f_a$ 正定的 $a$ 范围，并进一步求它半正定的 $a$ 范围。</li>
+<li id="q7">设 $A$ 是 $n$ 阶正定矩阵，$B$ 是 $n$ 阶实对称矩阵。证明存在可逆矩阵 $C$，使 $C^{T}AC=E$ 且 $C^{T}BC$ 为对角矩阵，并写出求 $C$ 的步骤。</li>
+<li id="q8">证明：$n$ 阶实对称矩阵 $A$ 半正定，当且仅当存在实矩阵 $B$（允许长方阵）使 $A=B^{T}B$。由此说明对实方阵 $B$，$B^{T}B$ 正定的充要条件是 $B$ 可逆，并解释为什么 $B^{T}B$ 总是半正定。</li>
+<li id="q9">判断下列命题是否正确，错误的给出反例，正确的给出证明： （1）实对称矩阵的对角元全正，则它正定； （2）两个正定矩阵的乘积仍正定； （3）实对称矩阵若 $|A|&gt;0$，则 $A$ 正定； （4）半正定矩阵若所有对角元都为零，则它为零矩阵。</li>
+<li id="q10">写出椭球面、单叶双曲面、双叶双曲面、二次锥面、椭圆抛物面、双曲抛物面以及三种柱面的标准方程； 并概述把一般二次曲面方程 $x^{T}Ax+b^{T}x+c=0$ 化为标准形并分类的步骤。</li>
+<li id="q11">判断二次曲面 $x^2+2y^2+z^2+2xy+2yz=1$ 的类型，并说明为什么它虽然有右端常数 $1$ 却不是椭球面。</li>
+<li id="q12">设 $k\in\mathbb R$，讨论二次曲面 $x^2+ky^2-z^2+2xz=1$。用正交变换说明它在 $k&gt;0$、$k=0$、$k&lt;0$ 时分别是什么类型。</li>
+<li id="q13">设 $A$ 是 $n$ 阶正定矩阵。证明 $A^{-1}$ 也正定，并证明 $|A+E|&gt;1$。进一步说明 $A+E$ 本身是否正定。</li></ol>
+    <section class="answers">
+      <h2>答案与要点</h2>
+      <p class="hint">先独立作答，再逐题展开对照；写错的题回 notes.md 找对应小节重读一遍。</p>
+<details><summary>第 1 题</summary><p>一般式 $f=\sum_{i=1}^{n}a_{ii}x_i^2+2\sum_{1\le i&lt;j\le n}a_{ij}x_ix_j$，令 $A=(a_{ij})$，$a_{ji}=a_{ij}$，则 $A$ 实对称且 $f=x^{T}Ax$。 可逆线性替换 $x=Cy$（$|C|\neq0$）代入得 $f=y^{T}(C^{T}AC)y$，故新矩阵为 $C^{T}AC$。 若存在可逆 $C$ 使 $C^{T}AC$ 为对角阵，则 $f$ 化为只含平方项的标准形；若 $C^{T}AC=B$，称 $A$ 与 $B$ 合同，记 $A\simeq B$。 相似是 $P^{-1}AP=B$，保持特征多项式和特征值；合同是 $C^{T}AC=B$，对实对称矩阵保持正负惯性指数但不保持特征值。正交阵 $Q^{-1}=Q^{T}$ 时正交相似才是合同的特例。</p></details>
+<details><summary>第 2 题</summary><p>二次型矩阵 $A=\begin{pmatrix}0&amp;1&amp;1\\1&amp;0&amp;1\\1&amp;1&amp;0\end{pmatrix}$。由 $|\lambda E-A|=(\lambda-2)(\lambda+1)^2$ 得特征值 $\lambda_1=2,\lambda_2=\lambda_3=-1$。 $\lambda=2$：$(2E-A)x=0$ 得 $x_1=x_2=x_3$，取 $q_1=\frac1{\sqrt3}(1,1,1)^{T}$。 $\lambda=-1$：$(-E-A)x=0$ 即 $x_1+x_2+x_3=0$，取基础解系后正交化，可取 $q_2=\frac1{\sqrt2}(1,-1,0)^{T}$、$q_3=\frac1{\sqrt6}(1,1,-2)^{T}$。三向量已两两正交且长度为 $1$。 令 $Q=(q_1,q_2,q_3)$，作正交变换 $x=Qy$，则 $Q^{T}AQ=\operatorname{diag}(2,-1,-1)$，$f=2y_1^2-y_2^2-y_3^2$。系数 $2,-1,-1$ 正是 $A$ 的全部特征值，按 $Q$ 的列顺序排列。</p></details>
+<details><summary>第 3 题</summary><p>（1）$f_1=4x_1^2+3(x_2+\frac13x_3)^2+\frac83x_3^2$。令 $y_1=x_1,y_2=x_2+\frac13x_3,y_3=x_3$，即 $x_1=y_1,x_2=y_2-\frac13y_3,x_3=y_3$，过渡矩阵 $C_1=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;-1/3\\0&amp;0&amp;1\end{pmatrix}$，$|C_1|=1$。故 $f_1=4y_1^2+3y_2^2+\frac83y_3^2$，$p=3,q=0$。 （2）先令 $x_1=y_1+y_2,x_2=y_1-y_2,x_3=y_3$，则 $f_2=2(y_1^2-y_2^2)+2(y_1+y_2)y_3-2(y_1-y_2)y_3=2y_1^2-2y_2^2+4y_2y_3=2y_1^2-2(y_2-y_3)^2+2y_3^2$。 再令 $z_1=y_1,z_2=y_2-y_3,z_3=y_3$，得 $f_2=2z_1^2-2z_2^2+2z_3^2$，$p=2,q=1$。合成后 $x_1=z_1+z_2+z_3,x_2=z_1-z_2-z_3,x_3=z_3$，$C_2=\begin{pmatrix}1&amp;1&amp;1\\1&amp;-1&amp;-1\\0&amp;0&amp;1\end{pmatrix}$，$|C_2|=-2\neq0$，故替换可逆。 配方法的系数 $4,3,8/3$ 及 $2,-2,2$ 一般不是原矩阵特征值；标准形不唯一，但若都用正交法，系数才是特征值，且所有方法所得正负惯性指数必须相同。</p></details>
+<details><summary>第 4 题</summary><p>前两行两列块的特征值为 $1+k,1-k$，第三个特征值为 $1$，故 $A_k$ 的特征值为 $1+k,1-k,1$。 当 $|k|&lt;1$：三个特征值全正，$p=3,q=0,r=3$，合同于 $E_3=\operatorname{diag}(1,1,1)$。 当 $k=1$：特征值为 $2,0,1$，$p=2,q=0,r=2$，合同于 $\operatorname{diag}(1,1,0)$。 当 $k=-1$：特征值为 $0,2,1$，$p=2,q=0,r=2$，同样合同于 $\operatorname{diag}(1,1,0)$。 当 $k&gt;1$：$1+k&gt;0,1-k&lt;0,1&gt;0$，$p=2,q=1,r=3$，合同于 $\operatorname{diag}(1,1,-1)$；当 $k&lt;-1$：$1+k&lt;0,1-k&gt;0,1&gt;0$，仍有 $p=2,q=1,r=3$，也合同于 $\operatorname{diag}(1,1,-1)$。 所以 $A_k\simeq\operatorname{diag}(1,1,-1)\iff |k|&gt;1$；仅凭秩判断会漏掉 $|k|&lt;1$ 与 $|k|&gt;1$ 的正负号差别。</p></details>
+<details><summary>第 5 题</summary><p>因为 $A$ 实对称，存在正交矩阵 $Q$ 使 $Q^{T}AQ=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。令 $x=Qy$，则 $y=Q^{T}x$；因 $Q$ 可逆，$x\neq0\iff y\neq0$，且 $x^{T}Ax=\sum_{i=1}^{n}\lambda_i y_i^2$。 （⇐）若所有 $\lambda_i&gt;0$，对任意 $y\neq0$ 至少有一项 $\lambda_iy_i^2&gt;0$，其余项 $\ge0$，所以 $f(x)&gt;0$，$A$ 正定。 （⇒）若某个 $\lambda_j\le0$，取 $y=e_j\neq0$、$x=Qe_j\neq0$，则 $f(x)=\lambda_j\le0$，与正定矛盾；故所有 $\lambda_i&gt;0$。 若 $A$ 正定，令 $D=\operatorname{diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n})$，取 $C=DQ^{T}$，则 $C$ 可逆且 $C^{T}C=Q D^2 Q^{T}=Q\operatorname{diag}(\lambda_i)Q^{T}=A$。反之若 $A=C^{T}C$ 且 $C$ 可逆，则 $x\neq0\Rightarrow Cx\neq0\Rightarrow x^{T}Ax=\|Cx\|^2&gt;0$，故 $A$ 正定。</p></details>
+<details><summary>第 6 题</summary><p>矩阵 $A(a)=\begin{pmatrix}1&amp;1&amp;1\\1&amp;2&amp;0\\1&amp;0&amp;a\end{pmatrix}$。$\Delta_1=1&gt;0$；$\Delta_2=\begin{vmatrix}1&amp;1\\1&amp;2\end{vmatrix}=1&gt;0$；$\Delta_3=1\cdot(2a)-1\cdot(a-0)+1\cdot(0-2)=2a-a-2=a-2$。 正定 $\iff\Delta_1,\Delta_2,\Delta_3&gt;0\iff a&gt;2$。 当 $a=2$ 时，$f_2=x_1^2+2x_2^2+2x_3^2+2x_1x_2+2x_1x_3=(x_1+x_2+x_3)^2+(x_2-x_3)^2\ge0$，故半正定但不正定。当 $a&gt;2$ 时正定从而半正定。当 $a&lt;2$ 时 $\Delta_3=|A|&lt;0$，而半正定矩阵的行列式必须非负，故不可能半正定。因此半正定 $\iff a\ge2$。</p></details>
+<details><summary>第 7 题</summary><p>第一步：$A$ 正定，由正定等价条件存在可逆 $M$ 使 $M^{T}AM=E$；实际可取 $A=Q\Lambda Q^{T}$ 的正交对角化，令 $M=Q\Lambda^{-1/2}$，则 $M^{T}AM=\Lambda^{-1/2}Q^{T}A Q\Lambda^{-1/2}=E$。 第二步：令 $B_1=M^{T}BM$。因 $B^{T}=B$，有 $B_1^{T}=M^{T}BM=B_1$，所以 $B_1$ 仍是实对称矩阵，可正交对角化：存在正交矩阵 $Q_1$ 使 $Q_1^{T}B_1Q_1=D$ 为对角阵。 第三步：取 $C=MQ_1$，则 $C$ 为可逆矩阵，且 $C^{T}BC=Q_1^{T}B_1Q_1=D$；同时 $C^{T}AC=Q_1^{T}(M^{T}AM)Q_1=Q_1^{T}EQ_1=Q_1^{T}Q_1=E$。 所以存在这样的 $C$。注意不能对 $A$ 和 $B$ 各用任意正交矩阵；必须先由 $A$ 定 $M$，再对 $M^{T}BM$ 作正交对角化并合成。</p></details>
+<details><summary>第 8 题</summary><p>（⇒）若 $A$ 半正定，存在正交 $Q$ 使 $A=Q\operatorname{diag}(\lambda_1,\dots,\lambda_n)Q^{T}$，所有 $\lambda_i\ge0$。可取 $B=\operatorname{diag}(\sqrt{\lambda_1},\dots,\sqrt{\lambda_n})Q^{T}$（实矩阵），则 $B^{T}B=Q\operatorname{diag}(\lambda_i)Q^{T}=A$。 （⇐）若 $A=B^{T}B$，对任意实向量 $x$，$x^{T}Ax=x^{T}B^{T}Bx=\|Bx\|^2\ge0$，故 $A$ 半正定。 对实方阵 $B$，$B^{T}B$ 正定 $\iff$ 对一切 $x\neq0$ 有 $x^{T}B^{T}Bx=\|Bx\|^2&gt;0$ $\iff$ 对一切 $x\neq0$ 有 $Bx\neq0$ $\iff$ 方程 $Bx=0$ 只有零解 $\iff |B|\neq0$（$B$ 可逆）。因为平方范数永远非负，$B^{T}B$ 总是半正定；当 $B$ 奇异时存在非零 $x$ 使 $Bx=0$，只能半正定。</p></details>
+<details><summary>第 9 题</summary><p>（1）错误。$A=\begin{pmatrix}1&amp;2&amp;0\\2&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}$ 的对角元都是 $1&gt;0$，但 $\Delta_2=1-4=-3&lt;0$，故不正定（特征值为 $3,-1,1$）。 （2）错误。取 $A=\operatorname{diag}(1,2)$、$B=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}$。$A$ 正定；$B$ 的顺序主子式 $2&gt;0,3&gt;0$，正定。但 $AB=\begin{pmatrix}2&amp;1\\2&amp;4\end{pmatrix}$ 不对称，不是正定矩阵。不过它的特征值满足 $\lambda^2-6\lambda+6=0$，都大于 $0$；正确的是「两个正定矩阵之积的特征值全为正」。 （3）错误。$A=\operatorname{diag}(-1,-1,1)$ 实对称，$|A|=1&gt;0$，但 $x=e_1$ 时 $x^{T}Ax=-1&lt;0$，故不正定。 （4）正确。$A$ 半正定则任一主子阵半正定。任取 $i\neq j$，二阶主子阵 $\begin{pmatrix}0&amp;a_{ij}\\a_{ij}&amp;0\end{pmatrix}$ 半正定，其行列式 $-a_{ij}^2\ge0$。因 $a_{ij}\in\mathbb R$，得 $a_{ij}=0$；对角元也已为 $0$，所以 $A=O$。</p></details>
+<details><summary>第 10 题</summary><p>设 $a,b,c&gt;0$。椭球面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$；单叶双曲面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$；双叶双曲面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=-1$；二次锥面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=0$；椭圆抛物面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=2z$；双曲抛物面 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=2z$。 椭圆柱面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$；双曲柱面 $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$；抛物柱面 $x^2=2py$（$p&gt;0$）。 步骤：写出二次型矩阵 $A$（实对称）及一次项向量；用正交变换 $x=Qy$ 把二次部分化为 $\lambda_1y_1^2+\lambda_2y_2^2+\lambda_3y_3^2$；配方平移消去一次项；把非零常数移到右边并归一化为 $\pm1$，按非零特征值的符号个数和零特征值方向判断类型。有零特征值时，若一次项在零特征值方向上，可能得到抛物面型；若不在，配方后常为柱面型。</p></details>
+<details><summary>第 11 题</summary><p>二次部分矩阵 $A=\begin{pmatrix}1&amp;1&amp;0\\1&amp;2&amp;1\\0&amp;1&amp;1\end{pmatrix}$。按第一行展开：$|\lambda E-A|=(\lambda-1)[(\lambda-2)(\lambda-1)-1]-(\lambda-1)=(\lambda-1)[(\lambda-2)(\lambda-1)-2]=(\lambda-1)\lambda(\lambda-3)$。故特征值为 $0,1,3$。 对应 $\lambda=0$ 的特征向量可取 $(-1,1,-1)^{T}$（其余两个特征向量与它正交），存在正交矩阵 $Q$ 使 $Q^{T}AQ=\operatorname{diag}(0,1,3)$。令 $x=Qy$，方程化为 $0\cdot y_1^2+y_2^2+3y_3^2=1$，即 $y_2^2+3y_3^2=1$。 这个方程在三维空间中不含 $y_1$，表示沿 $y_1$ 方向无限延伸的椭圆柱面。它缺少一个正平方项，二次部分的秩为 $2$，所以不是椭球面；椭球面需要三个特征值都为正且右端为 $1$。</p></details>
+<details><summary>第 12 题</summary><p>二次部分矩阵 $A=\begin{pmatrix}1&amp;0&amp;1\\0&amp;k&amp;0\\1&amp;0&amp;-1\end{pmatrix}$。在 $xz$ 平面上的二阶块 $\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}$ 的特征值为 $\lambda=\pm\sqrt2$，而 $y$ 方向特征值为 $k$。 存在正交矩阵 $Q$ 使 $Q^{T}AQ=\operatorname{diag}(\sqrt2,k,-\sqrt2)$。令 $x=Qy$，方程化为 $\sqrt2 y_1^2+k y_2^2-\sqrt2 y_3^2=1$，没有一次项，无需平移。 当 $k&gt;0$：二次部分两个正特征值、一个负特征值（$p=2,q=1$），方程归一化为 $X^2+Y^2-Z^2=1$，是单叶双曲面。 当 $k=0$：二次部分特征值 $\sqrt2,0,-\sqrt2$（$p=1,q=1,r=2$），方程化为 $\sqrt2(y_1^2-y_3^2)=1$，即 $X^2-Z^2=1$，是双曲柱面（沿 $y$ 轴方向延伸）。 当 $k&lt;0$：二次部分有一个正特征值、两个负特征值（$p=1,q=2$），方程归一化为 $X^2-Y^2-Z^2=1$，等价于 $Y^2+Z^2-X^2=-1$，是双叶双曲面。</p></details>
+<details><summary>第 13 题</summary><p>因为 $A$ 实对称正定，存在正交矩阵 $Q$ 使 $A=Q\operatorname{diag}(\lambda_1,\dots,\lambda_n)Q^{T}$，其中每个 $\lambda_i&gt;0$。取逆得 $A^{-1}=Q\operatorname{diag}(1/\lambda_1,\dots,1/\lambda_n)Q^{T}$。$A^{-1}$ 实对称，且它的特征值 $1/\lambda_i$ 全为正，所以 $A^{-1}$ 正定。 $A+E=Q\operatorname{diag}(\lambda_1+1,\dots,\lambda_n+1)Q^{T}$，特征值 $\lambda_i+1&gt;1&gt;0$，故 $A+E$ 正定；且 $|A+E|=\prod_{i=1}^{n}(\lambda_i+1)&gt;1$（每个因子都严格大于 $1$）。 注意若只知 $A$ 正定，不能推出 $A-E$ 正定；减去单位阵可能使某些特征值变成负数。</p></details>
+    </section>
+  </main>
+</body>
+</html>
