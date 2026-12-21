@@ -2014,7 +2014,7 @@ function renderTrain(){
       '<button class="edit" data-edit="' + s.date + '|' + esc(s.type) + '">编辑</button>' +
       '<button class="del" data-del="' + s.date + '|' + esc(s.type) + '">删除</button></div>' +
       '<div class="hist-body">' + lines + (s.sleep ? '　｜睡眠 ' + s.sleep + 'h' : '') + '</div></div>';
-  }).join("") : '<div class="empty">还没有训练记录。选个日期和类型，填数字就完事了。</div>';
+  }).join("") : '<div class="empty">还没有训练记录。选个日期和类型，填数字就完事了。<br><span style="font-size:12.5px;opacity:.85">记录只存在当前浏览器里。如果电脑上记过，去 <a href="#sync" style="color:var(--accent);text-decoration:underline">「同步」页</a> 登录同一账号并拉取。</span></div>';
 
   el.innerHTML =
     '<div class="card"><h2>记录一次训练</h2>' +
@@ -3093,6 +3093,8 @@ function render(){
 function show(view){
   current = view;
   document.querySelectorAll(".tab").forEach(function(t){ t.classList.toggle("on", t.getAttribute("data-view") === view); });
+  var onTab = document.querySelector(".tabs .tab.on");
+  if(onTab && onTab.scrollIntoView) onTab.scrollIntoView({block: "nearest", inline: "nearest"});
   document.querySelectorAll("main > section").forEach(function(s){ s.classList.add("hidden"); });
   document.getElementById("view-" + view).classList.remove("hidden");
 }
