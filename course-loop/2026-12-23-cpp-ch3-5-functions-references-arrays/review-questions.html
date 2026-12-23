@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C++程序设计 课后复习题</title>
+  <style>
+    :root { --bg:#f4f6f8; --surface:#fff; --text:#18212b; --muted:#5f6b76; --line:#d9e0e6; --blue:#1769aa; --amber:#9a6500; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.65; }
+    .page { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:28px 0 48px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    .subtitle,.meta { color:var(--muted); }
+    .notice { margin:20px 0; padding:14px 16px; border-left:4px solid var(--amber); background:#fbf0d5; border-radius:5px; }
+    ol { margin:0; padding:18px 18px 8px 46px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    li { margin-bottom:16px; }
+    .answers { margin-top:28px; }
+    .answers h2 { margin:0 0 6px; font-size:21px; }
+    .answers .hint { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    details { margin-bottom:10px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    summary { cursor:pointer; color:var(--blue); font-weight:600; }
+    details p { margin:10px 0 2px; white-space:pre-wrap; }
+    @media (max-width:620px) { .page { width:min(100% - 20px,900px); padding-top:18px; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>C++程序设计 课后复习题</h1>
+    <p class="subtitle">2026-12-23 课堂内容。先独立作答，不查课件或答案。</p>
+    <p class="meta">共 13 题</p>
+    <div class="notice">先遮住答案独立作答；每题先写结论，再写理由并手动运行代码。做完后展开答案逐题核对，错题回到 notes.md 对应小节重读，再把第几题错、错因和正确规则记下来。</div>
+    <ol><li id="q1">用一两句话分别说明函数定义、函数声明（原型）、调用和返回各解决什么问题。为什么普通值形参在函数内被修改，调用者的实参却不变？</li>
+<li id="q2">写出下列程序输出并说明每一步改的是谁。若希望函数内 x += 10 真正改到 main 的 a，应怎样改形参？ void f(int x){ x += 10; } void g(int &amp;x){ x += 10; } int main(){ int a=1; f(a); g(a); cout &lt;&lt; a; }</li>
+<li id="q3">写出下列程序输出，并解释每行体现的作用域或生命周期。把 f 内层块中的 x 输出与 static 计数器分别说明。 int x=100; void f(){ int x=1; { int x=2; cout &lt;&lt; x &lt;&lt; &#x27; &#x27;; } cout &lt;&lt; x &lt;&lt; &#x27; &#x27; &lt;&lt; ::x; } int next(){ static int c=0; return ++c; } int main(){ f(); for(int i=0;i&lt;3;++i) cout &lt;&lt; next(); }</li>
+<li id="q4">写出递归阶乘 fact 的 C++ 定义（fact(1)=1），并说明 fact(4) 为什么能得到 24。若写汉诺塔程序，移动 n 个盘的最少步数是多少？递归必须满足哪两个条件？</li>
+<li id="q5">判断并说明理由：① int f(int,int); double f(double,double); 能否重载？② int g(int a,int b=1); int g(int a); 调用 g(1) 和 g(1,2) 各会怎样？③ void h(int a=1,int b); 是否合法？④ 只把返回类型从 int 改成 double、参数表不动，能否构成重载？</li>
+<li id="q6">给出 #define S(a,b) a*b/2 后，r=S(3+5,4+1) 的值是多少？写出展开后的表达式并说明与“面积”意图的差别。若写 #define SQ(x) x*x，SQ(1+2) 又是多少？怎样改写才安全？</li>
+<li id="q7">写出下面程序的输出，并解释 r=b 之后引用到底绑到了谁。再说明只写 int &amp;r; 为什么不行，以及能不能用 r=c 让 r 改绑到 c。 int a=10,b=20,c=30; int &amp;r=a; r=b; cout &lt;&lt; a &lt;&lt; &#x27; &#x27; &lt;&lt; r &lt;&lt; &#x27; &#x27; &lt;&lt; b;</li>
+<li id="q8">下面的 int&amp; bad(){ int x=5; return x; } 为什么危险？改成函数内 static int x=5 或全局变量后为什么可以返回？请再比较引用与指针在“是否必须初始化、能否改指向、访问对象的方式”上的区别。</li>
+<li id="q9">已知 int a[]={3,1,4,1,5};，sizeof(a)/sizeof(a[0]) 是多少？若定义 void f(int a[]){ cout &lt;&lt; sizeof(a)/sizeof(a[0]); } 并在 main 调用 f(a)，函数里会得到 5 吗？为什么数组作形参通常还要再传一个 n？只读访问应怎样写形参？</li>
+<li id="q10">对 int a[2][3]={{1,2},{3}};，写出 6 个元素的值，并解释为什么它是按行连续存放的。写一个从 a[2][3] 生成 b[3][2] 的转置循环。若 write(int x[][3], int rows) 的声明里只写 int x[][] 是否可以？为什么第二维不能省？</li>
+<li id="q11">写出下面代码执行后的 a[0]、a[1]、x、y、z（以及 p 指向哪个元素）。再分别说明 const int *p 与 int * const q 各自不能通过谁改什么。 int a[3]={10,20,30}; int *p=a; int x=*p++; int y=++*p; int z=(*p)++;</li>
+<li id="q12">设 char s[]=&quot;abc&quot;; char t[]=&quot;ab&quot;;，strlen(s)、sizeof(s)、strcmp(s,t) 各是什么（strcmp 只要求说正负/零）？若 char *p=&quot;abc&quot;; 执行 p[0]=&#x27;X&#x27;; 会发生什么？要存储两个传入字符串拼接后的结果，使用 strcat 对目标数组有什么要求？std::string 又怎样完成拼接和比较？</li>
+<li id="q13">设 int b[5]={0,1,2,3,4}; int *p=&amp;b[3]; int *q=&amp;b[0];，p-q 的值是什么，单位是字节还是元素？若 int (*pt)[4]=arr;（arr 为含若干行的 int 数组），pt+1 前进多少？它与 int *ptr[4] 的区别是什么？最后说明如何让函数把 main 中的 int *p 改指向另一个变量。</li></ol>
+    <section class="answers">
+      <h2>答案与要点</h2>
+      <p class="hint">先独立作答，再逐题展开对照；写错的题回 notes.md 找对应小节重读一遍。</p>
+<details><summary>第 1 题</summary><p>定义（实现）写出函数完整行为：返回类型 函数名(参数表) { 函数体 }。声明（原型）只把函数名、返回类型和参数类型告诉编译器，让定义出现之前的调用可以通过检查，末尾用分号；float max(float, float); 合法。调用让控制从主调函数跳到被调函数，实参初始化形参；执行到 return（或函数末尾）时结束本次调用、交回结果并回到调用点之后。普通形参是按值传递的局部副本，实参的值被复制给形参，函数改的是这份副本，所以原实参不变。</p></details>
+<details><summary>第 2 题</summary><p>输出 11，后面没有额外内容。调用 f(a) 时把 1 复制给局部形参 x，x 变为 11 后 f 返回，x 销毁，a 仍是 1。g(a) 的形参是 int&amp;，x 是 a 的别名，x += 10 就是 a += 10，返回后 a=11。要改实参可把形参写成 int&amp; x（普通引用），或改成 int* x 并传 &amp;a，在函数内写 *x += 10；只把普通形参写成 int x 不行。</p></details>
+<details><summary>第 3 题</summary><p>输出为 2 1 100，随后输出 123。f 的第一个 x 是函数块局部变量，值为 1；内层花括号中的 x=2 遮蔽外层，但它离开花括号就销毁，所以内层输出 2，随后外层输出 1。::x 用全局作用域指向函数外定义的全局 x，输出 100。next 里的 static int c 只初始化一次，作用域虽仅在 next 内，生命周期却持续到程序结束，所以返回 ++c 依次为 1、2、3，不会每次重置为 0。</p></details>
+<details><summary>第 4 题</summary><p>定义：int fact(int n){ if(n&lt;=1) return 1; return n*fact(n-1); }。调用 fact(4) 时先依次进入 4*fact(3)、3*fact(2)、2*fact(1)；到达出口后沿返回链得 fact(1)=1、fact(2)=2、fact(3)=6、fact(4)=24。汉诺塔每次必须先把 n−1 个盘移开，移动最大盘 1 次，再移 n−1 个盘，故 T(n)=2T(n−1)+1 且 T(0)=0，解得 T(n)=2^n−1（4 个盘为 15 步）。递归必须有终止条件（递归出口），且每次递归调用都必须朝出口推进、规模变小或状态更接近出口，否则会无限递归直到栈溢出。</p></details>
+<details><summary>第 5 题</summary><p>① 能。两个同名函数在不同参数签名（int,int 与 double,double），同一作用域下合法；调用时编译器按匹配质量选版本，例如两个 int 实参更匹配前者，两个 double 更匹配后者。② 不合法地组合使用：g(1,2) 只匹配带两个参数的版本；g(1) 时 g(int,int=1) 和 g(int) 都是可行候选且没有更优者，调用二义，编译失败。默认实参让一个两参函数也可被一参调用，与同名一参重载冲突时尤其危险。③ 不合法，默认实参必须从参数表右端向左连续给出，不能先有默认值而右边参数无默认值。④ 不能，函数重载只看参数个数、类型和次序，返回类型不同不构成重载，会报重定义。</p></details>
+<details><summary>第 6 题</summary><p>宏在预处理时只做文本替换，r 展开为 3+5*4+1/2，按乘除优先与同层从左到右算得 3+20+0=23（整数 1/2=0）。若按先把两个实参整体相加再相乘除以 2 的意图，应得 (3+5)*(4+1)/2=20，两者不同是因为宏不先计算参数值。SQ(1+2) 展开为 1+2*1+2=5，不是 (1+2)^2=9；给整个宏体和每个形参加括号如 #define SQ(x) ((x)*(x)) 能修此例，但更推荐用普通函数或 inline，让实参先按语言规则求值，并避免在宏参数中写带副作用表达式。宏在编译前由预处理器处理，语义上不是函数调用。</p></details>
+<details><summary>第 7 题</summary><p>输出 20 20 20。r 在初始化时绑定到 a，从此 r 一直是 a 的别名。语句 r=b 中赋值号左边不是“重新绑定”，而是“给 r 当前所指对象 a 赋值”；它把 b 的值 20 写入 a，所以 a 变成 20、r 读到的也是 20、b 保持 20。声明引用必须同时初始化，必须让引用名绑定到一个已有对象；不能有 int &amp;r; 这样的未绑定引用。绑定后不能改绑，r=c 只是把 c 的值赋给 a，并不会让 r 变成 c 的别名，&amp;r 仍与 &amp;a 相同。</p></details>
+<details><summary>第 8 题</summary><p>bad 返回的是局部变量 x 的引用（别名），但普通局部对象在函数返回时已经销毁，调用者拿到的引用悬空，再读或写是未定义行为。改成 static int x=5; 或函数外全局变量后，对象活到程序结束，函数返回后别名仍指向有效对象，才可安全使用。普通返回 int 会复制值，原局部对象销毁不影响调用者。引用必须在声明时绑定已有对象，之后不能改绑，使用时直接写引用名，不必解引用；指针是保存地址的独立变量，可以先不初始化（但解引用危险）、可置空、可改指向，访问目标需用 * 或 []，取地址用 &amp;。二者都可让函数影响调用者对象，但引用的约束更强、语法更像普通变量；返回已被销毁对象的引用或地址都危险。</p></details>
+<details><summary>第 9 题</summary><p>在 main 中 a 仍是 int[5] 类型的数组，sizeof(a) 是整个数组字节数、sizeof(a[0]) 是单个 int 字节数，二者相除为 5。进入 f 后，形参 int a[] 的实际类型等价于 int* a：数组名 a 作实参已退化为首元素地址，所以 sizeof(a) 只是指针大小，不再包含数组长度信息，通常无法得到 5，也不能在函数内用 sizeof 求实参数组长度。因此应把元素个数作另一个形参传入，如 void f(int a[], int n)；在函数中按 0&lt;=i&lt;n 遍历。若函数不修改数组，用 const int a[] 或 const int *a，表达只读意图并阻止误写。数组不是整体复制进函数，传入地址后函数通过 a[i] 改的正是原数组元素。</p></details>
+<details><summary>第 10 题</summary><p>六个元素按行是 1,2,0,3,0,0：第一行初始化列表 1,2 填满前两项，第三项补 0；第二行只给 3，剩余两项也补 0。a 是“含 2 个一维数组、每个一维数组有 3 个 int”的数组，内存先把第 0 行三个 int 连续放下，再放第 1 行三个 int，所以行优先且每个 a[i][j] 是左值对象。转置：for(int i=0;i&lt;2;++i) for(int j=0;j&lt;3;++j) b[j][i]=a[i][j];。形参不能把第二维也省略成 int x[][]；因为编译器须知道每一行的元素数和字节步长才能算 x[i][j] 的地址。可以写 int x[][3] 或 int (*x)[3]，第一维的行数可另传 rows，第二维 3 必须保留。</p></details>
+<details><summary>第 11 题</summary><p>p 初始指向 a[0]。x=*p++：后置 ++ 让 p 先用旧地址取值，x=10，然后 p 向后移一个 int 指向 a[1]。此时 a[0]=10、a[1]=20。y=++*p：++ 与一元 * 从右向左结合，等价于 ++(*p)，把 a[1] 从 20 增为 21，y=21，p 仍指向 a[1]。z=(*p)++：括号先取 *p 的值 21 作为结果，z=21，然后使 a[1] 自增为 22，p 不动。最终 a[0]=10、a[1]=22、a[2]=30，x=10、y=21、z=21，p=&amp;a[1]。const int *p1 是“指向 const int 的指针”：不能经 p1 改目标（*p1=... 不行），但 p1 可以改指向别处；int * const p2 是“常量指针”：p2 一旦初始化不能改保存的地址，但仍可经 *p2 改目标，而且声明时必须初始化。const 紧挨的类型部分决定它修饰目标还是指针本身。</p></details>
+<details><summary>第 12 题</summary><p>s 是含结尾 &#x27;\0&#x27; 的 4 个 char，strlen(s) 只数到结束符之前，返回 3；sizeof(s) 是整个数组的字节数 4。strcmp(s,t) 从左到右比较字符编码，&#x27;c&#x27; 大于 &#x27;\0&#x27; 前面的结束处，s 大于 t，因此返回正数（不保证恰好为 1）；两串内容完全相同才返回 0。p 指向字符串字面量，它存放在只读区，试图通过 p 改字符是未定义行为（常见结果为崩溃或只读访问错误）。strcat(dest,src) 从 dest 的 &#x27;\0&#x27; 处开始追加 src（连同结尾），所以 dest 必须是可写、以 &#x27;\0&#x27; 结尾且容量足以容纳原长+源长+1 的字符数组，否则越界。std::string u=&quot;abc&quot;, v=&quot;def&quot;; 可直接 u+v 得到新串或 u+=v 追加；&lt;=/==/&gt; 等比较的是内容，流输入输出也直接支持，长度由对象管理，不必手动维护 &#x27;\0&#x27;。</p></details>
+<details><summary>第 13 题</summary><p>同属 b 数组的两个元素指针相减，结果是相隔的元素个数，p=&amp;b[3]、q=&amp;b[0] 所以 p-q=3（类型 ptrdiff_t），不是 12 字节；指针加整数同样按所指元素大小缩放，指针之间相加无意义。int (*pt)[4] 中圆括号使 * 先与 pt 结合，pt 是“指向含 4 个 int 的数组的指针”，对 arr 的首行取址后赋给它；pt+1 指向下一整行，地址前进 4*sizeof(int) 字节。int *ptr[4] 中没有圆括号，[] 优先，它是“含 4 个 int* 的数组”，每个元素各是一个指向 int 的指针。函数若要修改调用者的指针 p 本身，只写 void f(int* p) 只会改传入地址的副本；应把形参写成 int*&amp; p（指针的引用）或 int** p（传 &amp;p），在函数内给 p 重新赋值或写 *pp = &amp;other，这样才改到 main 中的指针对象。</p></details>
+    </section>
+  </main>
+</body>
+</html>

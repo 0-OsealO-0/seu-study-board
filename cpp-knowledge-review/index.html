@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta
+      name="description"
+      content="C++ 程序设计知识点复习页：函数、引用、数组与指针。依据第四讲、第五讲引用部分、第六讲三份讲义整理，缺失的前置章保留为空白占位。"
+    >
+    <title>C++ 程序设计 | 函数 · 引用 · 数组与指针</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#chapter-content">跳到正文</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="章节目录">
+        <div class="sidebar-brand">
+          <p class="sidebar-brand__course">C++ PROGRAMMING</p>
+          <p class="sidebar-brand__title">函数 · 引用 · 数组与指针</p>
+        </div>
+        <nav class="chapter-nav" id="chapter-nav" aria-label="章节导航"></nav>
+        <p class="sidebar-source">
+          依据第四讲《函数》、第五讲《类与对象·引用部分》、第六讲《数组与指针》整理。课件从第 3 章开始，此前缺失的一章只保留空位，不猜内容。
+        </p>
+      </aside>
+
+      <button
+        class="sidebar-toggle"
+        id="sidebar-toggle"
+        type="button"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="打开章节目录"
+      >
+        <span class="sidebar-toggle__lines" aria-hidden="true"></span>
+      </button>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <main class="main">
+        <header class="page-header">
+          <p class="page-kicker">C++ NOTES · CH.03 / CH.04 / CH.05</p>
+          <h1>C++ 知识点整理</h1>
+          <p class="page-intro">
+            不是把讲义抄成提纲，而是把每一节压成一张能展开的卡片：先看一句话，再核对语法、例子、易错点和课件出处。全页 78 条，支持按关键词、章节与类型筛选。
+          </p>
+
+          <div class="stats" aria-label="内容统计">
+            <div class="stat">
+              <strong id="stat-items">0</strong>
+              <span>知识点</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-formulas">0</strong>
+              <span>公式与方法</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-chapters">0</strong>
+              <span>已整理章节</span>
+            </div>
+          </div>
+
+          <p class="coverage-note">
+            <span class="coverage-note__dot" aria-hidden="true"></span>
+            覆盖 3 份讲义 · 第 3、4、5 章 · <strong>另有 1 个前置章空位，待原稿补齐</strong>
+          </p>
+        </header>
+
+        <section class="toolbar" aria-label="筛选和搜索">
+          <div class="search-wrap">
+            <label class="sr-only" for="search-input">搜索内容</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索：static、const、数组退化、return …"
+            >
+          </div>
+
+          <div class="filter-tabs" id="filter-tabs" role="group" aria-label="内容类型">
+            <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-tab" type="button" data-filter="definition" aria-pressed="false">定义</button>
+            <button class="filter-tab" type="button" data-filter="formula" aria-pressed="false">公式</button>
+            <button class="filter-tab" type="button" data-filter="property" aria-pressed="false">性质</button>
+            <button class="filter-tab" type="button" data-filter="method" aria-pressed="false">方法</button>
+            <button class="filter-tab" type="button" data-filter="example" aria-pressed="false">例子</button>
+            <button class="filter-tab" type="button" data-filter="pitfall" aria-pressed="false">易错</button>
+          </div>
+
+          <button class="toolbar-button" id="expand-all" type="button" data-expanded="false">
+            全部展开
+          </button>
+          <div class="search-results" id="search-results" aria-label="搜索结果" hidden></div>
+        </section>
+
+        <div class="search-summary-row">
+          <span class="search-status" id="search-status" aria-live="polite"></span>
+        </div>
+        <p class="sr-only" id="result-count" aria-live="polite">正在加载</p>
+        <div class="chapter-content" id="chapter-content"></div>
+
+        <footer class="page-footer">
+          <p>离线知识点复习页，可直接用浏览器打开。内容来自课件，现代 C++ 与课件不同的边界已在相关条目中单独注明。</p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="content-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -928,6 +928,7 @@
         2026-11-18 工科数学分析新增第五章「求导法与中值定理习题课」：5 个分节、55 条条目 + 3 条前置定义、21 段完整论证，共 58 条，资料页加入第五个“习题课”章节选取与习题入口；本节复习题 14 道、Anki 14 张。
         2026-12-03 线性代数完成第四章整理：相似矩阵与迹、特征多项式与和积公式、多项式的谱与逆的谱、可对角化的等价条件与代数/几何重数、哈密尔顿-凯莱定理与最小多项式、若尔当标准形与块个数公式、实对称矩阵正交对角化，共 59 条、20 个主题板块（第 4.1-4.6 节）；本节复习题 13 道、Anki 14 张。
         2026-12-21 线性代数完成第五章整理：二次型及其矩阵表示、可逆线性替换与合同变换、正交变换法与配方法、惯性定理与规范形、实对称矩阵的合同分类、正定与半正定的等价条件和主子式判据、二次曲面与直纹面，共 57 条、10 个主题板块（第 5.1-5.5 节）；本节复习题 13 道、Anki 15 张。
+        2026-12-23 C++ 程序设计完成函数、引用、数组与指针整理：第 3 章函数 34 条、第 4 章引用 7 条、第 5 章数组与指针 37 条，共 78 条；本节复习题 13 道，配套手写 swap 与双指针逆序练习；第 4 章仅覆盖已拿到的引用部分，缺失的前置章留空，待原稿补齐。
         待完成：本次第五章 13 题复习、导入 15 张新卡、纸笔完成一次正交化简算与正定判定；线性代数第四章 13 题复习与 14 张卡、内积与正交性 12 题、极大无关组与向量空间 12 题、线性相关性 12 题与 2.1-2.2 的 17 张卡、数学分析数列极限 12 题与 14 张卡仍在待办中；旧课复习和英语练习继续保留，所有提示统一查看作战板。
         </div>
 
@@ -1078,6 +1079,33 @@
         <div class="section-head">
           <h2>课后复习题</h2>
           <span class="section-note">完成后把课程名、题号和答案发回 Codex</span>
+        </div>
+        <div class="todo-group">
+          <h3 class="todo-group-title">2026-12-23 C++ 程序设计：函数、引用、数组与指针</h3>
+          <label class="todo-item">
+            <input class="todo-check" type="checkbox" data-task-id="review-20261223-cpp-ch3-5-functions-references-arrays">
+            <span class="todo-copy">
+              <strong>完成 C++ 函数、引用、数组与指针复习题，共 13 题</strong>
+              <small>覆盖函数定义与递归、值传递与引用形参、返回引用悬空、重载与宏、数组退化、二维数组、指针运算与 const、C 字符串及 std::string。</small>
+              <small><a href="course-loop/2026-12-23-cpp-ch3-5-functions-references-arrays/review-questions.html" target="_blank">打开复习题</a></small>
+            </span>
+          </label>
+          <label class="todo-item">
+            <input class="todo-check" type="checkbox" data-task-id="resource-review-20261223-cpp-ch3-5-functions-references-arrays">
+            <span class="todo-copy">
+              <strong>回看 C++ 学习资料整理新增的 78 条</strong>
+              <small>核对第 3 章函数 34 条、第 4 章引用 7 条、第 5 章数组与指针 37 条；重点看引用不可改绑、数组退化、二维数组列数、指针声明读法。</small>
+              <small><a href="cpp-knowledge-review-single.html" target="_blank">打开学习资料</a></small>
+            </span>
+          </label>
+          <label class="todo-item">
+            <input class="todo-check" type="checkbox" data-task-id="practice-20261223-cpp-ch3-5-functions-references-arrays">
+            <span class="todo-copy">
+              <strong>手写 swap、数组逆序与指针移动</strong>
+              <small>先分别写值传递、引用形参、指针形参三个版本的 swap；再写只用一个指向首元素、一个指向末元素的双指针 reverse；最后比较 int*、int**、int*& 改调用者指针的效果。</small>
+              <small><a href="course-loop/2026-12-23-cpp-ch3-5-functions-references-arrays/notes.md" target="_blank">打开本次笔记</a></small>
+            </span>
+          </label>
         </div>
         <div class="todo-group">
           <h3 class="todo-group-title">2026-12-03 线性代数：线性方程组（第三章·补整理）</h3>
@@ -2271,9 +2299,46 @@
       <section class="section">
         <div class="section-head">
           <h2>学习资料整理</h2>
-          <span class="section-note">当前 7 个资料项目</span>
+          <span class="section-note">当前 8 个资料项目</span>
         </div>
         <div class="resource-grid">
+          <article class="resource-card">
+            <div class="resource-card__head">
+              <div>
+                <span class="priority p1">P1</span>
+                <h3>C++ 程序设计：函数、引用、数组与指针</h3>
+              </div>
+              <span class="tag">第 3–5 章 · 78 条</span>
+            </div>
+            <p>
+              依据第四讲《函数》、第五讲《类与对象》的引用部分、第六讲《数组与指针》整理。
+              把定义、语法、例子、易错点和原课件页码放在同一张可展开卡片里，支持按章节、类型和关键词查找。
+              讲义从第 3 章开始，缺失的前置章保留空位，不猜内容。
+            </p>
+            <div class="resource-meta">
+              <span>第 3 章 34 条</span>
+              <span>第 4 章引用 7 条</span>
+              <span>第 5 章 37 条</span>
+              <span>共 78 条</span>
+              <span>更新：2026-12-23</span>
+            </div>
+            <ul class="plain-list">
+              <li>章节入口：第 3 章函数、第 4 章引用、第 5 章数组与指针；按当前章节搜索和统计。</li>
+              <li>每条含一句话直觉、要点、代码或例句与课件出处；引用与指针的易混规则单独列为易错条目。</li>
+              <li>第 4 章只覆盖拿到的引用部分，其余内容待补齐；第 3 章之前的前置章保留空位。</li>
+              <li>单文件离线版可直接用浏览器打开，不依赖网络。</li>
+            </ul>
+            <div class="resource-actions">
+              <a
+                class="resource-link"
+                href="cpp-knowledge-review-single.html"
+                target="_blank"
+                rel="noopener"
+              >
+                打开手机离线版
+              </a>
+            </div>
+          </article>
           <article class="resource-card">
             <div class="resource-card__head">
               <div>

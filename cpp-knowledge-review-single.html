@@ -1,0 +1,4695 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta
+      name="description"
+      content="C++ 程序设计知识点复习页：函数、引用、数组与指针。依据第四讲、第五讲引用部分、第六讲三份讲义整理，缺失的前置章保留为空白占位。"
+    >
+    <title>C++ 程序设计 | 函数 · 引用 · 数组与指针</title>
+    
+  <style>
+/* styles.css */
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --surface-soft: #eef3f6;
+  --ink: #17232d;
+  --muted: #5d6b77;
+  --line: #d7e0e6;
+  --line-strong: #bdcbd4;
+  --navy: #183b66;
+  --navy-soft: #e8eef6;
+  --theorem: #245ea9;
+  --corollary: #0f766e;
+  --definition: #8a5a00;
+  --warning-bg: #fff7e5;
+  --warning-line: #d89a22;
+  --proof-bg: #f1f7f7;
+  --proof-line: #83aaa6;
+  --shadow: 0 10px 28px rgba(25, 43, 58, 0.08);
+  --sidebar-width: 276px;
+  --content-width: 1080px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 8px 12px;
+  color: #ffffff;
+  background: var(--navy);
+  border-radius: 6px;
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 28px 20px 24px;
+  overflow-y: auto;
+  background: #fbfcfd;
+  border-right: 1px solid var(--line);
+}
+
+.sidebar-brand {
+  padding: 0 8px 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-brand__course,
+.sidebar-brand__title {
+  margin: 0;
+}
+
+.sidebar-brand__course {
+  color: var(--theorem);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.sidebar-brand__title {
+  margin-top: 5px;
+  color: var(--navy);
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+.chapter-nav {
+  display: grid;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.chapter-nav-link {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 9px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.chapter-nav-link:hover,
+.chapter-nav-link:focus-visible {
+  background: var(--navy-soft);
+  border-color: #cbd8e6;
+  outline: none;
+}
+
+.chapter-nav-link.is-active {
+  color: var(--navy);
+  background: var(--navy-soft);
+  border-color: #c4d3e3;
+  box-shadow: inset 3px 0 0 var(--theorem);
+}
+
+.chapter-nav-link.is-active .chapter-nav__number {
+  color: var(--navy);
+}
+
+.chapter-nav-link.is-active .chapter-nav__count {
+  color: var(--navy);
+  background: #dce8f3;
+}
+
+.chapter-nav__number {
+  color: var(--theorem);
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-nav__title {
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter-nav__count {
+  min-width: 26px;
+  padding: 1px 6px;
+  color: var(--muted);
+  background: #edf1f4;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.sidebar-source {
+  margin: auto 8px 0;
+  padding-top: 24px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.65;
+  border-top: 1px solid var(--line);
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 45;
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.sidebar-toggle__lines,
+.sidebar-toggle__lines::before,
+.sidebar-toggle__lines::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+  content: "";
+}
+
+.sidebar-toggle__lines {
+  position: relative;
+}
+
+.sidebar-toggle__lines::before {
+  position: absolute;
+  top: -6px;
+}
+
+.sidebar-toggle__lines::after {
+  position: absolute;
+  top: 6px;
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(16, 30, 42, 0.42);
+}
+
+.main {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+}
+
+.page-header,
+.toolbar,
+.search-summary-row,
+.chapter-content,
+.page-footer {
+  width: min(var(--content-width), calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.page-header {
+  padding: 58px 0 34px;
+}
+
+.page-kicker {
+  margin: 0 0 8px;
+  color: var(--theorem);
+  font-size: 0.78rem;
+  font-weight: 760;
+  letter-spacing: 0.08em;
+}
+
+.page-header h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.page-intro {
+  max-width: 780px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.stat {
+  display: flex;
+  min-width: 112px;
+  align-items: baseline;
+  gap: 7px;
+  padding: 9px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.stat strong {
+  color: var(--navy);
+  font-size: 1.22rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 0;
+  background: rgba(243, 246, 248, 0.94);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.search-wrap {
+  min-width: 0;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  outline: none;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.search-input:focus {
+  border-color: var(--theorem);
+  box-shadow: 0 0 0 3px rgba(36, 94, 169, 0.12);
+}
+
+.filter-tabs {
+  display: flex;
+  padding: 3px;
+  background: #e8eef2;
+  border: 1px solid #d3dde3;
+  border-radius: 7px;
+}
+
+.filter-tab {
+  min-width: 54px;
+  min-height: 34px;
+  padding: 5px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.filter-tab:hover,
+.filter-tab:focus-visible {
+  color: var(--navy);
+  outline: none;
+}
+
+.filter-tab.is-active {
+  color: var(--navy);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(27, 48, 65, 0.12);
+}
+
+.toolbar-button {
+  min-height: 42px;
+  padding: 8px 14px;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.toolbar-button:hover,
+.toolbar-button:focus-visible {
+  border-color: var(--theorem);
+  outline: none;
+}
+
+.search-summary-row {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.search-status {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.search-results {
+  position: static;
+  z-index: 14;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: 310px;
+  margin-top: 0;
+  padding: 8px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.search-results[hidden] {
+  display: none;
+}
+
+.search-results__list {
+  display: grid;
+  gap: 4px;
+}
+
+.search-result {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.35fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: var(--navy-soft);
+  outline: none;
+}
+
+.search-result__meta {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.search-result__chapter,
+.search-result__label {
+  color: var(--theorem);
+  font-size: 0.72rem;
+  font-weight: 760;
+}
+
+.search-result__title {
+  overflow: hidden;
+  color: var(--navy);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-results__more {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.chapter-content {
+  padding-bottom: 42px;
+}
+
+.chapter-section {
+  padding-top: 52px;
+  scroll-margin-top: 76px;
+}
+
+.chapter-section + .chapter-section {
+  border-top: 1px solid var(--line);
+}
+
+.chapter-header {
+  max-width: 840px;
+}
+
+.chapter-eyebrow {
+  margin: 0 0 6px;
+  color: var(--theorem);
+  font-size: 0.76rem;
+  font-weight: 760;
+  letter-spacing: 0.06em;
+}
+
+.chapter-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.8rem;
+  line-height: 1.25;
+}
+
+.chapter-lead {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.chapter-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 19px;
+}
+
+.chapter-map__item {
+  padding: 5px 9px;
+  color: #304655;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.chapter-map__separator {
+  color: #91a1ad;
+  font-size: 0.76rem;
+}
+
+.chapter-body {
+  margin-top: 28px;
+}
+
+.definition-panel {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.definition-panel > summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--definition);
+  font-weight: 760;
+  cursor: pointer;
+  list-style: none;
+}
+
+.definition-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.definition-panel > summary::after {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 150ms ease;
+}
+
+.definition-panel[open] > summary::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.definition-title {
+  font-size: 0.92rem;
+}
+
+.definition-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.definition-list {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
+.entry-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.entry-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--theorem);
+  border-radius: 8px;
+}
+
+.entry-card--corollary {
+  border-left-color: var(--corollary);
+}
+
+.entry-card--formula,
+.entry-card--method {
+  border-left-color: var(--theorem);
+}
+
+.entry-card--property {
+  border-left-color: #4b6b88;
+}
+
+.entry-card--proof {
+  border-left-color: var(--proof-line);
+}
+
+.entry-card--pitfall {
+  border-left-color: var(--warning-line);
+}
+
+.entry-card--definition {
+  border-left-color: var(--definition);
+}
+
+.entry-card--definition .entry-summary {
+  min-height: 74px;
+}
+
+.entry-summary {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 102px;
+  padding: 17px 54px 17px 18px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.entry-summary:hover {
+  background: #f9fbfc;
+}
+
+.entry-summary:focus-visible {
+  outline: 3px solid rgba(36, 94, 169, 0.2);
+  outline-offset: -3px;
+}
+
+.entry-topline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.entry-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 8px;
+  color: #ffffff;
+  background: var(--theorem);
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 760;
+}
+
+.entry-badge--corollary {
+  background: var(--corollary);
+}
+
+.entry-badge--formula,
+.entry-badge--method {
+  background: var(--theorem);
+}
+
+.entry-badge--property {
+  background: #4b6b88;
+}
+
+.entry-badge--proof {
+  background: #527b76;
+}
+
+.entry-badge--pitfall {
+  background: #b06d16;
+}
+
+.entry-badge--definition {
+  background: var(--definition);
+}
+
+.entry-label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-note {
+  padding: 2px 7px;
+  color: #8a5100;
+  background: #fff1cf;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.entry-title {
+  display: block;
+  margin-top: 7px;
+  color: var(--navy);
+  font-size: 1.04rem;
+  font-weight: 780;
+}
+
+.entry-preview {
+  display: block;
+  margin-top: 8px;
+  color: #354954;
+}
+
+.entry-preview p {
+  margin: 0;
+}
+
+.text-block {
+  display: block;
+}
+
+.entry-preview .text-block + .text-block {
+  margin-top: 6px;
+}
+
+.entry-indicator {
+  position: absolute;
+  top: 24px;
+  right: 19px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg);
+  transition: transform 150ms ease;
+}
+
+.entry-card.is-open .entry-indicator {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.entry-details {
+  display: grid;
+  gap: 15px;
+  padding: 4px 18px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.entry-details[hidden] {
+  display: none;
+}
+
+.number-note {
+  margin: 14px 0 0;
+  padding: 9px 11px;
+  color: #7a4a00;
+  background: var(--warning-bg);
+  border-left: 3px solid var(--warning-line);
+  border-radius: 5px;
+  font-size: 0.82rem;
+}
+
+.detail-section {
+  padding-top: 14px;
+}
+
+.detail-section + .detail-section {
+  border-top: 1px solid #edf1f4;
+}
+
+.detail-title {
+  margin: 0 0 6px;
+  color: var(--navy);
+  font-size: 0.8rem;
+  font-weight: 780;
+  letter-spacing: 0.02em;
+}
+
+.detail-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.detail-list li + li {
+  margin-top: 5px;
+}
+
+.detail-section--conclusion {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background: #eff7f4;
+  border-radius: 6px;
+}
+
+.detail-section--proof {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background: var(--proof-bg);
+  border-left: 3px solid var(--proof-line);
+  border-radius: 6px;
+}
+
+.detail-section--warning {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background: var(--warning-bg);
+  border-left: 3px solid var(--warning-line);
+  border-radius: 6px;
+}
+
+.proof-disclosure {
+  margin-inline: -10px;
+  overflow: hidden;
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.proof-disclosure__summary {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.proof-disclosure__summary::-webkit-details-marker {
+  display: none;
+}
+
+.proof-disclosure__summary::after {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  content: "";
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 150ms ease;
+}
+
+.proof-disclosure[open] .proof-disclosure__summary::after {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.proof-disclosure__title {
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 780;
+}
+
+.proof-disclosure__count {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.proof-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0 16px 14px 34px;
+  border-top: 1px solid var(--line);
+}
+
+.proof-list li {
+  padding-left: 2px;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-chip {
+  padding: 4px 8px;
+  color: #36505f;
+  background: #edf3f6;
+  border: 1px solid #d8e2e7;
+  border-radius: 5px;
+  font-size: 0.76rem;
+}
+
+.source-line {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.source-label {
+  display: inline-block;
+  min-width: 34px;
+  margin-right: 6px;
+  color: var(--navy);
+  font-weight: 760;
+}
+
+.math-inline {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: -0.08em;
+}
+
+.math-display {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display {
+  margin: 0.5em 0;
+}
+
+.page-footer {
+  padding: 26px 0 40px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+
+.page-footer p {
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .toolbar {
+    grid-template-columns: minmax(200px, 1fr) auto;
+  }
+
+  .toolbar-button {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-105%);
+    transition: transform 190ms ease;
+    box-shadow: var(--shadow);
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .page-header,
+  .toolbar,
+  .search-summary-row,
+  .chapter-content,
+  .page-footer {
+    width: min(100% - 32px, var(--content-width));
+  }
+
+  .page-header {
+    padding-top: 86px;
+  }
+
+  .toolbar {
+    top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-header {
+    padding-bottom: 24px;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stat {
+    min-width: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 9px 10px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .filter-tabs {
+    overflow-x: auto;
+  }
+
+  .filter-tab {
+    flex: 1 0 auto;
+  }
+
+  .toolbar-button {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .chapter-section {
+    padding-top: 38px;
+    scroll-margin-top: 170px;
+  }
+
+  .chapter-title {
+    font-size: 1.5rem;
+  }
+
+  .chapter-map__separator {
+    display: none;
+  }
+
+  .entry-summary {
+    padding: 15px 50px 15px 15px;
+  }
+
+  .entry-details {
+    padding-inline: 15px;
+  }
+
+  .search-result {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .entry-title {
+    font-size: 1rem;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    font-size: 10.5pt;
+  }
+
+  .sidebar,
+  .sidebar-toggle,
+  .sidebar-backdrop,
+  .toolbar,
+  .page-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  .main {
+    margin: 0;
+  }
+
+  .page-header,
+  .chapter-content,
+  .chapter-section {
+    width: 100%;
+  }
+
+  .page-header {
+    padding-top: 0;
+  }
+
+  .chapter-section {
+    padding-top: 26px;
+  }
+
+  .entry-card,
+  .definition-panel {
+    break-inside: avoid;
+  }
+
+  .entry-details,
+  .entry-details[hidden] {
+    display: grid !important;
+  }
+
+  .entry-indicator {
+    display: none;
+  }
+
+  .entry-summary {
+    cursor: default;
+  }
+}
+
+/* ---- C++ study board: theme and new content primitives ---- */
+:root {
+  --bg: #f2f5f2;
+  --surface: #ffffff;
+  --surface-soft: #edf4f0;
+  --ink: #17251f;
+  --muted: #5b6c63;
+  --line: #d8e1dc;
+  --line-strong: #bac9c1;
+  --navy: #173c3a;
+  --navy-soft: #e7f1ec;
+  --theorem: #117568;
+  --definition: #955b16;
+  --warning-bg: #fff7e6;
+  --warning-line: #d6973d;
+  --proof-bg: #f1f7f4;
+  --proof-line: #7eaaa0;
+  --shadow: 0 12px 32px rgba(26, 53, 45, 0.09);
+}
+
+body {
+  background:
+    radial-gradient(circle at 92% 3%, rgba(60, 143, 122, 0.1), transparent 26rem),
+    var(--bg);
+}
+
+.page-kicker,
+.sidebar-brand__course,
+.chapter-eyebrow {
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+}
+
+.page-kicker {
+  letter-spacing: 0.12em;
+}
+
+.page-header h1 {
+  font-weight: 830;
+}
+
+.page-intro {
+  line-height: 1.85;
+}
+
+.coverage-note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin: 20px 0 0;
+  padding: 8px 12px;
+  color: #5e512f;
+  background: #fff9ec;
+  border: 1px solid #efdbb4;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+.coverage-note strong {
+  font-weight: 750;
+}
+
+.coverage-note__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d08a24;
+  box-shadow: 0 0 0 3px rgba(208, 138, 36, 0.14);
+}
+
+.filter-tab {
+  min-width: 48px;
+  padding-inline: 10px;
+  font-size: 0.8rem;
+}
+
+.chapter-header {
+  position: relative;
+  max-width: 960px;
+  padding: 3px 0 3px 24px;
+  border-left: 4px solid var(--chapter-accent, var(--theorem));
+}
+
+.chapter-eyebrow {
+  margin-bottom: 8px;
+  color: var(--chapter-accent, var(--theorem));
+  letter-spacing: 0.09em;
+}
+
+.chapter-title {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 820;
+  letter-spacing: -0.015em;
+}
+
+.chapter-lead {
+  margin-top: 12px;
+  color: #314b42;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.chapter-summary {
+  max-width: 900px;
+  margin: 10px 0 0;
+  color: #4b5e55;
+  font-size: 0.96rem;
+  line-height: 1.86;
+}
+
+.chapter-objectives {
+  max-width: 920px;
+  margin-top: 18px;
+  padding: 14px 18px 15px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.chapter-objectives__title {
+  margin: 0;
+  color: var(--chapter-accent, var(--theorem));
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+.chapter-objectives__list {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding-left: 1.25rem;
+  color: #2d4239;
+  font-size: 0.9rem;
+}
+
+.exam-note {
+  display: flex;
+  max-width: 920px;
+  gap: 10px;
+  align-items: baseline;
+  margin-top: 13px;
+  padding: 9px 13px;
+  color: #664e22;
+  background: var(--warning-bg);
+  border-left: 3px solid var(--warning-line);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.exam-note__label {
+  color: #8a5611;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chapter-map {
+  margin-top: 16px;
+}
+
+.chapter-map__item {
+  border-color: #d6e2dc;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.chapter-body {
+  margin-top: 25px;
+}
+
+.entry-card {
+  border-radius: 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.entry-card.is-open {
+  box-shadow: 0 7px 22px rgba(25, 55, 46, 0.07);
+}
+
+.entry-summary {
+  min-height: auto;
+  padding: 18px 56px 18px 20px;
+}
+
+.entry-summary:hover {
+  background: #fbfdfc;
+}
+
+.entry-title {
+  margin-top: 6px;
+  color: #153c39;
+  font-size: 1.06rem;
+  line-height: 1.55;
+  font-weight: 790;
+}
+
+.entry-preview {
+  margin-top: 7px;
+  color: #4e6259;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.entry-preview .text-block + .text-block {
+  margin-top: 4px;
+}
+
+.entry-details {
+  gap: 12px;
+  padding: 4px 20px 22px;
+}
+
+.detail-title {
+  color: #184943;
+}
+
+.detail-list {
+  line-height: 1.78;
+}
+
+.detail-section--conditions {
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+
+.inline-code {
+  padding: 0.1em 0.36em;
+  color: #0c554c;
+  background: #e9f4ef;
+  border: 1px solid #d3e6de;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Microsoft YaHei", monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+.entry-title .inline-code {
+  font-size: 0.9em;
+}
+
+.entry-card--example {
+  border-left-color: #7556a3;
+}
+
+.entry-badge--example {
+  background: #6f529a;
+}
+
+.entry-card--note {
+  border-left-color: #718590;
+}
+
+.entry-badge--note {
+  background: #657b86;
+}
+
+.detail-section--note {
+  margin-inline: -10px;
+  padding-inline: 10px;
+  background: #f5f4fb;
+  border-left: 3px solid #9a8ec0;
+  border-radius: 6px;
+}
+
+.detail-section--code {
+  margin-inline: -6px;
+  padding: 13px 12px 12px;
+  color: #e1f0e9;
+  background: #10252a;
+  border: 1px solid #28474d;
+  border-radius: 8px;
+}
+
+.detail-section--code + .detail-section {
+  border-top-color: #e8eeeb;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-section--code .detail-title {
+  margin: 0;
+  color: #9dd7c8;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.copy-code {
+  padding: 4px 9px;
+  color: #b9d9d0;
+  background: transparent;
+  border: 1px solid #43686a;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.copy-code:hover,
+.copy-code:focus-visible {
+  color: #ffffff;
+  background: #234850;
+  outline: none;
+}
+
+.code-block {
+  max-height: 540px;
+  margin: 9px 0 0;
+  padding: 14px 15px;
+  overflow: auto;
+  color: #e5f3ed;
+  background: #0b1b1f;
+  border: 1px solid #234047;
+  border-radius: 6px;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  tab-size: 4;
+}
+
+.code-block + .code-block {
+  margin-top: 9px;
+}
+
+.code-block code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  white-space: pre;
+}
+
+.detail-section--warning {
+  line-height: 1.78;
+}
+
+.source-line {
+  margin-top: 0;
+}
+
+.chapter-nav-link--placeholder {
+  color: #6c7e74;
+  border-color: #d8e0db;
+  border-style: dashed;
+}
+
+.chapter-nav-link--placeholder .chapter-nav__count {
+  color: #8b6a32;
+  font-size: 0.68rem;
+}
+
+.chapter-placeholder .chapter-header {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-left-color: #a9b9b0;
+  border-left-style: dashed;
+}
+
+.chapter-placeholder .chapter-eyebrow {
+  color: #788a80;
+}
+
+.chapter-placeholder .chapter-title {
+  color: #53685d;
+}
+
+.placeholder-slot {
+  display: grid;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 25px 26px;
+  background:
+    repeating-linear-gradient(135deg, rgba(56, 91, 77, 0.035) 0, rgba(56, 91, 77, 0.035) 8px, transparent 8px, transparent 16px),
+    rgba(255, 255, 255, 0.58);
+  border: 1.5px dashed #b8c8bf;
+  border-radius: 10px;
+}
+
+.placeholder-slot__index {
+  justify-self: start;
+  padding: 3px 8px;
+  color: #6e8176;
+  background: #e8efeb;
+  border-radius: 5px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.placeholder-slot__title {
+  color: #365448;
+  font-size: 1.08rem;
+}
+
+.placeholder-slot__note {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 680px) {
+  .chapter-header {
+    padding-left: 16px;
+  }
+
+  .chapter-objectives {
+    padding: 12px 14px 13px;
+  }
+
+  .exam-note {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .entry-summary {
+    padding: 15px 48px 15px 15px;
+  }
+
+  .entry-details {
+    padding-inline: 14px;
+  }
+
+  .detail-section--code {
+    margin-inline: -4px;
+    padding: 11px 9px 9px;
+  }
+
+  .code-block {
+    padding: 12px;
+    font-size: 0.76rem;
+  }
+
+  .placeholder-slot {
+    padding: 20px 17px;
+  }
+}
+
+@media print {
+  .chapter-header,
+  .chapter-objectives,
+  .entry-card,
+  .code-block {
+    box-shadow: none;
+  }
+
+  .copy-code {
+    display: none;
+  }
+
+  .code-block,
+  .code-block code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-section--code {
+    break-inside: avoid;
+  }
+}
+
+</style>
+</head>
+  <body>
+    <a class="skip-link" href="#chapter-content">跳到正文</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="章节目录">
+        <div class="sidebar-brand">
+          <p class="sidebar-brand__course">C++ PROGRAMMING</p>
+          <p class="sidebar-brand__title">函数 · 引用 · 数组与指针</p>
+        </div>
+        <nav class="chapter-nav" id="chapter-nav" aria-label="章节导航"></nav>
+        <p class="sidebar-source">
+          依据第四讲《函数》、第五讲《类与对象·引用部分》、第六讲《数组与指针》整理。课件从第 3 章开始，此前缺失的一章只保留空位，不猜内容。
+        </p>
+      </aside>
+
+      <button
+        class="sidebar-toggle"
+        id="sidebar-toggle"
+        type="button"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="打开章节目录"
+      >
+        <span class="sidebar-toggle__lines" aria-hidden="true"></span>
+      </button>
+      <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+      <main class="main">
+        <header class="page-header">
+          <p class="page-kicker">C++ NOTES · CH.03 / CH.04 / CH.05</p>
+          <h1>C++ 知识点整理</h1>
+          <p class="page-intro">
+            不是把讲义抄成提纲，而是把每一节压成一张能展开的卡片：先看一句话，再核对语法、例子、易错点和课件出处。全页 78 条，支持按关键词、章节与类型筛选。
+          </p>
+
+          <div class="stats" aria-label="内容统计">
+            <div class="stat">
+              <strong id="stat-items">0</strong>
+              <span>知识点</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-formulas">0</strong>
+              <span>公式与方法</span>
+            </div>
+            <div class="stat">
+              <strong id="stat-chapters">0</strong>
+              <span>已整理章节</span>
+            </div>
+          </div>
+
+          <p class="coverage-note">
+            <span class="coverage-note__dot" aria-hidden="true"></span>
+            覆盖 3 份讲义 · 第 3、4、5 章 · <strong>另有 1 个前置章空位，待原稿补齐</strong>
+          </p>
+        </header>
+
+        <section class="toolbar" aria-label="筛选和搜索">
+          <div class="search-wrap">
+            <label class="sr-only" for="search-input">搜索内容</label>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索：static、const、数组退化、return …"
+            >
+          </div>
+
+          <div class="filter-tabs" id="filter-tabs" role="group" aria-label="内容类型">
+            <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-tab" type="button" data-filter="definition" aria-pressed="false">定义</button>
+            <button class="filter-tab" type="button" data-filter="formula" aria-pressed="false">公式</button>
+            <button class="filter-tab" type="button" data-filter="property" aria-pressed="false">性质</button>
+            <button class="filter-tab" type="button" data-filter="method" aria-pressed="false">方法</button>
+            <button class="filter-tab" type="button" data-filter="example" aria-pressed="false">例子</button>
+            <button class="filter-tab" type="button" data-filter="pitfall" aria-pressed="false">易错</button>
+          </div>
+
+          <button class="toolbar-button" id="expand-all" type="button" data-expanded="false">
+            全部展开
+          </button>
+          <div class="search-results" id="search-results" aria-label="搜索结果" hidden></div>
+        </section>
+
+        <div class="search-summary-row">
+          <span class="search-status" id="search-status" aria-live="polite"></span>
+        </div>
+        <p class="sr-only" id="result-count" aria-live="polite">正在加载</p>
+        <div class="chapter-content" id="chapter-content"></div>
+
+        <footer class="page-footer">
+          <p>离线知识点复习页，可直接用浏览器打开。内容来自课件，现代 C++ 与课件不同的边界已在相关条目中单独注明。</p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+/* content-data.js */
+
+
+window.LINEAR_REVIEW_SECTIONS = [
+  {
+    "number": "0",
+    "title": "待补前置章",
+    "lead": "按你的要求先留空。现有三份讲义从第 3 章、第 4 章 4.4.1 节、第 5 章开始；此前缺的一章不猜内容、不补写。",
+    "map": [
+      "缺章位置保留",
+      "不猜内容",
+      "拿到原稿再补"
+    ],
+    "placeholder": true
+  },
+  {
+    "number": "3",
+    "title": "从调用到内存，再到递归与预处理",
+    "lead": "把函数当成一条有入口、有出口、有自己临时工作区的执行链。",
+    "map": [
+      "3.1–3.2 定义、调用、参数与返回",
+      "3.3–3.6 内存、栈帧、作用域与生命周期",
+      "3.7–3.10 递归、重载、默认参数、内联与预处理"
+    ]
+  },
+  {
+    "number": "4",
+    "title": "别名、传参与返回",
+    "lead": "把引用看成对象的一个新门牌：门牌不可改绑，但走进去改的是同一间房。",
+    "map": [
+      "4.1 定义、初始化与别名性质",
+      "4.2 引用作函数参数",
+      "4.3 返回引用与安全边界"
+    ]
+  },
+  {
+    "number": "5",
+    "title": "从一维数组到多级指针",
+    "lead": "读到 `[]` 与 `*` 时，先问“它是什么类型、一步跨多少”，很多题不需要猜。",
+    "map": [
+      "5.1–5.2 一维、二维数组与传参",
+      "5.3–5.5 指针、数组退化与指针运算",
+      "5.6–5.7 C 风格字符串、std::string 与多级指针"
+    ]
+  }
+];
+
+window.LINEAR_REVIEW_CHAPTERS = [
+  {
+    "number": "3",
+    "title": "函数",
+    "lead": "",
+    "map": [],
+    "kicker": "FUNCTIONS · 模块化与调用",
+    "summary": "从“把一段功能打包”开始，沿着参数、返回、内存、作用域一路追到递归、重载、默认参数和预处理。函数不是缩进，而有一套明确的调用与生存期规则。",
+    "exam": "先会“栈帧与 static”这类解释题，再练“递归、重载二义性、宏展开”这类辨析题。",
+    "color": "#c85a32",
+    "objectives": [
+      "说清定义与声明的分工，能读懂一个函数的调用过程。",
+      "区分值传递、作用域、生命周期和存储类型，这些词不是同义词。",
+      "能写递归、重载、默认参数与宏，并识别它们各自的坑。"
+    ],
+    "entries": [
+      {
+        "id": "fn-definition",
+        "type": "definition",
+        "label": "3.1 定义",
+        "title": "函数：给一段功能起名字",
+        "gist": [
+          "函数是围绕一个目标组织起来的语句块，通过参数接收数据，通过返回值交出结果。"
+        ],
+        "statement": [
+          "函数是一个有名字、可重复调用的模块。基本结构是 `返回类型 函数名(参数表) { 函数体 }`；返回类型说明调用结束后交回什么，参数表说明调用时要提供什么。"
+        ],
+        "code": [
+          "int max(int a, int b) {\n    return (a >= b ? a : b);\n}\n\nvoid TableHead() {\n    cout << \"Table of squares and cubes\" << endl;\n}"
+        ],
+        "conditions": [
+          "没有参数时要保留括号；可以用 `(void)`，也可写成 `()`。",
+          "没有返回值时返回类型写 `void`，函数体可以没有 `return`。",
+          "函数名必须是合法标识符；参数即使类型相同，也要分别写出类型。"
+        ],
+        "conclusion": [
+          "函数名要有动作含义；一个函数只负责一件清楚的事。"
+        ],
+        "pitfalls": [
+          "C++ 不允许在一个函数体内再定义另一个函数。",
+          "`void` 函数不能返回表达式；`return` 后面写值还是空，要与返回类型一致。"
+        ],
+        "notes": [
+          "不能嵌套定义，不等于不能嵌套调用；函数体内部当然可以调用别的函数。"
+        ],
+        "source": "课件·第3章 P4–P8"
+      },
+      {
+        "id": "fn-call-flow",
+        "type": "property",
+        "label": "3.1 调用",
+        "title": "调用：暂停、跳转、返回、继续",
+        "gist": [
+          "执行到函数调用时，当前流程暂停，转到被调函数；它结束后回到调用点的下一条语句。"
+        ],
+        "statement": [
+          "调用形式是 `函数名()` 或 `函数名(实参表)`。调用发生时，控制从主调函数交给被调函数；被调函数执行到 `return` 或末尾时，再把控制权和运行结果交回主调函数。"
+        ],
+        "conditions": [
+          "整个程序从 `main` 开始执行，`main` 可以调用其他函数。",
+          "其他函数不能调用 `main`。",
+          "也允许函数之间相互调用，但最终必须能正常返回。"
+        ],
+        "conclusion": [
+          "调用不是“顺序执行完函数定义”；函数只有被调用才执行。"
+        ],
+        "pitfalls": [
+          "把函数定义在调用之后却没有提前声明，编译器可能还不知道这个名字。",
+          "把 `main` 当普通工具函数调用，是错误说法。"
+        ],
+        "source": "课件·第3章 P9–P12"
+      },
+      {
+        "id": "fn-return",
+        "type": "method",
+        "label": "3.2 return",
+        "title": "return：交回结果并立即离开函数",
+        "gist": [
+          "`return 表达式;` 计算表达式的值，把它交回主调函数，并结束本次函数调用。"
+        ],
+        "statement": [
+          "`return` 有两个作用：结束当前这次函数调用；把一个值交回调用处。返回值按照函数声明的类型接收，再拿给调用处使用。"
+        ],
+        "code": [
+          "int max(int a, int b) {\n    if (a >= b) return a;\n    return b;\n}\n\nvoid TableHead() {\n    cout << \"Table of squares and cubes\" << endl;\n}"
+        ],
+        "conditions": [
+          "非 `void` 函数要把值返回到调用处；`void` 函数可以写不带表达式的 `return;`。",
+          "返回类型写 `double` 时，返回的 `int` 会转换为 `double`。",
+          "早期 `return` 之后的同路径语句通常不会执行。"
+        ],
+        "conclusion": [
+          "函数类型决定返回结果的类型，不是表达式原本的类型。"
+        ],
+        "derivation": [
+          "进入函数体，顺序执行。",
+          "遇到第一个 `return`，完成调用并交回值。",
+          "主调函数继续执行调用点之后的语句。"
+        ],
+        "pitfalls": [
+          "非 `void` 函数有执行路径走到末尾却没有返回值，调用方使用结果时行为不可靠。",
+          "`void` 函数里写 `return a;` 不正确。"
+        ],
+        "source": "课件·第3章 P27–P28"
+      },
+      {
+        "id": "fn-parameters",
+        "type": "definition",
+        "label": "3.2.1 形参与实参",
+        "title": "形式参数与实际参数",
+        "gist": [
+          "定义里接数的叫形参，调用时真正传过去的值叫实参；调用时按位置把两者对应起来。"
+        ],
+        "statement": [
+          "参数表需要向调用者说明“传什么进来”。定义中声明的参数叫形式参数（形参）；调用时括号中的常量、变量或表达式叫实际参数（实参）。调用发生时，实参初始化对应的形参。"
+        ],
+        "code": [
+          "int max(int a, int b) {   // a、b 是形参\n    return (a >= b ? a : b);\n}\n\nint main() {\n    cout << max(3, 5) << endl;   // 3、5 是实参\n    return 0;\n}"
+        ],
+        "conditions": [
+          "形参必须是变量声明；实参可以是常量、变量或表达式。",
+          "形参对应的是真实的值：`double` 传 `int`、字符传给整型时会发生赋值兼容转换。",
+          "形参在函数未被调用时不会真正分配自己的运行数据；调用进入时分配，返回时回收。"
+        ],
+        "conclusion": [
+          "形参与实参是两个位置上的东西；参数个数、类型、顺序要匹配。"
+        ],
+        "pitfalls": [
+          "像 `int f(int, 3)` 这样在定义参数表里写常量是错的。",
+          "实参按从左到右的位置对应形参，不能按名字在调用处指定。"
+        ],
+        "source": "课件·第3章 P6–P7、P13、P25"
+      },
+      {
+        "id": "fn-value-pass",
+        "type": "property",
+        "label": "3.2.1 值传递",
+        "title": "值传递的单向性：改形参，不改实参",
+        "gist": [
+          "值传递时，实参的值复制一份去初始化形参；形参只是副本，在函数里增删改都不会回写调用者的变量。"
+        ],
+        "statement": [
+          "C++ 的普通参数按值传递。调用时先把实参值复制给形参这份局部变量，此后函数操作的是形参。函数结束，形参也被回收。"
+        ],
+        "code": [
+          "int sum(int x, int y) {\n    x *= 5;\n    y *= 5;\n    return x + y;\n}\n\nint main() {\n    int a = 3, b = 5;\n    cout << sum(a, b) << endl;\n    cout << a << \" \" << b << endl;\n    return 0;\n}"
+        ],
+        "conditions": [
+          "普通 `int`、`double`、字符等按值参数都是如此。",
+          "传表达式时先算出实参表达式的值，再复制给形参。"
+        ],
+        "conclusion": [
+          "值传递是单向的：可以把结果从函数带回调用处，但被调函数不能借普通形参直接改主调变量。"
+        ],
+        "pitfalls": [
+          "`int f(double x)` 中传 `3.5` 不算引用，不会保留为 `double` 再去改变调用处。",
+          "想改调用者原对象，需要引用形参或指针形参；这一点等学第 4、5 章会回来。"
+        ],
+        "source": "课件·第3章 P25–P26"
+      },
+      {
+        "id": "fn-prototypes",
+        "type": "method",
+        "label": "3.2.3 声明",
+        "title": "函数声明：先告诉编译器怎么调用",
+        "gist": [
+          "函数声明只给出返回类型、函数名和参数类型表，让调用处先通过类型检查；定义才是函数体。"
+        ],
+        "statement": [
+          "如果调用写在函数定义之前，就在前面先写声明：`返回类型 函数名(参数类型表);`。声明中的参数名可以省略，例如 `float max(float, float);` 是合法的。"
+        ],
+        "code": [
+          "float max(float a, float b);   // 声明，可以省略参数名\n\nint main() {\n    cout << max(3.5f, 2.5f) << endl;\n    return 0;\n}\n\nfloat max(float a, float b) {  // 定义\n    return (a >= b ? a : b);\n}"
+        ],
+        "conditions": [
+          "声明和定义的返回类型、函数名、参数个数与对应类型必须一致。",
+          "声明只是“先告知”，一个函数仍然需要一次定义才能真正运行。",
+          "放到头文件里再被多个源文件包含，是工程里常用的声明管理方式。"
+        ],
+        "conclusion": [
+          "声明负责过“名字与签名检查”，定义负责提供实现。"
+        ],
+        "pitfalls": [
+          "少写一个参数、把 `double` 写成 `int`，或返回类型不一致，都可能报错或引发重载解析变化。",
+          "声明里写 `float max(float a, float b);` 可以，但定义里不能省类型。"
+        ],
+        "source": "课件·第3章 P29–P32"
+      },
+      {
+        "id": "fn-memory-layout",
+        "type": "property",
+        "label": "3.3.1 内存布局",
+        "title": "函数运行时，数据住在哪个区",
+        "gist": [
+          "程序数据不是都放在一个池子里：代码、全局与静态数据、函数栈帧、自由存储区各有位置和初始化规则。"
+        ],
+        "statement": [
+          "同一进程的内存常按用途分区理解：代码区放指令；全局数据区放全局变量和静态变量；栈区放函数局部变量、形参和调用现场；自由存储区供动态分配的数据使用。"
+        ],
+        "conditions": [
+          "全局变量、静态自动零初始化；普通局部自动变量若不显式初始化，其值不能依赖。",
+          "栈帧随函数调用创建，随函数返回销毁。",
+          "`new` 得到的数据位于自由存储区，生命周期由释放时机决定。"
+        ],
+        "conclusion": [
+          "变量的“作用域”管名字在哪里可见，“生命周期”管对象活在什么时候，两者不是同一个维度。"
+        ],
+        "pitfalls": [
+          "把未初始化局部变量默认成 0 是错的。",
+          "不能用函数返回后栈区已经失效的对象地址；这会产生悬空。"
+        ],
+        "source": "课件·第3章 P33、P47"
+      },
+      {
+        "id": "global-vars",
+        "type": "definition",
+        "label": "3.3.2 全局",
+        "title": "全局变量：从定义处活到程序结束",
+        "gist": [
+          "定义在所有函数之外的变量有文件作用域和静态生命周期；同一源文件中，从定义位置往后都能使用它。"
+        ],
+        "statement": [
+          "全局变量定义在函数外部，如 `int x = 10;`。它在全局数据区，程序开始时建立、结束时销毁；若没显式初始化，会自动初始化为 0。"
+        ],
+        "code": [
+          "int x = 10;            // 全局数据区，自动初始化为 0（若未赋初值）\n\nint main() {\n    cout << x << endl;  // 从定义点往后已可见\n    return 0;\n}"
+        ],
+        "conditions": [
+          "在同一个源文件中，全局变量默认从定义点处向后可见。",
+          "要在定义点之前访问，或跨文件访问，需要提前写 `extern` 声明。"
+        ],
+        "conclusion": [
+          "全局变量的风险不是“能不能用”，而是任何位置都能改，耦合高、追踪难。"
+        ],
+        "pitfalls": [
+          "到处用全局变量传结果，会让数据来源变得不清晰；优先考虑参数与返回值。",
+          "一个全局名字被自动初始化成 0，不等于每个函数局部变量也会自动清零。"
+        ],
+        "source": "课件·第3章 P34–P36"
+      },
+      {
+        "id": "local-vars",
+        "type": "definition",
+        "label": "3.3.2 局部",
+        "title": "局部变量：函数或块自己的临时作业区",
+        "gist": [
+          "在函数或复合语句内部定义的变量是局部变量，每次进入所在块才建立，离开块就失效。"
+        ],
+        "statement": [
+          "局部变量定义在函数体或复合语句内部，常见在栈区，只在其所在的块或函数体内可见。不同函数中可以出现同名局部变量，它们互不相干。"
+        ],
+        "code": [
+          "void f() {\n    int x = 1;          // f 的局部变量\n}\n\nvoid g() {\n    int x = 2;          // 另一个独立对象\n}"
+        ],
+        "conditions": [
+          "普通自动局部变量若不初始化，值不确定。",
+          "每次重新进入函数，自动局部变量会重新创建。"
+        ],
+        "conclusion": [
+          "“局部”强调可见范围与生命期的边界，不要把函数局部误认为一启动就一直占着。"
+        ],
+        "pitfalls": [
+          "在块外引用块内定义的变量会编译失败。",
+          "在另一个函数里访问同名局部依赖的不是同名，而是各自的声明。"
+        ],
+        "source": "课件·第3章 P37–P38、P42"
+      },
+      {
+        "id": "scope-shadowing",
+        "type": "example",
+        "label": "3.5 同名遮蔽",
+        "title": "内层同名变量与 `::` 全局访问",
+        "gist": [
+          "作用域嵌套时，内层同名名字会遮住外层；`::n` 可以绕过局部，直接点名全局的 `n`。"
+        ],
+        "statement": [
+          "内层块可以定义与外层同名的变量。在那一层中，直接用名字访问到的是最近的内层绑定；外层变量并未被销毁，只是被遮住了。"
+        ],
+        "code": [
+          "int n = 100;                 // 全局 n\nint main() {\n    int i = 200, j = 300;\n    {\n        int i = 500, j = 600, n;\n        n = 1100;            // 这里 n 是内层局部\n        cout << i << \" \" << j << \" \" << n << endl;\n        cout << ::n << endl; // 点名全局 n = 100\n    }\n    return 0;\n}"
+        ],
+        "conditions": [
+          "`::` 是作用域解析运算符，前面留空表示全局命名空间。",
+          "同层的一个块内不能重复定义两个同名局部变量。"
+        ],
+        "conclusion": [
+          "遮蔽改变的是名字解析，不是把外层变量改掉或删掉。"
+        ],
+        "pitfalls": [
+          "内层 `n = 1100` 没有给全局 `n` 赋值；没有 `::` 就访问的是内层 `n`。"
+        ],
+        "source": "课件·第3章 P44–P46"
+      },
+      {
+        "id": "call-stack",
+        "type": "method",
+        "label": "3.4 栈帧",
+        "title": "函数调用时，栈上发生了什么",
+        "gist": [
+          "调用时压入栈帧，保护返回地址等现场并保存局部数据；返回时按后进先出的顺序释放栈帧、恢复现场。"
+        ],
+        "statement": [
+          "C++ 编译器实现函数调用时常使用调用栈。一次调用的“工作台”叫栈帧（stack frame），其中可保存返回地址、旧栈帧信息、部分形参与局部变量等。"
+        ],
+        "conditions": [
+          "这里描述的是常见实现模型，具体寄存器和布局由编译器与调用约定决定；但生命周期与后进先出的直觉是通用的。",
+          "每深入一层调用，栈上就多一帧；递归会重复这个过程。"
+        ],
+        "conclusion": [
+          "函数局部数据“什么时候没有”，与栈帧何时弹出直接相关。"
+        ],
+        "derivation": [
+          "主调保存现场，把实参准备好，进入被调函数。",
+          "被调函数建立新栈帧，为形参与局部自动对象安排空间，按语句执行。",
+          "遇到 `return` 或被调结束，传回结果并销毁当前栈帧。",
+          "恢复主调现场，从调用点的下一条指令继续。"
+        ],
+        "pitfalls": [
+          "返回局部变量值本身没问题（值已被复制回调用方）；返回指向局部变量的引用或地址才危险。"
+        ],
+        "source": "课件·第3章 P39–P41"
+      },
+      {
+        "id": "lifetime-vs-scope",
+        "type": "property",
+        "label": "3.6 作用域与生命期",
+        "title": "能看见，不等于还活着",
+        "gist": [
+          "作用域决定程序文字里哪些位置能写这个名字；生命周期决定对象什么时候存在。两者可以不一致。"
+        ],
+        "statement": [
+          "作用域是标识符可被使用的代码区域，例如块作用域、函数作用域、文件作用域。生命周期是对象从被创建到被销毁的实际时间。标识符只有既在作用域内、对象又仍然存活时，访问才安全。"
+        ],
+        "conditions": [
+          "局部自动变量通常是块级作用域、自动生命周期。",
+          "局部静态变量是块级作用域，但生命周期延伸至程序结束。"
+        ],
+        "conclusion": [
+          "看见名字和对象存在是两道检查；引用/指针把对象地址带出作用域，不会延长对象寿命。"
+        ],
+        "pitfalls": [
+          "“出了局部变量的作用域还能通过指针读到它”不是合法保证，而是悬空访问。"
+        ],
+        "source": "课件·第3章 P47、P50–P51、P62"
+      },
+      {
+        "id": "auto-register",
+        "type": "property",
+        "label": "3.6 存储类型",
+        "title": "`auto` 与 `register`：旧关键字的新现实",
+        "gist": [
+          "课件里的 `auto` 指自动存储：局部变量缺省即自动；C++11 起 `auto` 已另有类型推导用途，旧式 `register` 的优化提示也基本过时。"
+        ],
+        "statement": [
+          "按课件分类，用 `auto` 定义的自动变量存放在栈区，进入作用域时创建，离开时销毁，若未初始化值不确定。`register` 原意是请求放进寄存器保存，减少访问内存的开销。"
+        ],
+        "conditions": [
+          "传统 C/C++ 中，局部变量不写存储类说明符通常就是自动变量。",
+          "现代 C++11 起，`auto x = 1;` 的 `auto` 是让编译器从初始化表达式推导类型，不是旧的存储类别说明符。",
+          "现代编译器自行做寄存器分配，`register` 的提示作用很弱；不能用来替代理解生命周期。"
+        ],
+        "conclusion": [
+          "考试问课件分类时按传统含义答；写现代代码时不要把 `auto` 还当成存储说明符。"
+        ],
+        "pitfalls": [
+          "`auto x;` 若让编译器推导类型却无初始化，在现代 C++ 中不合法。"
+        ],
+        "source": "课件·第3章 P48–P49；补充：C++11 起的现代语义"
+      },
+      {
+        "id": "static-local",
+        "type": "definition",
+        "label": "3.6 static 局部",
+        "title": "局部静态变量：只活一次，反复被用",
+        "gist": [
+          "在局部变量前加 `static`：名字仍只在块内可见，但对象在全局数据区只创建一次，值跨调用保留。"
+        ],
+        "statement": [
+          "`static` 局部变量的作用域仍是局部块，生命周期却是整个程序。它在全局数据区，未显式初始化时自动置 0；初始化只发生一次，而不是每次进函数都重置。"
+        ],
+        "code": [
+          "int f(int a) {\n    int b = 0;\n    static int c = 3;\n    b++;\n    c++;\n    return a + b + c;\n}"
+        ],
+        "conditions": [
+          "适合需要保留上次调用状态、又不想把它暴露成全局名字的场景。",
+          "它不会在每次调用时重新拿初值 `3`。"
+        ],
+        "conclusion": [
+          "局部 `static` 的“局部”说的是可见范围，不是生命期。"
+        ],
+        "pitfalls": [
+          "把局部 `static` 误当成普通局部，会错误地预测第二次调用的值。",
+          "局部 `static` 与全局 `static` 不同：前者改生命周期，后者主要改链接属性。"
+        ],
+        "source": "课件·第3章 P50–P53"
+      },
+      {
+        "id": "static-counter",
+        "type": "example",
+        "label": "3.6 static 计数",
+        "title": "`static int c` 的调用轨迹",
+        "gist": [
+          "同一个 `f(2)` 连续调用三次得到 7、8、9；变化来自静态 `c` 的保留，而不是形参 `a`。"
+        ],
+        "statement": [
+          "对函数 `f(int a)`：`b` 每次重置为 0，`c` 只初始化为 3 一次。因此第一次返回时 `a=2, b=1, c=4`，此后 `c` 每次多 1。"
+        ],
+        "code": [
+          "int f(int a) {\n    int b = 0;\n    static int c = 3;\n    b++;\n    c++;\n    return a + b + c;\n}\n\n// 连续调用 f(2) 三次：7、8、9"
+        ],
+        "conditions": [
+          "本页旨在说明静态变量会跨调用保留，读轨迹时要单独跟踪每个变量是否被重置。"
+        ],
+        "conclusion": [
+          "判断输出先问三句：谁每次重来？谁只初始化一次？谁跨调用留存？"
+        ],
+        "derivation": [
+          "第 1 次：b=0→1，c=3→4，返回 2+1+4=7。",
+          "第 2 次：b 重新为 0 再变 1，c 从 4→5，返回 2+1+5=8。",
+          "第 3 次：b 仍重新为 0 再变 1，c 从 5→6，返回 2+1+6=9。"
+        ],
+        "pitfalls": [
+          "只盯一个结果硬背，换一个 a 或调用次数就会错；按变量逐行推才稳。"
+        ],
+        "notes": [
+          "原题 `main` 中 `a=2`，循环三次调用同一个 `a`；按原页逐步算得输出 7、8、9。"
+        ],
+        "source": "课件·第3章 P52"
+      },
+      {
+        "id": "static-factorial",
+        "type": "example",
+        "label": "3.6 static 阶乘",
+        "title": "用静态变量保存上一次的阶乘",
+        "gist": [
+          "`static int f = 1;` 让下一次计算沿用上次结果；连续调用 `fac(i)` 时逐个得到 1!、2!、3!……"
+        ],
+        "statement": [
+          "函数 `fac(n)` 内的 `static int f = 1;` 只在首次进入时初始化。之后 `f = f * n;` 在上次的 `f` 上继续乘，所以能依次输出累乘结果。"
+        ],
+        "code": [
+          "int fac(int n) {\n    static int f = 1;\n    f = f * n;\n    return f;\n}\n\nint main() {\n    for (int i = 1; i <= 5; i++)\n        cout << fac(i) << endl;\n    return 0;\n}"
+        ],
+        "conditions": [
+          "依赖按 1、2、3…的顺序调用；如果直接跳着调用，保留值就不是所需的前一项阶乘。"
+        ],
+        "conclusion": [
+          "静态变量可保存跨调用状态，但也让函数结果依赖调用历史。"
+        ],
+        "derivation": [
+          "i=1：f=1×1=1；i=2：f=1×2=2；i=3：f=2×3=6；i=4：24；i=5：120。"
+        ],
+        "pitfalls": [
+          "若把 `static` 去掉，每次 `f` 重回到 1，算的只是 n 而不是阶乘。"
+        ],
+        "source": "课件·第3章 P54"
+      },
+      {
+        "id": "extern-linkage",
+        "type": "definition",
+        "label": "3.6 extern",
+        "title": "`extern`：声明一个别处定义的变量",
+        "gist": [
+          "`extern int x;` 可以把别处已定义的全局变量提前暴露出来；函数内写 `extern int x;` 也可访问文件级 `x`，不创建新的局部对象。"
+        ],
+        "statement": [
+          "`extern` 用于声明“这个变量在别处定义”。它不重新分配存储，而是让当前作用域能引用已经存在的全局对象。跨文件时，一个文件负责定义，其他文件用 `extern` 声明来使用。"
+        ],
+        "code": [
+          "extern int x, y;       // 声明，不是新建局部变量\n\nint main() {\n    x = 100;           // 需确保程序中某处有且仅有合适的定义\n    return 0;\n}"
+        ],
+        "conditions": [
+          "同一个程序里一个全局对象只能定义一次；其他源文件用 `extern` 声明。",
+          "把 `extern` 写进函数体内，仍指向文件作用域的全局对象。"
+        ],
+        "conclusion": [
+          "定义分配对象，声明只通报名字与类型。"
+        ],
+        "pitfalls": [
+          "只写 `extern int x;` 却没有任何源文件给出定义，链接阶段就找不到对象。",
+          "多个文件各写一次 `int x;` 定义会造成重复定义。"
+        ],
+        "source": "课件·第3章 P57–P59"
+      },
+      {
+        "id": "static-linkage",
+        "type": "property",
+        "label": "3.6 static 全局",
+        "title": "全局 `static`：关在本翻译单元里的名字",
+        "gist": [
+          "在全局变量前加 `static`，主要把它限制在当前源文件内可见，避免与其他文件的同名全局对象冲突；它仍具有静态存储期。"
+        ],
+        "statement": [
+          "按课件的区分：局部 `static` 重点在于对象不随函数返回销毁；全局（外部）`static` 重点在于改为内部链接，只能在本编译单元内使用，其他文件即使 `extern` 也不能链接到它。"
+        ],
+        "conditions": [
+          "无论静态还是非静态全局，未显式初始化均自动置 0，生命期贯穿程序。",
+          "头文件里直接定义带内部链接的全局变量会让每个包含它的编译单元各有一份，通常不是共享单一对象的办法。"
+        ],
+        "conclusion": [
+          "同一个 `static`，放在局部与放在全局，主要改变的维度不同。"
+        ],
+        "pitfalls": [
+          "把文件级 `static int count;` 误以为仍可被其他 `.cpp` 的 `extern int count;` 共用。"
+        ],
+        "source": "课件·第3章 P60–P61"
+      },
+      {
+        "id": "recursion-definition",
+        "type": "definition",
+        "label": "3.7 递归",
+        "title": "递归：用同一问题的更小版本定义自己",
+        "gist": [
+          "递归函数在函数体内直接或间接调用自己；必须同时有终止条件、规模递减，才能保证每次靠近出口。"
+        ],
+        "statement": [
+          "有些问题可以拆成一个更小的同类问题。递归写法先规定最小情形如何直接处理，再说明较大情形如何交给自身的较小规模调用。缺少终止条件会无限深入，直到爆栈。"
+        ],
+        "conditions": [
+          "必须有明确的递归出口。",
+          "每次调用都要朝出口推进，例如参数严格减小。",
+          "写清函数对参数的语义假设，例如 `n >= 0` 或 `n >= 1`。"
+        ],
+        "conclusion": [
+          "递归 = 定义 + 出口 + 递推方向，不是单纯“函数自己调自己”。"
+        ],
+        "pitfalls": [
+          "只写出口不缩小规模，仍会无限递归。",
+          "参数非法或越界时，原本的出口可能永远到不了。"
+        ],
+        "source": "课件·第3章 P63–P65"
+      },
+      {
+        "id": "factorial-recursion",
+        "type": "example",
+        "label": "3.7 递归阶乘",
+        "title": "`fact(3)`：沿调用链下去，再沿返回链乘上来",
+        "gist": [
+          "`fact(k)` 把问题交给 `fact(k-1)`，直到 `fact(1)=1`；返回时每层再乘自己的 `k`。"
+        ],
+        "statement": [
+          "定义 `fact(k) = k * fact(k-1)`，出口是 `fact(1)=1`。以 `fact(3)` 为例，调用会先一路降到 `fact(1)`，再在返回时依次计算。"
+        ],
+        "code": [
+          "int fact(int k) {\n    if (k == 1) return 1;\n    else return k * fact(k - 1);\n}"
+        ],
+        "conditions": [
+          "课件写法隐含调用时 `k >= 1`；若允许 `0`，应把出口改成 `k == 0` 并返回 1。"
+        ],
+        "conclusion": [
+          "递归调用在栈上逐层建立，返回值在回归时逐层组合。"
+        ],
+        "derivation": [
+          "fact(3) → 3 * fact(2)",
+          "fact(2) → 2 * fact(1)",
+          "fact(1) 返回 1；于是 fact(2)=2，fact(3)=3×2=6。"
+        ],
+        "pitfalls": [
+          "把 `fact(0)` 传进来会一直走到负数却永不等于 1。",
+          "阶乘增长很快，输入稍大就会整数溢出；课堂小整数示例只是演示递归。"
+        ],
+        "notes": [
+          "阶乘可以迭代写成 `f=1; for i=1..k f*=i;`；递归与迭代在概念和开销上不要混为一谈。"
+        ],
+        "source": "课件·第3章 P66–P67；补充：整数溢出边界"
+      },
+      {
+        "id": "hanoi",
+        "type": "method",
+        "label": "3.7 汉诺塔",
+        "title": "汉诺塔：把 n 个盘的问题拆成 n−1 个盘",
+        "gist": [
+          "先把上面 `n−1` 个盘从 A 借 C 移到 B，再把最大盘从 A 移到 C，最后把 `n−1` 个盘从 B 借 A 移到 C。"
+        ],
+        "statement": [
+          "三个柱 A、B、C，大盘不能压在小盘上。对 `n` 个盘，只需把 `n−1` 个盘整体看作一个子问题；最大盘单独移动一次，剩下仍是同类的小规模问题。"
+        ],
+        "conditions": [
+          "`n == 1` 时直接从 A 移到 C，是递归出口。",
+          "每移动一个盘都必须保证它不会压到更小的盘上。"
+        ],
+        "conclusion": [
+          "汉诺塔递归的关键不是模拟每一盘，而是只分“最大盘”和“上面的整体”。"
+        ],
+        "derivation": [
+          "把 A 上方的 n−1 个盘先从 A 移到 B，并以 C 作中转。",
+          "把此时 A 上剩下的最大盘直接移到 C。",
+          "把 B 上的 n−1 个盘借 A 移到 C。",
+          "总移动次数满足 T(n)=2T(n−1)+1，T(1)=1，故 T(n)=2^n−1。"
+        ],
+        "pitfalls": [
+          "把第二步写成先移最大盘再移上面的盘，会违反大盘不能压小盘。"
+        ],
+        "source": "课件·第3章 P68–P72；补充：移动次数公式"
+      },
+      {
+        "id": "overloading",
+        "type": "definition",
+        "label": "3.8.1 重载",
+        "title": "函数重载：同名，不同参数签名",
+        "gist": [
+          "同一作用域里可以有多个同名函数；靠参数个数或对应类型不同来区分，调用时按实参选最合适的版本。"
+        ],
+        "statement": [
+          "函数重载允许同一作用域中多个函数使用同一个名字，但它们的参数个数、参数类型或类型次序至少要有一项不同。编译器根据调用处的实参挑选版本。"
+        ],
+        "code": [
+          "int max(int a, int b) { return a >= b ? a : b; }\ndouble max(double a, double b) { return a >= b ? a : b; }\n\ncout << max(3, 5) << endl;       // int 版本\ncout << max(3.5, 5.5) << endl;   // double 版本"
+        ],
+        "conditions": [
+          "必须在同一作用域内比较。",
+          "参数个数、类型、次序组成了区分版本的“签名”。",
+          "返回类型不参与区分重载。"
+        ],
+        "conclusion": [
+          "重载让同一动作在不同参数类型上保持同一个好名字。"
+        ],
+        "pitfalls": [
+          "仅形参名不同不算重载；仅返回类型不同也不算重载。",
+          "调用 `max(3, 5.5)` 时要按转换规则判断，不会因模板/重载魔法自动永远完美。"
+        ],
+        "source": "课件·第3章 P73–P76"
+      },
+      {
+        "id": "overload-resolution",
+        "type": "property",
+        "label": "3.8.1 重载匹配",
+        "title": "编译器怎么选重载版本",
+        "gist": [
+          "先找与实参类型精确匹配的版本；若没有，才看可用的标准类型转换等。若多个候选的转换一样好且互不更优，就产生二义性。"
+        ],
+        "statement": [
+          "重载解析是一个“匹配质量”比较过程，而不是随便挑一个同名函数。常见优先级为：精确匹配（允许数组到指针、函数到指针、顶层 cv 限定等退化）优先；其次是整型提升等标准转换；再往后才考虑其他转换与用户定义转换。"
+        ],
+        "conditions": [
+          "所有候选必须在当前作用域可见，并且参数个数可行。",
+          "可行的多个候选要比较每个实参的转换代价。",
+          "有最佳唯一候选才选中；若没有谁严格最优，则重载调用有二义性。"
+        ],
+        "conclusion": [
+          "重载不是运行时的多态分支，编译器在编译期就决定调用哪个函数。"
+        ],
+        "pitfalls": [
+          "同时存在 `void f(int)` 与 `void f(double)` 时，`f('a')` 需要从字符提升到整型或转浮点，哪边并非总像看起来那么直观；不确定时显式强转或改用不同函数名。",
+          "默认参数与重载叠加可能让多个版本在同一个调用处都可行。"
+        ],
+        "notes": [
+          "课件 P75 列出的“精确匹配→内部转换→用户定义转换”是本课要掌握的三层直觉。"
+        ],
+        "source": "课件·第3章 P75–P76"
+      },
+      {
+        "id": "default-arguments",
+        "type": "method",
+        "label": "3.8.2 默认参数",
+        "title": "默认实参：调用时可以省掉尾部实参",
+        "gist": [
+          "如果某个形参在声明或定义处给了默认值，调用时没有对应实参就自动用这个值；给了实参就用调用者给的。"
+        ],
+        "statement": [
+          "默认参数给函数参数一个“不传时采用”的值。例 `float area(float r=6.5);`：`area()` 等价于 `area(6.5)`，而 `area(7.5)` 用实参覆盖默认值。"
+        ],
+        "code": [
+          "float area(float r = 6.5);\n\narea();       // 用默认值，等价 area(6.5)\narea(7.5);    // 用实参 7.5\n\nfloat volume(float h, float r = 12.5);\nvolume(45.6);          // r 默认 12.5\nvolume(34.2, 10.4);    // 两个实参都给出"
+        ],
+        "conditions": [
+          "有多个默认时，实参从左向右依次绑定；被跳过的只能是从某个位置起的尾部参数。",
+          "默认值写在函数声明（调用前可见）或定义上；若声明与定义分开，通常只在一处写，避免重复指定。"
+        ],
+        "conclusion": [
+          "默认参数减少的是调用处的重复代码，不是让函数支持“命名参数”。"
+        ],
+        "pitfalls": [
+          "不能写 `volume(h=45.6, r=10.4)` 当成按名传参，C++ 不支持这种调用。",
+          "声明和定义都在不同位置给同一个参数写默认值，容易直接编译报错。"
+        ],
+        "source": "课件·第3章 P77–P80"
+      },
+      {
+        "id": "default-rules",
+        "type": "property",
+        "label": "3.8.2 默认尾部",
+        "title": "默认参数只能放在参数表右端",
+        "gist": [
+          "实参从左到右对应形参；如果某个有默认值的参数后面还有没默认值的参数，调用时可以跳过前面的却不能不传后面的，因此默认参数必须从某一处开始连续排到最右。"
+        ],
+        "statement": [
+          "合法的形参默认布局是 `f(int a, int b = 1, int c = 2)` 或整组都无默认。参数表中的默认值从右向左连续出现；不能写成 `f(int a = 1, int b)`。"
+        ],
+        "code": [
+          "void f(int a, int b = 1, int c = 2);  // 合法\nvoid g(int a = 1, int b);               // 不合法\n\nf(10);        // b=1, c=2\nf(10, 20);    // c=2\nf(10, 20, 30);"
+        ],
+        "conditions": [
+          "省略实参只能从右边开始省略，不能留下中间空缺。",
+          "如果真要“只给 a 和 c”，只能重新排参数顺序、用重载或传一个新结构。"
+        ],
+        "conclusion": [
+          "把最常变的参数放左边，最常用默认值的参数放右边。"
+        ],
+        "pitfalls": [
+          "把默认参数写在左端、必填参数写在右端，会直接违反语法。"
+        ],
+        "source": "课件·第3章 P80–P82"
+      },
+      {
+        "id": "default-overload-clash",
+        "type": "pitfall",
+        "label": "3.8.2 二义性",
+        "title": "默认参数 + 重载：空调用可能不知道该进哪个门",
+        "gist": [
+          "如果 `f(int a, int b = 0)` 与 `f(int a)` 同时存在，调用 `f(1)` 可能同时可行且没有更优者，编译器就报重载歧义。"
+        ],
+        "statement": [
+          "默认值会改变一个调用所需的实参个数，于是可能让多个重载版本同时成为可行候选。若编译器无法选出一个最好的，调用就是二义的。"
+        ],
+        "code": [
+          "void f(int a, int b = 0);\nvoid f(int a);\n\nf(1);   // 两个候选都可行：是省略 b 的版本一，还是版本二？"
+        ],
+        "conditions": [
+          "不是所有重载冲突都会在定义时报错；有时在某个具体调用处才显露。"
+        ],
+        "conclusion": [
+          "同一组函数上不要随意同时叠加默认参数和同名前缀重载。"
+        ],
+        "pitfalls": [
+          "只看函数声明各自合法，不代表放到一起调用就唯一。"
+        ],
+        "source": "课件·第3章 P79、P81–P82"
+      },
+      {
+        "id": "inline",
+        "type": "definition",
+        "label": "3.8.3 内联",
+        "title": "内联函数：用函数体替换调用点的建议",
+        "gist": [
+          "在函数定义（或声明）前写 `inline`，是请编译器尽量在调用处把函数体展开，以减少调用开销、用代码空间换执行时间。"
+        ],
+        "statement": [
+          "内联函数是编译器组织调用的优化提示，不是运行时再从调用点“反复嵌套一个调用”。编译器在调用处将函数体嵌入后消除这层函数调用的跳转和现场开销。"
+        ],
+        "code": [
+          "inline int max(int a, int b) {\n    return (a >= b ? a : b);\n}"
+        ],
+        "conditions": [
+          "适合代码小、被频繁调用的函数；是否真的内联由编译器决定，它有权忽略。",
+          "`inline` 应让每个使用该函数体的翻译单元都看得到一致定义；通常把内联函数放头文件里。"
+        ],
+        "conclusion": [
+          "内联与“是否普通函数”无关，它只是优化请求；语义上仍然应当像普通函数一样可调试、可被取地址。"
+        ],
+        "pitfalls": [
+          "声明为 `inline` 只是建议，不代表一定展开；也不是宏那样的文本替换。",
+          "在更大项目里，随意在调用处展开会增大目标代码体积。"
+        ],
+        "source": "课件·第3章 P83–P85"
+      },
+      {
+        "id": "inline-limits",
+        "type": "property",
+        "label": "3.8.3 内联取舍",
+        "title": "哪些函数适合请求内联",
+        "gist": [
+          "小而常被调用的函数常适合；带循环、递归、复杂分支的函数通常不该被内联，空间膨胀可能抵销调用节省。"
+        ],
+        "statement": [
+          "内联并没有让函数定义从语义上“变没”，只是可能把函数体复制到每个调用点。若函数体很大或被很多处调用，生成的机器代码会显著变多。"
+        ],
+        "conclusion": [
+          "内联核心是空间换时间的权衡，不是所有函数加 `inline` 都更快。"
+        ],
+        "pitfalls": [
+          "递归函数如果无限展开不可能生成有限代码，因此通常不会被内联。",
+          "通过函数指针调用或需要取函数地址的某些场景，编译器也常保留真实函数实体。"
+        ],
+        "source": "课件·第3章 P84–P85；补充：一般工程实践"
+      },
+      {
+        "id": "object-macro",
+        "type": "definition",
+        "label": "3.10.1 无参宏",
+        "title": "`#define`：预处理阶段的文本替换",
+        "gist": [
+          "`#define PI 3.1415926` 让预处理器把后面的 `PI` 直接换成字面文本；没有变量空间、没有类型检查。"
+        ],
+        "statement": [
+          "无参数宏是最简单的宏：预处理时把某个标识符替换为一段记号。例 `#define PI 3.1415926`，后续代码里的 `PI` 在编译前就变成了那个常量文本。"
+        ],
+        "code": [
+          "#define PI 3.1415926\n\ndouble area(double r) {\n    return PI * r * r;\n}"
+        ],
+        "conditions": [
+          "宏展开发生在真正编译之前，属于预处理器文本处理。",
+          "宏没有函数调用开销，但也没有类型、作用域和调试符号等普通函数的保护。"
+        ],
+        "conclusion": [
+          "常量表达式优先用 `const`/`constexpr`；宏只适合确实需要预处理文本替换的场合。"
+        ],
+        "pitfalls": [
+          "`PI = 3;` 会被替换成 `3.1415926 = 3;`，显然不是赋值。",
+          "在表达式里写 `1 / PI` 这类语句时，宏替换不带括号可能引出优先级问题。"
+        ],
+        "source": "课件·第3章 P86–P88"
+      },
+      {
+        "id": "function-macro",
+        "type": "definition",
+        "label": "3.10.1 有参宏",
+        "title": "带参宏：看起来像函数，其实还是文本替换",
+        "gist": [
+          "`#define S(a,b) ((a)*(b)/2)` 使用形参名字做文本替换；每次出现都要把参数表达式带括号，否则优先级会翻车。"
+        ],
+        "statement": [
+          "带参数的宏在预处理时用实参的记号替换宏体中的形参。它不像函数那样计算参数并把值压栈，而是机械替换文本。"
+        ],
+        "code": [
+          "#define S(a, b) ((a) * (b) / 2)\n\ndouble tri = S(3 + 5, 4 + 2);   // 展开为 ((3+5)*(4+2)/2)"
+        ],
+        "conditions": [
+          "形参每次都最好用括号包住；整个宏体也要用括号包住，防止它嵌进别的运算符优先级里。",
+          "如果实参有自增/自减等副作用，宏可能把同一个实参文本替换多次，导致它被多次求值。"
+        ],
+        "conclusion": [
+          "带参宏不是函数；它没有类型检查，也没有传值，只解决预处理期替换。"
+        ],
+        "pitfalls": [
+          "`#define S(a,b) a*b/2` 写 `S(3+5,4+2)` 会按优先级变成错误结果。",
+          "`S(x++, 2)` 可能让 `x++` 被求值两次。"
+        ],
+        "source": "课件·第3章 P89–P91"
+      },
+      {
+        "id": "macro-precedence",
+        "type": "pitfall",
+        "label": "3.10.1 宏陷阱",
+        "title": "宏不遵守“先算参数再代入”",
+        "gist": [
+          "宏展开是直接替换表达式文本，不先把实参算成一个值；即使某一组数碰巧结果相同，也必须按展开后的优先级重新计算。"
+        ],
+        "statement": [
+          "错误写法 `#define S(a,b) a*b/2`：对 `S(3+5, 4+1)`，宏体变成 `3+5*4+1/2`，先算乘除再加，得到 23；带齐括号的意图是 `((3+5)*(4+1)/2)`，得到 20。"
+        ],
+        "conclusion": [
+          "看宏题第一步永远不是代入求值，而是先把它展开成纯文本再按 C++ 运算顺序算。"
+        ],
+        "derivation": [
+          "原宏体无括号：3 + (5*4) + (1/2) = 23（整数除法 1/2 得 0）。",
+          "正确整体加括号：((3+5)*(4+1)/2) = (8*5)/2 = 20。",
+          "课件原例的两个实参是 3+5 与 4+2：错误展开恰为 24，正确展开也为 24；这是数值巧合，不是优先级安全的证据。"
+        ],
+        "pitfalls": [
+          "只给形参加括号、不给整体加括号，仍可能在外部与加减乘除混用。",
+          "宏参数含 `i++` 等副作用时，替换几次就求值几次。"
+        ],
+        "notes": [
+          "此处以“展开后按优先级识别”为记忆重点，不背一个偶然相等的例子。"
+        ],
+        "source": "课件·第3章 P90–P91；补充：副作用示例"
+      },
+      {
+        "id": "include",
+        "type": "method",
+        "label": "3.10.2 文件包含",
+        "title": "`#include`：把另一份文本带进编译",
+        "gist": [
+          "`#include \"文件\"` 常先在当前目录找；`#include <文件>` 常直接搜系统头文件目录。差别是指定搜索来源与顺序，不是“语句”和“非语句”。"
+        ],
+        "statement": [
+          "`#include` 是预处理指令，它把所包含文件的内容在预处理阶段带入当前翻译单元。尖括号用于系统头文件查找路径；双引号先查当前项目/用户目录，再查系统目录。"
+        ],
+        "code": [
+          "#include <iostream>\n#include <cstring>\n#include \"my_functions.h\"\n\nint main() {\n    string s = \"SouthEast\";\n    cout << s.length() << endl;\n    return 0;\n}"
+        ],
+        "conditions": [
+          "`#include` 不是链接一个库；它只是文本包含。",
+          "系统头文件也可以用双引号，但尖括号更直接表达“系统头”的意图；自定义头一般用双引号。"
+        ],
+        "conclusion": [
+          "头文件里主要放声明；实现放源文件，除非有意做内联/模板定义。"
+        ],
+        "pitfalls": [
+          "把 `#include` 漏掉却用 `cin`/`cout`/`strlen`，会因名字未声明而编译失败。"
+        ],
+        "source": "课件·第3章 P92–P95"
+      },
+      {
+        "id": "conditional-compilation",
+        "type": "method",
+        "label": "3.10.3 条件编译",
+        "title": "条件编译：只把需要的代码交给编译器",
+        "gist": [
+          "`#ifdef`、`#if` 等让预处理器按条件保留或剔掉一段文本；常用于兼容不同平台、开关调试或防止头文件被重复包含。"
+        ],
+        "statement": [
+          "条件编译的基本形式：`#ifdef 标识符` 后有定义则选择第一段，否则选 `#else` 后的段，最后用 `#endif` 结束。`#if 表达式` 则当表达式为非零时选择第一段。"
+        ],
+        "code": [
+          "#define DEBUG 1\n\n#ifdef DEBUG\n    cout << \"debug on\" << endl;\n#else\n    cout << \"debug off\" << endl;\n#endif"
+        ],
+        "conditions": [
+          "条件编译在编译之前由预处理器处理，不满足的代码不参与后续编译。",
+          "`#if` 后的表达式按整数常量条件处理；`#ifdef` 只问这个宏名字有没有定义。",
+          "适用于平台差异、调试/发布构建和头文件保护等场景。"
+        ],
+        "conclusion": [
+          "它与运行时 `if` 不同：条件编译可以整段去掉，不生成对应代码，也不会在运行时比较。"
+        ],
+        "pitfalls": [
+          "`#endif` 漏写、`#if` 与 `#elif/#else` 嵌套不配对会导致预处理错误。"
+        ],
+        "source": "课件·第3章 P95–P98"
+      },
+      {
+        "id": "debug-switch",
+        "type": "example",
+        "label": "3.10.3 调试开关",
+        "title": "一个 `#define` 打开或关掉调试输出",
+        "gist": [
+          "先写 `#define RUN` 或把它注释掉，再用 `#ifdef RUN` 包住调试输出；预处理阶段就决定这些 `cout` 是否进入最终程序。"
+        ],
+        "statement": [
+          "课件示例先用 `#ifdef RUN` 包住一条打印 `x、y、z` 的诊断语句，并在前面 `#define RUN`；当 `RUN` 被定义时诊断语句进入编译，注释掉定义后那段输出就不生成。"
+        ],
+        "code": [
+          "#define RUN          // 注释掉这一行就关闭调试代码块\n\nint main() {\n    int x = 1, y = 2, z = 3;\n#ifdef RUN\n    cout << x << \" \" << y << \" \" << z << endl;\n#endif\n    cout << x * y * z << endl;\n    return 0;\n}"
+        ],
+        "conditions": [
+          "`#define RUN` 是“定义了就算”，不必给值；`#ifdef` 只检查定义存在性。",
+          "若改用 `#if RUN`，则要看 RUN 展开后的值是否非零。"
+        ],
+        "conclusion": [
+          "调试开关是预处理期开关，不是运行到那里才判断的普通条件。"
+        ],
+        "pitfalls": [
+          "把调试输出留在正式构建里可能影响输出与性能；用宏开关要确保最终构建关掉。"
+        ],
+        "source": "课件·第3章 P97–P98"
+      }
+    ]
+  },
+  {
+    "number": "4",
+    "title": "引用",
+    "lead": "",
+    "map": [],
+    "kicker": "REFERENCES · 同一对象的另一个名字",
+    "summary": "这一段只讲类与对象章的 4.4.1：引用。核心只有一句话——引用是已有对象的别名。由此推出三个必考点：必须初始化、不能改绑、可以作形参回写实参。",
+    "exam": "“改的是谁”“能不能改绑”“返回的是值还是别名”是三类高频判断。",
+    "color": "#4f6bb3",
+    "objectives": [
+      "能解释为什么引用不另开一个对象，且从初始化起只认原对象。",
+      "能用引用形参解释 `swap` 为什么成功，而值传递版本为什么失败。",
+      "分清普通返回与返回引用的拷贝/别名差别，知道不能返回局部自动变量的引用。"
+    ],
+    "entries": [
+      {
+        "id": "reference-alias",
+        "type": "definition",
+        "label": "4.1 定义",
+        "title": "引用：给已有对象起一个别名",
+        "gist": [
+          "`int &b = a;` 后，`b` 与 `a` 指向同一个存储单元；它们是同一个对象的两个名字。"
+        ],
+        "statement": [
+          "引用（reference）为已经存在的变量另起一个名字。声明形式是 `类型 & 引用名 = 原对象;`。引用本身不是一份新的目标对象；对引用的读写就是对被绑定对象的读写。"
+        ],
+        "code": [
+          "int a = 10;\nint &b = a;      // b 是 a 的别名\n\ncout << &a << \" \" << &b << endl;  // 通常两个地址相同"
+        ],
+        "conditions": [
+          "声明引用时必须在同一句里绑定一个已经存在的对象。",
+          "一旦绑定，引用与它的初始对象保持同一个身份。"
+        ],
+        "conclusion": [
+          "引用不是“指向一个地址的指针变量”，而是原对象的另一个名字；概念上不新增目标对象。"
+        ],
+        "pitfalls": [
+          "`int &b;` 单独声明后不给初始对象是错的。",
+          "不要把引用当成复制一份值：`int &b=a;` 后改 `b` 会改到 `a`。"
+        ],
+        "source": "课件·第4章 4.4.1 P2"
+      },
+      {
+        "id": "reference-binding",
+        "type": "property",
+        "label": "4.1 初始化",
+        "title": "引用必须初始化，且之后不能改绑",
+        "gist": [
+          "引用从一开始就绑死原对象，之后写 `b = x` 只是把 `x` 的值赋给 `b` 所代表的原对象，不是把 `b` 改成 `x` 的别名。"
+        ],
+        "statement": [
+          "普通引用在声明时必须同时初始化。它建立的是永久绑定：之后出现在赋值号左边的 `b = ...` 修改的是原对象的值，不是让名字 `b` 转而指向另一个新对象。"
+        ],
+        "code": [
+          "int a1 = 10, a2 = 20;\nint &b = a1;      // b 绑定 a1\nb = a2;           // 把 20 赋给 a1，不是把 b 改绑到 a2"
+        ],
+        "conditions": [
+          "引用必须绑定到类型匹配且可绑定的对象；不能直接绑到一个临时数值上。",
+          "不存在“空引用”：引用不能先声明、之后再决定指谁。"
+        ],
+        "conclusion": [
+          "指针可以改指向、可以为空；普通引用一旦出生就只认一个原对象。"
+        ],
+        "pitfalls": [
+          "再写 `int &b = a2;` 不是改绑，而是在同一作用域重复声明同一个名字，编译错误。",
+          "`int &p; p=5;` 不是引用赋值，而是没有初始化，不能合法声明。"
+        ],
+        "source": "课件·第4章 4.4.1 P3"
+      },
+      {
+        "id": "reference-alias-demo",
+        "type": "example",
+        "label": "4.1 别名轨迹",
+        "title": "通过 `a` 改，`b` 看得见；通过 `b` 改，`a` 也变",
+        "gist": [
+          "`a=10`、`b` 绑定 `a`；执行 `a=a*a` 后两者都是 100；再执行 `b=b/5` 后两者都是 20。"
+        ],
+        "statement": [
+          "这道例题用来确认：无论从原名字还是别名路径改，目标存储单元都是同一个。"
+        ],
+        "code": [
+          "int a = 10;\nint &b = a;\n\na = a * a;\ncout << a << \" \" << b << endl;   // 100 100\n\nb = b / 5;\ncout << b << \" \" << a << endl;   // 20 20"
+        ],
+        "conclusion": [
+          "两个名字一条存储路径：改任意一个，从另一个读到的值都同步变。"
+        ],
+        "derivation": [
+          "初始 a=10，b 是 a 的别名。",
+          "a*a=100 赋给 a，b 立即读到的也是 100。",
+          "b/5=20 赋给 b，也就是把 20 写回 a；所以两者都是 20。"
+        ],
+        "source": "课件·第4章 4.4.1 P4"
+      },
+      {
+        "id": "reference-parameter",
+        "type": "method",
+        "label": "4.2 引用形参",
+        "title": "引用形参：让函数直接操作调用者的对象",
+        "gist": [
+          "形参写成 `int &a, int &b`，进入函数时 `a`、`b` 就是调用处 `i`、`j` 的别名；函数里的修改会直接回写。"
+        ],
+        "statement": [
+          "值传递只能把副本给函数，不能让普通形参回写实参。把形参改成引用类型，形参就成为实际对象的别名，调用 `swap(i,j)` 时能让交换结果落到 `i,j` 上。"
+        ],
+        "code": [
+          "void swap(int &a, int &b) {\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int i = 3, j = 5;\n    swap(i, j);\n    cout << i << \" \" << j << endl;   // 5 3\n    return 0;\n}"
+        ],
+        "conditions": [
+          "实参必须是可修改的左值对象，如变量 `i,j`；不能把字面量 `swap(3,5)` 传到普通非 const 引用形参。",
+          "引用形参在调用时无需显式写 `&`，实参写法看起来和值传递一样。"
+        ],
+        "conclusion": [
+          "引用形参给函数“改原对象”的能力，同时保留自然的调用语法。"
+        ],
+        "pitfalls": [
+          "若把形参写回普通 `int a, int b`，交换的只是两份副本，main 的 i、j 不变。",
+          "调用时写 `swap(&i,&j)` 与形参 `int&` 类型不匹配；那是指针版本的写法。"
+        ],
+        "source": "课件·第4章 4.4.1 P5–P7"
+      },
+      {
+        "id": "return-reference",
+        "type": "method",
+        "label": "4.3 返回引用",
+        "title": "普通返回交值，引用返回交别名",
+        "gist": [
+          "`double fsqr1(...)` 返回 `temp` 的副本；`double& fsqr2(...)` 返回 `temp` 本身的引用别名。两者打印结果可相同，但送回调用处的东西性质不同。"
+        ],
+        "statement": [
+          "普通函数返回时，值被复制出来给调用处，原局部对象可以正常销毁。返回引用则交回被引对象本身：调用处拿到的是它的别名，读写通过引用直接作用到该对象。"
+        ],
+        "code": [
+          "double temp;\n\ndouble fsqr1(double a) {\n    temp = a * a;\n    return temp;      // 返回值副本\n}\n\ndouble& fsqr2(double a) {\n    temp = a * a;\n    return temp;      // 返回全局对象 temp 的引用\n}\n\nint main() {\n    double x = fsqr1(5.5);\n    double y = fsqr2(5.5);\n    cout << x << \" \" << y << endl;   // 30.25 30.25\n    return 0;\n}"
+        ],
+        "conditions": [
+          "返回引用的函数，其返回类型写 `类型 &`，例如 `double& fsqr2(double a)`。",
+          "被引对象在函数返回后必须仍然存活；课件才把 `temp` 放在函数外作为全局变量。"
+        ],
+        "conclusion": [
+          "返回值的 `double` 可以复制一份；返回引用的 `double&` 让你直接接触活着的原对象。"
+        ],
+        "pitfalls": [
+          "不要因为打印结果一样就认为两者机制一样；区别会在后续作为左值或修改别名时暴露。",
+          "不能为了省事让引用函数返回局部自动变量；函数一返回该对象就被销毁。"
+        ],
+        "source": "课件·第4章 4.4.1 P8–P9"
+      },
+      {
+        "id": "dangling-reference",
+        "type": "pitfall",
+        "label": "4.3 悬空引用",
+        "title": "不要返回局部变量的引用",
+        "gist": [
+          "局部自动对象随函数栈帧一起销毁；返回它的引用，调用处得到的别名指向已经结束生命的对象，再访问就是未定义行为。"
+        ],
+        "statement": [
+          "课件特意用全局 `temp` 来返回引用，因为全局对象在函数返回后仍存活。若改成函数内的普通局部 `double temp;` 再返回，它会在返回时销毁，返回的引用就悬空。"
+        ],
+        "code": [
+          "// 错误示例：函数返回后局部变量已销毁\ndouble& badSquare(double a) {\n    double temp = a * a;\n    return temp;          // 悬空引用：不要这样写\n}\n\ndouble goodSquare(double a) {\n    return a * a;         // 普通返回值，安全\n}"
+        ],
+        "conditions": [
+          "安全选择之一是像普通函数一样按值返回，让调用者得到独立副本。",
+          "返回引用必须保证所指对象在调用者使用时仍活着、且与本次调用有明确所有权关系。"
+        ],
+        "conclusion": [
+          "返回引用是“把对象本身借出去”，不是“自动延长局部变量的寿命”。"
+        ],
+        "pitfalls": [
+          "悬空引用常常在简单打印时好像还能跑，但这是未定义行为，不是保证；不能据此说代码正确。",
+          "返回堆上 `new` 出的引用/指针虽然对象活着，但还要清楚谁负责 `delete`，否则会泄漏。"
+        ],
+        "notes": [
+          "此条是课件采用全局 temp 的直接原因，也是 C++ 标准中的通用生存期规则。"
+        ],
+        "source": "课件·第4章 4.4.1 P8–P9；补充：局部对象生存期"
+      },
+      {
+        "id": "reference-vs-pointer",
+        "type": "note",
+        "label": "4.4 小结",
+        "title": "引用与指针：都能改原对象，但约束不同",
+        "gist": [
+          "引用像一旦绑定就不可改的别名，不能为空；指针是能保存地址、可改指向、可为空的独立对象。选哪种写法取决于你需要的灵活性。"
+        ],
+        "statement": [
+          "课件指出引用主要用于扩展函数参数的数据传递；后续数组与指针章也会用 `swap`。两者都能让函数改到调用者的对象，但语义不同：引用是别名，指针存地址。"
+        ],
+        "code": [
+          "void refSwap(int &a, int &b) { int t=a; a=b; b=t; }\n\nvoid ptrSwap(int *a, int *b) { int t=*a; *a=*b; *b=t; }\n\nint x=3, y=5;\nrefSwap(x, y);     // 直接传变量\nptrSwap(&x, &y);   // 传变量地址"
+        ],
+        "conditions": [
+          "普通引用必须初始化、不能改绑，不能是空引用；实现中是否占用空间不是语义上的必考点。",
+          "指针可以先不指向具体对象（置空）、之后改指向；可做指针运算，也有空指针与悬空指针风险。",
+          "函数希望“一定能改到对象”时常用引用；需要改指向本身、表达可为空、或做数组遍历时常用指针。"
+        ],
+        "conclusion": [
+          "引用强调身份不可变，指针强调地址可变；这决定了空值、改绑与传参方式。"
+        ],
+        "pitfalls": [
+          "把指针的 `*p` 解引用与引用声明的 `&b` 混在一起记，容易在 `swap(&x,&y)`/`swap(x,y)` 的匹配上出错。"
+        ],
+        "source": "课件·第4章 4.4.1 P1–P7；补充：引用与指针的通用区别"
+      }
+    ]
+  },
+  {
+    "number": "5",
+    "title": "数组与指针",
+    "lead": "",
+    "map": [],
+    "kicker": "ARRAYS & POINTERS · 连续内存与地址",
+    "summary": "数组把同类型对象连续排开，指针保存对象的地址。二维数组、数组作参数、指针运算和字符数组的许多“反直觉”，都来自两条线：元素的类型决定指针步长，数组名在表达式中通常退化成首元素指针。",
+    "exam": "先算“下标—地址—指针类型”，再谈值；字符串题先找 `\\0`，传参题先看数组退化成什么指针。",
+    "color": "#3d8a78",
+    "objectives": [
+      "会数二维数组的存储顺序、初值补零、传参时每一维的写法。",
+      "分清数组名、元素指针、行指针、指针数组，以及 `*p++`、`(*p)++`。",
+      "能区分 C 风格字符串与 `std::string`，正确使用 `strlen/strcpy/strcat/strcmp` 并知道边界。"
+    ],
+    "entries": [
+      {
+        "id": "array-basics",
+        "type": "definition",
+        "label": "5.1 定义",
+        "title": "数组：同类型、连续排放、长度固定",
+        "gist": [
+          "数组把若干个同类型对象排在一块连续内存中，每个元素占相同字节数；数组长度在定义时确定，不能运行时随意伸缩。"
+        ],
+        "statement": [
+          "数组是一组有顺序的同类型对象。`int a[10];` 表示 10 个连续的 `int`，通过从 0 开始的下标 `a[0]` 到 `a[9]` 访问，每个元素是左值对象。"
+        ],
+        "code": [
+          "int i_a[10];             // 10 个 int\ndouble d_a[34];          // 34 个 double\n\ni_a[0] = 1;\ni_a[9] = 10;             // 下标范围 0..9"
+        ],
+        "conditions": [
+          "数组中的元素类型相同，大小相同；内存中连续排列。",
+          "数组大小必须在定义时确定为可用的常量，程序运行中不能扩大或缩小。",
+          "下标从 0 开始，合法上界是长度减 1。"
+        ],
+        "conclusion": [
+          "连续 + 同类型，使 `a[i]` 能通过首地址加偏移迅速定位。"
+        ],
+        "pitfalls": [
+          "`a[10]` 不是第 10 个元素，而是越界的第 11 个位置。",
+          "长度不能等到运行时读一个普通变量来决定（那是变长数组，不属于标准 C++）。"
+        ],
+        "source": "课件·第5章 P2–P3"
+      },
+      {
+        "id": "array-const-size",
+        "type": "property",
+        "label": "5.1 长度",
+        "title": "数组长度必须是编译期常量表达式",
+        "gist": [
+          "`int a[10]` 可以，`const int n=34; double d[n];` 也可以；普通运行时变量 `int n; cin>>n; int b[n];` 不属标准 C++ 的定长数组。"
+        ],
+        "statement": [
+          "定义数组的长度必须是编译期可确定的整型常量表达式。`10` 这种字面量可以；`const int n = 34;` 在 C++ 中可作常量表达式（`constexpr` 更明确）。只声明 `int n;` 再到运行时输入值，就不是标准可用的数组长度。"
+        ],
+        "code": [
+          "int a[10];                 // 长度 10，编译期已知\nconst int n = 34;\ndouble d[n];               // C++ 中 const 整型常量表达式可用\n\nint m;\ncin >> m;\nint bad[m];                // 不是标准 C++ 定长数组"
+        ],
+        "conditions": [
+          "数组占用的总空间在定义时就确定，以便在栈或全局数据区为它留出连续空间。",
+          "`const int n = 34;` 必须有编译期已知的初始值；仅 `const int n;` 不够。",
+          "课件 P3 的错误代码还出现同一作用域重复命名等问题，不要把它当成合法简写。"
+        ],
+        "conclusion": [
+          "长度要编译期常量；要运行期动态长度，应学习动态分配或使用标准容器。"
+        ],
+        "pitfalls": [
+          "GCC 等扩展可能支持变长数组，但不代表它是可移植的标准 C++。",
+          "`const int n; cin>>n;` 之后再定长也不是常量表达式。"
+        ],
+        "source": "课件·第5章 P3"
+      },
+      {
+        "id": "array-initialize",
+        "type": "method",
+        "label": "5.1 初始化",
+        "title": "一维数组初始化的三种常用写法",
+        "gist": [
+          "`a[4]={1,1,2,4}` 全给初值；`b[4]={1,2}` 缺的尾部自动补 0；`c[]={1,...,8}` 由初值个数自动推导长度。"
+        ],
+        "statement": [
+          "花括号初始化列表按顺序给数组元素赋初值。若给出长度且初值不够，剩余元素自动初始化为 0；若省略长度，则长度由初值个数决定。"
+        ],
+        "code": [
+          "int a[4] = {1, 1, 2, 4};       // 4 个都有初值\nint b[4] = {1, 2};             // 前两项 1、2，后两项自动 0\nint c[]  = {1, 2, 3, 4, 5, 6, 7, 8};  // 自动长度 8"
+        ],
+        "conditions": [
+          "长度与初值列表不能矛盾：初值个数不能多于可容纳的元素数。",
+          "这种 `={...}` 初始化只能出现在数组定义时；定义后不能写 `a = {1,2,3,4};` 给整个数组重新赋值。"
+        ],
+        "conclusion": [
+          "数组初始化列表按位置对应，尾部自动补零，省略长度的版本按初值个数定长。"
+        ],
+        "pitfalls": [
+          "定义之后再逐个赋值，或者在运行时用 `{}` 整体赋给裸数组，都不合法。",
+          "不是所有未写出的元素都是随机值：用初始化列表时没写到的元素会补 0；完全没初始化且无列表则是另一回事。"
+        ],
+        "source": "课件·第5章 P4"
+      },
+      {
+        "id": "array-init-pitfall",
+        "type": "pitfall",
+        "label": "5.1 初值错误",
+        "title": "初值个数不能超过长度，空列表要留意标准版本",
+        "gist": [
+          "`int a[4]={1,2,3,4,5}` 初值多于长度，错误；课件还把 `int array[5]={}` 当错例，但现代 C++11 起空花括号是合法的全零初始化。"
+        ],
+        "statement": [
+          "初始化列表的元素个数不能超过数组长度，否则编译器无法把多余的初值塞入。没写出的尾部元素按规则补 0；不存在给初值列表“补多几个位置”来并存。"
+        ],
+        "code": [
+          "int tooMany[4] = {1, 2, 3, 4, 5};   // 错误：初值多于长度\nint padded[4]  = {1};                // 合法：1, 0, 0, 0\n\nint zeroed[5] = {};   // 现代 C++11 起合法，五个元素全为 0"
+        ],
+        "conditions": [
+          "考试若按课件年代/口径问“空花括号是否错误”，按老师课堂约定；真实现代 C++ 编写时可依赖 C++11 后的零初始化。",
+          "如果只想要全零，`int zeroed[5] = {};` 或 `{0}` 都可用。"
+        ],
+        "conclusion": [
+          "初值列表是位置绑定，不是自由长短的字符串；容量限制必须先满足。"
+        ],
+        "pitfalls": [
+          "不要把老课件的“空列表错误”死记成所有 C++ 版本都非法，也不要用不确定写法应付考试。"
+        ],
+        "notes": [
+          "本条的版本差异属于标准演进；考试口径以任课课件为准，这里明确标出以免误导。"
+        ],
+        "source": "课件·第5章 P5；补充：C++11 起的零初始化规则"
+      },
+      {
+        "id": "array-contiguous",
+        "type": "property",
+        "label": "5.1 连续存储",
+        "title": "用 `sizeof` 算元素个数，靠的是所有元素等大",
+        "gist": [
+          "`sizeof(数组名)` 是整个数组占的字节数，`sizeof(一个元素)` 是单个元素的字节数；两者相除就是元素个数。"
+        ],
+        "statement": [
+          "数组元素同类型，所以每个元素大小一致。`sizeof(a)` 得到整个数组占用的字节数；`sizeof(a[0])` 得到首元素大小。两者相除即可得到元素个数。"
+        ],
+        "code": [
+          "int a[10];\ncout << sizeof(a) << endl;          // 整个数组字节数\ncout << sizeof(a[0]) << endl;       // 单个 int 字节数\ncout << sizeof(a) / sizeof(a[0]) << endl;  // 10"
+        ],
+        "conditions": [
+          "这里 `a` 还代表整个数组对象（例如在定义它的作用域里直接用于 `sizeof`）；传进函数后形参 `a` 常已是指针，不能再这样算原数组长度。",
+          "`sizeof` 的结果类型是 `size_t`，本质是编译期确定的对象大小。"
+        ],
+        "conclusion": [
+          "求数组长度优先用 `sizeof(a)/sizeof(a[0])` 或 `std::size(a)`；但只在数组类型尚未退化的地方有效。"
+        ],
+        "pitfalls": [
+          "对指针写 `sizeof(p)/sizeof(*p)` 通常只得到“指针大小/元素大小”，不是数组长度。"
+        ],
+        "source": "课件·第5章 P6–P7、P10–P13"
+      },
+      {
+        "id": "array-traversal",
+        "type": "method",
+        "label": "5.1 遍历",
+        "title": "打擂法找最大值和最小值",
+        "gist": [
+          "先把 `arr[0]` 当临时冠军 `high`、`low`，再从 `i=1` 扫到末尾；遇到更大就更新最大值，更小就更新最小值。"
+        ],
+        "statement": [
+          "在无序数组找最值，不必先排序。以第一个元素作为当前最大、最小的基准，扫描其余元素逐一比较并更新即可。"
+        ],
+        "code": [
+          "const int SIZE = 15;\nint arr[SIZE];\n// ... 填入数据 ...\n\nint high = arr[0], low = arr[0];\nfor (int i = 1; i < SIZE; i++) {\n    if (arr[i] > high) high = arr[i];\n    if (arr[i] < low)  low = arr[i];\n}\ncout << \"max=\" << high << \", min=\" << low << endl;"
+        ],
+        "conditions": [
+          "数组至少有一个元素；空数组不能拿 `arr[0]` 初始化。",
+          "从下标 1 开始比，下标不能写到 SIZE。"
+        ],
+        "conclusion": [
+          "一次遍历 O(n) 同时得到最大值和最小值。"
+        ],
+        "pitfalls": [
+          "把 `high`、`low` 初值设为 0，在全是负数或全为正数时可能得到错误答案。",
+          "用 `i <= SIZE` 会多访问一个不存在元素。"
+        ],
+        "source": "课件·第5章 P8–P9；补充：边界与 O(n)"
+      },
+      {
+        "id": "array-argument",
+        "type": "method",
+        "label": "5.1.2 数组作参数",
+        "title": "数组名作实参：实际传的是首元素地址",
+        "gist": [
+          "`void f(int arr[], int n)` 的形参可等价看作 `int *arr`；它接收首元素指针，函数内改 `arr[i]` 会改到调用者的原数组，但 `sizeof(arr)` 已不能求原长。"
+        ],
+        "statement": [
+          "数组不能按值整体复制进函数参数。数组名用在表达式中会退化为指向首元素的指针，所以函数收到的是地址副本；通过地址仍能修改实参数组的元素。由于长度信息没有装进这个指针，通常必须额外传 `n`。"
+        ],
+        "code": [
+          "void maxmin(int arr[], int n);          // 形参或写成 int *arr\n\nint main() {\n    const int SIZE = 15;\n    int a[SIZE];\n    // ...\n    maxmin(a, SIZE);                    // 传首元素地址与长度\n    return 0;\n}\n\nvoid maxmin(int arr[], int n) {\n    // 这里 arr 已是指针，sizeof(arr) 不是整个原数组大小\n}"
+        ],
+        "conditions": [
+          "形参写法 `int arr[]`、`int arr[10]`、`int *arr` 在函数参数位置并不表示复制整个数组；数组边界信息通常会被忽略。",
+          "函数内 `arr[i]` 等价于 `*(arr+i)`，直接访问调用者内存，因此可回写。",
+          "为了知道循环边界，通常把长度作为另一个参数传进去。"
+        ],
+        "conclusion": [
+          "数组参数 = 指针副本 + 另行约定的长度；改的是同一组元素，丢的是类型里的长度。"
+        ],
+        "pitfalls": [
+          "在函数里写 `sizeof(arr)/sizeof(arr[0])` 得到的不再是原数组长度。",
+          "调用写 `f(&a, SIZE)` 类型不符；应写 `f(a, SIZE)`（或显式 `&a[0]`）。"
+        ],
+        "source": "课件·第5章 P10–P13"
+      },
+      {
+        "id": "array-arg-direction",
+        "type": "property",
+        "label": "5.1.2 数据方向",
+        "title": "可写形参能改原数组，只读需求要加 `const`",
+        "gist": [
+          "数组名退化成指针后，函数能通过 `arr[i]` 改调用者的元素；若函数只读数组，可把形参写成 `const int arr[]`，让编译器帮你不小心写入的忙。"
+        ],
+        "statement": [
+          "数组实参传的是首地址，不是副本，所以函数里的写操作作用在调用者原数组上。这可以用来带回多个结果，也意味着要明确哪些函数不应改数据；`const` 就是只读承诺。"
+        ],
+        "code": [
+          "void printAll(const int arr[], int n) {\n    for (int i = 0; i < n; i++)\n        cout << arr[i] << \" \";\n}\n\nvoid setFirst(int arr[]) {\n    arr[0] = 99;       // 会改到调用者数组首元素\n}"
+        ],
+        "conditions": [
+          "普通数组形参本来是非 const 指针；为了只读而加 `const` 到指向的元素上。",
+          "两个函数共享同一段元素内存时，实际修改发生的顺序会影响结果，要读代码路径。"
+        ],
+        "conclusion": [
+          "数组实参是“借内存给函数”；应把是否允许修改写进函数签名。"
+        ],
+        "pitfalls": [
+          "对 `const int arr[]` 的形参写 `arr[0]=1` 会被编译器拒绝；这正是保护。",
+          "传原始数组给只读函数不会自动复制，函数仍只通过地址读原数组。"
+        ],
+        "source": "课件·第5章 P10–P13；补充：const 正确性"
+      },
+      {
+        "id": "2d-definition",
+        "type": "definition",
+        "label": "5.2 二维数组",
+        "title": "二维数组：一层“数组的数组”",
+        "gist": [
+          "`float a[3][4];` 表示 3 行、每行 4 个 `float`；`a[i][j]` 是第 i 行第 j 列的一个 `float` 左值。"
+        ],
+        "statement": [
+          "二维数组可以按表格理解：第一维是行数，第二维是每行元素数。`a[i][j]` 连续两次下标，先定位第 i 行，再取该行第 j 个对象。"
+        ],
+        "code": [
+          "float a[3][4];      // 3 行，每行 4 个 float，共 12 个 float\n\na[0][0] = 1.0f;\na[2][3] = 12.0f;"
+        ],
+        "conditions": [
+          "行列下标都从 0 开始：行合法范围 0..2，列合法范围 0..3。",
+          "每个元素是同类型左值，可读可写，也可参加算术运算。"
+        ],
+        "conclusion": [
+          "二维数组不是“指针的二维网格”，它本体是一整块连续对象。"
+        ],
+        "pitfalls": [
+          "写 `a[3][4]` 越界；合法最后一个是 `a[2][3]`。",
+          "不要把行数、列数加反：`float a[3][4]` 第一维 3，第二维 4。"
+        ],
+        "source": "课件·第5章 P14–P16"
+      },
+      {
+        "id": "2d-row-major",
+        "type": "property",
+        "label": "5.2 行优先",
+        "title": "二维数组按行优先连排",
+        "gist": [
+          "`double a[3][2]` 的内存顺序是 `a[0][0],a[0][1],a[1][0],a[1][1],a[2][0],a[2][1]`；先在同一行向右走，行尾再换下一行。"
+        ],
+        "statement": [
+          "C++ 的二维数组是连续的一块，先存放第一行的全部元素，再放第二行，依次类推，这叫行优先。每个元素占的字节数相同，所以总元素数是各行数之积。"
+        ],
+        "code": [
+          "double a[3][2] = {\n    {1, 2},\n    {3, 4},\n    {5, 6}\n};\n// 内存顺序：1, 2, 3, 4, 5, 6"
+        ],
+        "conditions": [
+          "对于一个 `R × C` 的 `T` 类型数组，元素总数是 R*C，总字节数常用 `sizeof(T)*R*C`。",
+          "`a`、`a[0]`、`&a[0][0]` 虽起始位置常相同，类型和一步跨过的范围不同。"
+        ],
+        "conclusion": [
+          "连续且行优先，是二维下标能用“基址 + 偏移”计算的根本。"
+        ],
+        "pitfalls": [
+          "不要按列优先去猜内存顺序，也不要以为 `a[0][3]` 是第二行开头；它若存在会越过第一行边界。"
+        ],
+        "notes": [
+          "遍历时“先行后列”通常更贴合内存顺序；但每行很短时差异不一定明显，优化课再细谈缓存。"
+        ],
+        "source": "课件·第5章 P17"
+      },
+      {
+        "id": "2d-initialize",
+        "type": "method",
+        "label": "5.2 初始化",
+        "title": "二维初始化的分组与省略第一维",
+        "gist": [
+          "可以把每行用一层花括号分组，也可以把所有初值拉平；`int a[][2]={...}` 能由初值自动确定行数，但列数（第二维）不能省。"
+        ],
+        "statement": [
+          "二维数组初始化可以写成按行分组的嵌套花括号，也可以写成单个顺序列表；两种都会按行填满。定义时省略第一维，编译器由初始化列表的元素数反推行数；第二维是每行长度，必须写明以便寻址。"
+        ],
+        "code": [
+          "int a[3][2] = {{1, 2}, {3, 4}, {5, 6}};\nint b[3][2] = {1, 2, 3, 4, 5, 6};       // 等价\n\nint c[][2] = {1, 2, 3, 4, 5, 6};         // 编译器推得 c 有 3 行\nint bad[3][] = {{1,2},{3,4},{5,6}};      // 错误：第二维不能省"
+        ],
+        "conditions": [
+          "能省略的是第一维（行数），因为可由初值总数/行长推出；每行固定多宽不能丢。",
+          "若行内初值不足，该行剩余元素补 0；若给出空行，也会形成全零的一行。"
+        ],
+        "conclusion": [
+          "初始化先定“一行多宽”，再按顺序填；长度不写时只能省最外层。"
+        ],
+        "pitfalls": [
+          "把 `a[][2]` 写成 `a[][]` 或 `a[3][]` 都不合法；少了列数就无法知道下一行从哪里开始。"
+        ],
+        "source": "课件·第5章 P18–P20"
+      },
+      {
+        "id": "2d-partial",
+        "type": "example",
+        "label": "5.2 部分初值",
+        "title": "只给每行前几个值，其余自动补 0",
+        "gist": [
+          "`int a[3][2] = {{1},{5},{9}};` 每行只写了首列，第二列都补 0，得到 `{{1,0},{5,0},{9,0}}`。"
+        ],
+        "statement": [
+          "初始化列表填不满某一行时，该行剩余元素自动补 0；完全空的行（如 `{}`）也可形成一整行 0。若总初值不足，后面的行也会整体补零。"
+        ],
+        "code": [
+          "int a[3][2] = {{1}, {5}, {9}};\n// 结果：{{1,0}, {5,0}, {9,0}}\n\nint b[3][3] = {{1}, {}, {9}};\n// 结果：{{1,0,0}, {0,0,0}, {9,0,0}}\n\nint c[3][2] = {{1}, {5,6}};\n// 第三行未给初值，整体补 0"
+        ],
+        "conditions": [
+          "“剩余补 0”发生在使用初始化列表时，不适用于所有未初始化的局部数组。"
+        ],
+        "conclusion": [
+          "看到嵌套部分初值，先画成行×列网格，再逐行填值补零。"
+        ],
+        "derivation": [
+          "按行扫描初始化列表。",
+          "一行给的初值不足其长度，剩余列补 0。",
+          "一对花括号可表示一行；给了空括号的行仍占一行，全为 0。"
+        ],
+        "pitfalls": [
+          "误把 `{}` 当成什么都没占，结果行数偏移错位；空括号在初始化列表里可以占一个全零行。"
+        ],
+        "source": "课件·第5章 P19–P20"
+      },
+      {
+        "id": "2d-transpose",
+        "type": "method",
+        "label": "5.2.2 转置",
+        "title": "二维数组转置：行列互换，原来的行变列",
+        "gist": [
+          "把 `a[i][j]` 赋给 `b[j][i]`；2×3 的 `a` 转成 3×2 的 `b`，内层循环一句 `y[j][i]=x[i][j]` 完成全部复制。"
+        ],
+        "statement": [
+          "矩阵转置就是把下标 `(i,j)` 映射到 `(j,i)`。若原数组是 `a[2][3]`，结果应是 `b[3][2]`。函数要声明清每行的列数，调用时把两个数组和各自维度约定清楚。"
+        ],
+        "code": [
+          "void transpose(int x[][3], int y[][2]) {\n    for (int i = 0; i < 2; i++)\n        for (int j = 0; j < 3; j++)\n            y[j][i] = x[i][j];\n}\n\nint main() {\n    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int b[3][2];\n    transpose(a, b);\n    // b = {{1,4}, {2,5}, {3,6}}\n    return 0;\n}"
+        ],
+        "conditions": [
+          "转置后行列数互换：2×3→3×2；下标顺序也要换成 `[j][i]`。",
+          "若原地转置方阵，只需交换上三角与下三角的对应元素；非方阵通常需要另一块空间。"
+        ],
+        "conclusion": [
+          "转置口诀：输出行列翻过来写，数据下标反着搬。"
+        ],
+        "pitfalls": [
+          "如果只把循环变量改名却没把赋值下标反过来，结果还是原矩阵。",
+          "把目标数组维度仍写成 `[2][3]`，会越界或装不下。"
+        ],
+        "source": "课件·第5章 P22–P25"
+      },
+      {
+        "id": "2d-param-shape",
+        "type": "property",
+        "label": "5.2.2 二维传参",
+        "title": "二维数组作形参：列数必须写，行数可省",
+        "gist": [
+          "`int x[][3]` 表示“指向含 3 个 int 的行的指针”；编译器靠列数 3 计算 `x[i]` 每跳多远，所以除第一维外都要明确写出。"
+        ],
+        "statement": [
+          "二维数组作参数时，通常的写法是 `int x[][3]` 或等价 `int (*x)[3]`：它接收指向第一行的指针。第一维（行数）可以另外传，第二维（每行长度）必须留在类型里，否则编译器无法计算行步长。"
+        ],
+        "code": [
+          "void show(int x[][3], int rows) {  // 等价形参 int (*x)[3]\n    for (int i = 0; i < rows; i++) {\n        for (int j = 0; j < 3; j++)\n            cout << x[i][j] << \" \";\n        cout << endl;\n    }\n}\n\nint a[2][3] = {{1,2,3}, {4,5,6}};\nshow(a, 2);"
+        ],
+        "conditions": [
+          "实参数组每行实际列数要与形参中的固定列数一致，如 `int a[2][3]` 配 `int x[][3]`。",
+          "函数内 `x[i][j]` 实际走两次指针偏移；修改它同样会改到原数组。"
+        ],
+        "conclusion": [
+          "二维传参不只是“指针化”，类型里还保留每行宽度，这个宽度决定寻址步长。"
+        ],
+        "pitfalls": [
+          "写成 `int x[][]` 会因缺少列数不能编译。",
+          "写成 `int **x` 与真正的 `int [2][3]` 不匹配；二维数组不是指针的指针。"
+        ],
+        "source": "课件·第5章 P22–P25"
+      },
+      {
+        "id": "pointer-definition",
+        "type": "definition",
+        "label": "5.3 指针",
+        "title": "指针变量：专门保存地址的变量",
+        "gist": [
+          "`int *p;` 中 p 是“指向 int 的指针”变量，`p = &a;` 把 a 的地址存进它；`*p` 再顺着该地址访问那个 int。"
+        ],
+        "statement": [
+          "每个对象都有自己的内存地址，通过取地址运算符 `&` 可以获得。指针变量是存放这种地址的变量；声明 `int *p;` 表示 p 的类型是“指向 int 的指针”。"
+        ],
+        "code": [
+          "int a = 18;\nint *p = &a;       // 指针声明并初始化，p 保存 a 的地址\n\ncout << *p << endl; // 18：p 指向的对象\n*p = 20;            // 通过指针修改 a"
+        ],
+        "conditions": [
+          "`*` 在声明里是类型的一部分（指针类型），在表达式里是解引用运算符；上下文决定含义。",
+          "指针变量也有自己的地址；保存别人的地址不等于自己与原对象是同一对象。"
+        ],
+        "conclusion": [
+          "看到 `*p` 先问：这是声明中的类型 `*`，还是表达式中的“取 p 指向的内容”？"
+        ],
+        "pitfalls": [
+          "`int *p;` p 未初始化时保存的是不确定地址；解引用它是严重错误。",
+          "`*p` 不是“p 的地址”，而是 p 指向的目标；取 p 自己的地址要写 `&p`。"
+        ],
+        "source": "课件·第5章 P26"
+      },
+      {
+        "id": "pointer-assignment",
+        "type": "property",
+        "label": "5.3 赋值与解引用",
+        "title": "给指针赋值是复制地址，不是复制目标值",
+        "gist": [
+          "`p = &a` 让 p 指向 a；`*p = 7` 改 a 的值；若再 `p = &b`，p 改为保存 b 的地址，但 a 的值不会因为改指向而自动变化。"
+        ],
+        "statement": [
+          "`&` 取地址，`*` 解引用。指针变量里保存的是地址，所以指针之间的赋值是复制地址，叫改指向；对解引用结果赋值，才是改目标对象的值。"
+        ],
+        "code": [
+          "int age1 = 18, age2 = 20;\nint *p_age;\np_age = &age1;\ncout << *p_age << endl;   // 18\n\np_age = &age2;\ncout << *p_age << endl;   // 20\n\ndouble a = 3.5, b = 10;\ndouble *p1 = &a, *p2 = &b;\np1 = p2;                  // p1 现在指向 b，a 仍是 3.5"
+        ],
+        "conditions": [
+          "指针的类型要匹配目标对象类型，例如 `int*` 不保存 `double` 对象的地址。",
+          "解引用前必须保证指针指向一个仍然存活、类型合适的有效对象。"
+        ],
+        "conclusion": [
+          "`p = ...` 改的是指针保存的地址；`*p = ...` 改的是目标对象里的值。"
+        ],
+        "pitfalls": [
+          "`int *p; *p = a;` 不是初始化指针，而是在未知地址上写值。",
+          "`p1 = p2;` 不会让 `a` 变成 10，两个变量也没自动复制地址。"
+        ],
+        "source": "课件·第5章 P27–P29"
+      },
+      {
+        "id": "pointer-null",
+        "type": "pitfall",
+        "label": "5.3 空指针",
+        "title": "未初始化指针、空指针和“不能取址”",
+        "gist": [
+          "局部 `int *p;` 未初始化时很危险；不指向任何对象时显式写 `p = nullptr;`（旧写法 `NULL`）。常量 `5` 没有对象地址，`&5` 不合法。"
+        ],
+        "statement": [
+          "指针应在声明时初始化：要么指向一个确实存在的对象，要么显式置空。空指针表示“不指向有效对象”，不影响从普通对象取址；但标量常量或寄存器对象没有可作为普通指针指向的对象地址，`&5` 不成立。"
+        ],
+        "code": [
+          "int *p = nullptr;      // 安全空指针（C++11 后）\nint a = 5;\np = &a;                // 现在合法指向 a\n\nint *bad = &5;         // 错误：常量不是可取地址的对象\n\nconst int N = 5;\nconst int *q = &N;     // 合法：指向 const int"
+        ],
+        "conditions": [
+          "空指针可以参与 `if (p)` 判断，但不能解引用 `*p`；那会导致未定义行为。",
+          "`NULL` 是旧 C/C++ 常见空指针宏；现代 C++ 优先 `nullptr`，避免与整型 0 混淆。",
+          "取地址的对象必须有确定存储、在生命周期内且满足可访问性。"
+        ],
+        "conclusion": [
+          "指针只有三种安全状态要先想清楚：指向有效对象、指向对象尾部之后（不可解引用）、空；使用前必须确保是第一种。"
+        ],
+        "pitfalls": [
+          "`int *p; if (!p) ...` 读未初始化的 p 本身就不可靠。",
+          "`delete` 后若还想判断，及时设回 `nullptr`；野指针不清零会掩盖释放状态。"
+        ],
+        "source": "课件·第5章 P28、P30；补充：nullptr 与健壮性"
+      },
+      {
+        "id": "pointer-const",
+        "type": "property",
+        "label": "5.3 const",
+        "title": "`const int *p` 与 `int * const p` 不是一回事",
+        "gist": [
+          "const 在 `*` 左边：不能经 p 改目标值，但 p 可以改指向；const 在 `*` 右边：p 自己不能改指向，但能经 p 改目标值。"
+        ],
+        "statement": [
+          "读指针声明时看 `const` 紧挨谁：`const int *p`（或 `int const *p`）是“指向 const int 的指针”，承诺不通过 p 改目标；`int * const p` 是“const 指针，指向 int”，承诺不改 p 里保存的地址。两者也可以同时存在。"
+        ],
+        "code": [
+          "int N = 5;\nconst int *p1 = &N;   // 目标当作只读：*p1 不能修改；p1 可改指向\n// *p1 = 6;           // 错\nint M = 7;\np1 = &M;              // 可以，p1 本身不是只读\n\nint * const p2 = &N;  // p2 是只读指针：p2 不能改指向；*p2 可改目标\n*p2 = 8;              // 可以，N 变成 8\n// p2 = &M;           // 错\n\nconst int * const p3 = &N;  // 两者都只读"
+        ],
+        "conditions": [
+          "C++ 允许 `int N=5; const int *p=&N;` 把指向 non-const int 的地址给指向 const 的指针（增加只读限制）；反过来把 const 地址交给普通 `int*` 则不合法。",
+          "口诀：`const` 离左边被修饰的那个类型/指针更近；从右向左读更稳。"
+        ],
+        "conclusion": [
+          "指向常量 ≠ 常量指针；一个锁的是目标值，一个锁的是指针自己保存的地址。"
+        ],
+        "pitfalls": [
+          "`const int N=5; int *p=&N;` 会丢掉 const 限定，报错。",
+          "`int * const p;` 声明时也必须初始化，之后不能再给它换地址。"
+        ],
+        "source": "课件·第5章 P30；补充：复合 const 指针"
+      },
+      {
+        "id": "array-decay",
+        "type": "property",
+        "label": "5.5 数组退化",
+        "title": "数组名在表达式中化简为首元素指针",
+        "gist": [
+          "`p = a` 等价于 `p = &a[0]`；数组名 `a` 在多数表达式中自动转成“指向首元素的指针”，`a+i` 指向 `a[i]`。"
+        ],
+        "statement": [
+          "数组名代表原本的整个数组，但在大多数表达式中会发生数组到指针的转换：变成指向首元素的指针。得到的指针值可取首地址，但数组名不是可修改的指针变量，不能给它重新赋值。"
+        ],
+        "code": [
+          "int a[5] = {10, 20, 30, 40, 50};\nint *p = a;             // 等价 int *p = &a[0];\ncout << *p << endl;     // 10\ncout << *(a + 2) << endl; // 30"
+        ],
+        "conditions": [
+          "`sizeof(a)` 仍未退化，得到整个数组大小；`&a` 的类型是指向整个数组的指针（如 `int (*)[5]`）。",
+          "传参时形参数组名、表达式中的下标等场景，都是退化规律在起作用。",
+          "数组名不是普通可赋值的指针：`a = p;`、`a++` 非法；`p++` 合法。"
+        ],
+        "conclusion": [
+          "看到裸数组名，先考虑“它在这里退化成什么指针类型”，这决定 `sizeof` 与 `+1` 的含义。"
+        ],
+        "pitfalls": [
+          "以为 `a` 和 `p` 完全一样是错的：`a` 是数组对象名，`p` 是独立指针变量。",
+          "数组作函数形参时再写 `arr[i]` 表达式，与函数外对原数组名的 `sizeof` 规则并不相同。"
+        ],
+        "source": "课件·第5章 P31–P33"
+      },
+      {
+        "id": "pointer-indexing",
+        "type": "formula",
+        "label": "5.5 等价访问",
+        "title": "同一元素的四种写法与地址偏移",
+        "gist": [
+          "对指向首元素的指针 `p`：`a[i]`、`p[i]`、`*(a+i)`、`*(p+i)` 都访问同一元素；`&a[i]` 与 `a+i` 都是该元素地址。"
+        ],
+        "statement": [
+          "下标运算本质上是指针算术加解引用：`a[i]` 按 C++ 定义等价于 `*(a+i)`。若 `p` 指向 `a[0]`，则 `p[i]`、`*(p+i)` 与 `a[i]` 访问同一对象；`a+i` 表示首元素往后第 i 个元素的地址，不是 i 个字节。"
+        ],
+        "code": [
+          "int a[4] = {10, 20, 30, 40};\nint *p = a;\n\ncout << a[2] << \" \" << p[2] << \" \"\n     << *(a + 2) << \" \" << *(p + 2) << endl;   // 30 30 30 30\n\ncout << &a[2] << \" \" << a + 2 << endl;          // 同一地址"
+        ],
+        "conditions": [
+          "指针必须指向与原数组匹配的类型；`p+i` 的类型仍是 `int*`，解引用才是 `int` 对象。",
+          "`p[i]` 完全按 `*(p+i)` 理解，不需要先把 p 当数组。"
+        ],
+        "conclusion": [
+          "数组下标只是指针加偏移的语法糖；`a[i]` 和 `i[a]` 都可写但后者只适合炫技，不推荐。"
+        ],
+        "pitfalls": [
+          "把 `a+2` 当成“地址值加 2 字节”是错的；它按 `int` 大小缩放。",
+          "指针越出同一数组对象范围（含尾后位置）后再解引用，是未定义行为。"
+        ],
+        "source": "课件·第5章 P32–P34"
+      },
+      {
+        "id": "pointer-increment",
+        "type": "pitfall",
+        "label": "5.5 自增与解引用",
+        "title": "`*p++`、`*++p`、`(*p)++` 到底改谁",
+        "gist": [
+          "`*p++` 是 `*(p++)`：先取旧地址处的值，再让指针后移；`*++p` 先移指针再取；`(*p)++` 不移动指针，只把目标值加 1。"
+        ],
+        "statement": [
+          "后置 `++` 优先级高但不先“加”后“取”作为表达式最终步骤。`*p++` 取的是 p 当前所指对象，然后 p 本身增一；若要先把 p 移再取值，用 `*++p`；要让目标元素值自增，必须给 `*p` 加括号成 `(*p)++`。"
+        ],
+        "code": [
+          "int a[3] = {10, 20, 30};\nint *p = a;\n\ncout << *p++ << endl;   // 输出 10；然后 p 指向 a[1]\ncout << *p << endl;     // 20\ncout << *++p << endl;   // p 先指向 a[2]，输出 30；p 此时指向 a[2]\n\nint b[2] = {5, 7};\nint *q = b;\n(*q)++;                 // b[0] 变 6，q 仍指向 b[0]\ncout << *q << endl;     // 6"
+        ],
+        "conditions": [
+          "`++` 施加在指针上时，按所指类型大小前进，如 `int*` 加一跨一个 int 对象。",
+          "后置 `++` 表达式的结果是自增前的值；不要在不清楚副作用顺序时于同一表达式反复改同一个对象。",
+          "`p` 合法指向数组元素期间才能递增；走到尾后可以保留但不要解引用。"
+        ],
+        "conclusion": [
+          "先看括号的归属：`++` 紧贴 `p` 就移动地址，紧贴 `(*p)` 就增加值。"
+        ],
+        "pitfalls": [
+          "`*p++` 改了 p 保存的地址，不会把数组里的元素加 1。",
+          "`(*p)++` 改的是元素值，p 原来指向哪里还指向哪里。"
+        ],
+        "source": "课件·第5章 P33–P34"
+      },
+      {
+        "id": "pointer-difference",
+        "type": "formula",
+        "label": "5.5 指针相减",
+        "title": "两个元素指针相减，结果是相隔的元素个数",
+        "gist": [
+          "同一数组内 `pfib2 - pfib1` 得到的是 `ptrdiff_t` 类型的元素个数差，不是字节差；例如指向尾后与指向首元素得到 10。"
+        ],
+        "statement": [
+          "同为指向同一数组类型的两个指针可以相减，结果是两地址间相差的元素个数（类型 `ptrdiff_t`）。两个指针相加无意义；指针加整数 i 则按 i 个元素前进。"
+        ],
+        "code": [
+          "int fibon[10] = {0,1,1,2,3,5,8,13,21,34};\nint *pfib1 = fibon, *pfib2 = fibon;\n\nwhile (pfib2 < fibon + 10) pfib2++;\ncout << (pfib2 - pfib1) << endl;   // 10：按元素计，不是字节数\n// cout << (pfib1 + pfib2) << endl; // 错：两个指针不能相加"
+        ],
+        "conditions": [
+          "指针减法只对同一数组对象内（或尾后一位）的两个指针有定义；涉及两个无关对象比较/相减不可移植。",
+          "`p+i` 的地址值差为 `i * sizeof(元素类型)` 字节，但 `p+i - p` 仍是 i。"
+        ],
+        "conclusion": [
+          "指针运算按“元素”计量；只有特意的字节指针（如 `char*`/`unsigned char*` 查看对象表示）才与字节步长重合。"
+        ],
+        "pitfalls": [
+          "用 `pfib2-pfib1` 时若 pfib2 带一个已自增动作，要确认它现在指哪里；尾后指针可减但不可解引用。",
+          "以为结果是字节数而再除 `sizeof(int)`，会多除一次。"
+        ],
+        "source": "课件·第5章 P34"
+      },
+      {
+        "id": "pointer-swap",
+        "type": "method",
+        "label": "5.5.2 指针作参数",
+        "title": "指针版 `swap`：交换两个目标值，不改两个指针变量",
+        "gist": [
+          "形参 `int *p1, int *p2` 收到的是地址副本；解引用 `*p1`、`*p2` 后交换，改的是调用者的 a、b 的值，而不是调用者两个指针变量本身。"
+        ],
+        "statement": [
+          "把地址传进函数后，函数可用 `*p1` 访问调用者对象。交换 `*p1` 与 `*p2` 就是交换两个目标对象；形参 p1、p2 只是保存地址的局部副本，让它们互换只改变函数内的局部指针，不会改变调用者的指针变量。"
+        ],
+        "code": [
+          "void swap(int *p1, int *p2) {\n    int temp = *p1;\n    *p1 = *p2;\n    *p2 = temp;\n}\n\nint main() {\n    int a = 3, b = 5;\n    int *pointer_1 = &a, *pointer_2 = &b;\n    swap(pointer_1, pointer_2);   // 也可写 swap(&a, &b)\n    cout << a << \" \" << b << endl; // 5 3\n    return 0;\n}"
+        ],
+        "conditions": [
+          "解引用前 p1、p2 必须指向有效对象；实参给地址 `&a,&b` 或已保存地址的指针变量。",
+          "如果仅写 `temp=p1; p1=p2; p2=temp;` 没有 `*`，只交换形参里的地址副本，main 的 a、b、pointer_1/2 都不变。",
+          "若真的想交换调用者指针变量的指向，需要传二级指针 `int**` 或指针的引用。"
+        ],
+        "conclusion": [
+          "指针作参数也是值传递：复制的是地址值；通过地址解引用才能改目标对象。"
+        ],
+        "pitfalls": [
+          "`swap(a,b)` 与 `swap(&a,&b)` 只适用于对应签名；普通 int 实参不能匹配 `int*` 形参。",
+          "指针函数里改 p1 的指向，不影响实参指针变量；只有改 `*p1` 才能影响被指对象。"
+        ],
+        "source": "课件·第5章 P35"
+      },
+      {
+        "id": "cstring-null",
+        "type": "definition",
+        "label": "5.6 C 风格字符串",
+        "title": "C 字符串靠 `\\0` 收尾，不是靠数组长度",
+        "gist": [
+          "字符数组中的字符序列要以空字符 `\\0` 结尾才算 C 风格字符串；`char str[]=\"Program\"` 自动多带一个 `\\0`，而逐字符花括号列表写 7 个 P...m 就没有结束符。"
+        ],
+        "statement": [
+          "C 风格字符串本质上是字符数组（或指向其首字符的指针），约定最后一个有效字符后面紧跟 `\\0`。库函数如 `strlen`、`cout` 输出都靠寻找 `\\0` 知道结尾。"
+        ],
+        "code": [
+          "char str1[] = {'P','r','o','g','r','a','m'}; // 只有 7 个字符，没有 '\\0'\nchar str2[] = \"Program\";                     // 字符串字面量自动补 '\\0'，数组长度 8\n\ncout << sizeof(str1) << endl;   // 7\ncout << sizeof(str2) << endl;   // 8\ncout << strlen(str2) << endl;   // 7"
+        ],
+        "conditions": [
+          "用字符串字面量初始化字符数组会自动加入结尾的 `\\0`，数组大小包含这个空字符。",
+          "单纯字符数组若只初始化了内容、没有保证 `\\0`，不能当 C 字符串交给依赖结束符的库函数。",
+          "`strlen` 不算 `\\0`，`sizeof` 算对象总字节数，两个口径不要混。"
+        ],
+        "conclusion": [
+          "看到字符数组题先找 `\\0`；没有终止符时 `strlen`/`strcat`/`cout<<` 都可能跑出边界。"
+        ],
+        "pitfalls": [
+          "`char s[3]=\"abc\";` 放不下最后的 `\\0`，不是合法 C++ 字符数组初始化。",
+          "`sizeof(str2)` 不是字符个数；对 str2 来说是 7 个可见字符 + 1 个结束符。"
+        ],
+        "source": "课件·第5章 P36、P41–P42"
+      },
+      {
+        "id": "char-array-io",
+        "type": "method",
+        "label": "5.6 字符数组 I/O",
+        "title": "整串输入遇空白就停，逐字符读可保留空格",
+        "gist": [
+          "`char str[20]; cin >> str;` 读入不含空白的字符串，`cout << str` 输出到 `\\0`；若空格也要读，用 `for` 对每个字符 `cin >> str[i]` 或 `cin.get`。"
+        ],
+        "statement": [
+          "把字符数组名直接交给 `cin >>` 或 `cout <<`，按 C 字符串处理。`cin >> str` 跳过前导空白并读到下一个空白，因此不适合含空格的整句；需要逐字符控制时可循环访问 `str[i]`。"
+        ],
+        "code": [
+          "char str[20];\ncin >> str;                 // 例如输入 Hello，在空白处停止\ncout << str << endl;        // 输出整个 C 字符串\n\nfor (int i = 0; i < 5; i++)\n    cin >> str[i];          // 逐个字符输入\nfor (int i = 0; i < 5; i++)\n    cout << str[i];         // 逐个字符输出"
+        ],
+        "conditions": [
+          "整串读入时数组容量要足以放下读入字符加上结尾 `\\0`。",
+          "`cout << str` 依赖有效的 `\\0`；若数组未终止，会继续越界读取。",
+          "输入超长会写越界；工程中需限定宽度或改用 `std::string`/`getline`。"
+        ],
+        "conclusion": [
+          "`cin >> char*` 的默认分隔是空白；想读整行必须改变读取方式。"
+        ],
+        "pitfalls": [
+          "`cin >> str` 不会保留空格和换行；用循环逐字符才可控制空白。",
+          "逐字符读 5 个后没有写 `\\0`，不能用需要 C 字符串的函数随意把它当整串输出。"
+        ],
+        "source": "课件·第5章 P37"
+      },
+      {
+        "id": "string-literal",
+        "type": "property",
+        "label": "5.6 字符指针",
+        "title": "字符指针指向字面量的首字符，不是复制了一串字符",
+        "gist": [
+          "`const char *p = \"Program\";` 让 p 保存字符串常量的首字符地址；`cout<<p` 输出整个串内容，`(void*)p` 才让它按地址输出。"
+        ],
+        "statement": [
+          "字符串字面量在内存中是一段只读字符序列，末尾自动带 `\\0`。把它的首地址赋给字符指针后，可以直接输出这个指针，`operator<<` 会把它当作 C 字符串打印内容；要打印的是地址，必须先转为 `void*`。"
+        ],
+        "code": [
+          "const char *p = \"Program\";\ncout << p << endl;          // 输出 Program\ncout << (void*)p << endl;   // 输出该字符串常量的地址（格式依实现）"
+        ],
+        "conditions": [
+          "`p` 保存的是首字符地址，不是把 8 个字符另存一份到 p 里面。",
+          "字符串字面量的内容不可修改：`p[0]='X'` 是未定义行为；`p` 本身可以改为指向另一个常量。",
+          "现代 C++ 用 `const char*` 指向字面量。老代码/课件可能写 `char *p=\"Program\"`，新标准下会告警或直接不允许。"
+        ],
+        "conclusion": [
+          "`cout << char指针` 有“按字符串输出”的特殊重载，这是它与 int* 输出表现不同的原因。"
+        ],
+        "pitfalls": [
+          "`char *p=\"abc\"; p[0]='x';` 试图改只读字面量，危险且标准不允许；要改请用 `char a[]=\"abc\";` 或 `std::string`。",
+          "输出 `(void*)p` 是调试地址的写法，不同机器/编译器的地址文本不能当答案背。"
+        ],
+        "source": "课件·第5章 P38–P40；补充：现代 C++ 字面量只读"
+      },
+      {
+        "id": "void-pointer",
+        "type": "property",
+        "label": "5.6 void*",
+        "title": "`void*` 存地址可以，解引用前必须先还原类型",
+        "gist": [
+          "任意对象的地址都可隐式转成 `void*`；`void*` 不知道指向对象的类型和大小，不能直接 `*pv` 或 `pv+1`，用回 `int*` 时要显式转换。"
+        ],
+        "statement": [
+          "`void*` 是无类型指针，可以保存任意对象地址，但无法仅凭它知道应按几个字节读取该内存。因此从 `void*` 取回原类型对象要强制转换；不能直接解引用 `void*`，也不能用它对无类型对象做指针算术。"
+        ],
+        "code": [
+          "int val = 5;\nint *pi = &val;\nvoid *pv = pi;          // 隐式：int* -> void*\nint *back = (int*)pv;   // 显式转回，才知道按 int 访问\ncout << *back << endl;  // 5\n\n// *pv = 10;            // 错：void* 不能直接解引用\n// pv++;                 // 错：不知道一步该跨多少字节"
+        ],
+        "conditions": [
+          "常规对象指针与 `void*` 可互相转换；转回时尽量还原成原对象类型，否则类型双关会未定义。",
+          "函数指针向 `void*` 的转换不是通用可移植保证，本课不涉及函数指针。",
+          "空指针 `nullptr` 可以赋给 `void*`，但不要把任意整数强转成地址当普通操作。"
+        ],
+        "conclusion": [
+          "`void*` 只是“有地址、无类型”的临时容器，操作前必须知道真实类型。"
+        ],
+        "pitfalls": [
+          "用 `void*` 来假装“什么都能解引用”会失去类型与步长；它不比模板/函数重载更安全。",
+          "打印 `char*` 的地址要 `(void*)p` 绕开字符串输出重载，而不是修改 p 的值。"
+        ],
+        "source": "课件·第5章 P39–P40"
+      },
+      {
+        "id": "strlen",
+        "type": "method",
+        "label": "5.6 strlen",
+        "title": "`strlen` 数到 `\\0` 前有多少字节",
+        "gist": [
+          "`strlen(s)` 从 s 的首字符往后数，遇到第一个 `\\0` 停止，返回不计结束符的字节数；`sizeof` 则是整个数组/对象占的字节，两者不是一回事。"
+        ],
+        "statement": [
+          "`strlen` 的原型大致是 `size_t strlen(const char *s);`。它以 C 字符串为输入，返回结束符前的字符编码单元个数；对 char 来说通常就是字节数。空字符串 `\"\"` 长度为 0，但数组本身仍占空间。"
+        ],
+        "code": [
+          "char a[5] = \"\";                 // 内容为空串\nchar c[20] = \"stringLength\";\ncout << strlen(a) << endl;      // 0\ncout << sizeof(a) << endl;      // 5\ncout << strlen(c) << endl;      // 12\ncout << sizeof(c) << endl;      // 20\ncout << strlen(\"students\") << endl; // 8"
+        ],
+        "conditions": [
+          "参数必须保证在有效范围内存在 `\\0`，否则会一直越界找终止符。",
+          "`strlen` 只算终止符之前的字符字节数；分配数组总容量（sizeof）通常更大。",
+          "汉字在 UTF-8/GBK 等编码下占多个字节，`strlen` 返回编码字节数而不是人眼看到的汉字数。"
+        ],
+        "conclusion": [
+          "要元素总空间用 `sizeof`，要字符串逻辑结束位置用 `strlen`，要 `std::string` 的字符数用 `.length()/.size()`。"
+        ],
+        "pitfalls": [
+          "`char s[5]=\"hello\";` 放不下 6 字节（含 `\\0`）；漏终止符再 strlen 会越界。",
+          "课件 P42 用 `strlen(\"教师\")==4` 说明编码字节数，具体数值随文件编码环境变化。"
+        ],
+        "source": "课件·第5章 P41–P42；补充：size_t 与现代编码"
+      },
+      {
+        "id": "strcat",
+        "type": "method",
+        "label": "5.6 strcat",
+        "title": "`strcat` 把第二个串接到第一个串末尾",
+        "gist": [
+          "`strcat(dest, src)` 从 dest 现有 `\\0` 处开始复制 src（连同结束符），所以 dest 的剩余容量必须够；`strcat_s(dest,destsz,src)` 增加目标缓冲区大小检查。"
+        ],
+        "statement": [
+          "`strcat` 要求两个参数都是以 `\\0` 结尾的 C 字符串。它找到 dest 的末尾，把 src 的字符（包括最终的 `\\0`）追加在后面；dest 必须是可写的、足够大的字符数组。"
+        ],
+        "code": [
+          "char s1[20] = \"Hello\";\nchar s2[] = \" world\";\nstrcat(s1, s2);        // s1 变成 \"Hello world\"\ncout << s1 << endl;\n\nchar s3[60] = \"You \";\nstrcat_s(s3, sizeof s3, \"are students!\");  // 安全版本需给目标容量\ncout << s3 << endl;"
+        ],
+        "conditions": [
+          "源串不修改；目标数组剩余空间至少能容纳源串长度再加一个 `\\0`。",
+          "`strcat_s` 是带边界检查的安全版本（实现提供时可用），其目标大小参数必须给真实容量；容量不足会报错而不是静默溢出。",
+          "目标与源若有重叠，`strcat` 行为未定义，不要用同一缓冲区的部分互相追加。"
+        ],
+        "conclusion": [
+          "连接前先算预算：原长度 + 追加长度 + 1 个结束符 ≤ 目标数组容量。"
+        ],
+        "pitfalls": [
+          "`char s1[]=\"Hello\"; strcat(s1,\" world\");` 数组只占 6 字节没有剩余空间，会越界。",
+          "`strcat_s` 的大小参数不要误传源串长度；它要求的是目标缓冲区的总字节容量。"
+        ],
+        "source": "课件·第5章 P43–P44；补充：缓冲区预算"
+      },
+      {
+        "id": "strcpy",
+        "type": "method",
+        "label": "5.6 strcpy",
+        "title": "`strcpy` 复制源串，包含结尾 `\\0`，会覆盖目标原内容",
+        "gist": [
+          "`strcpy(dest, src)` 把 src 全部字符连同 `\\0` 复制进 dest；目标空间必须能装下，否则越界。`strcpy_s(dest,destsz,src)` 带目标容量检查。"
+        ],
+        "statement": [
+          "`strcpy` 从 src 首字符开始复制，直到把 `\\0` 也写入 dest 才停。它不是追加，dest 原来的内容会被覆盖；若 dest 是自己或太小，不可靠。返回 dest 指针。"
+        ],
+        "code": [
+          "char str1[20], str2[] = \"SouthEast\";\nstrcpy(str1, str2);           // str1: SouthEast\ncout << str1 << endl;\n\nchar a[20];\nstrcpy_s(a, sizeof a, str2);  // 带目标容量 >= 源串长度+1\nstrcpy_s(a, strlen(str2) + 1, str2); // 最小可行大小，也可"
+        ],
+        "conditions": [
+          "目标数组可写且容量至少为 `strlen(src)+1` 字节。",
+          "源必须是以 `\\0` 结尾的 C 字符串；复制完成后目标也就有了终止符。",
+          "字符数组不能写 `str1 = str2;` 整体赋值；strcpy 就是旧式 C 字符串的复制方式。"
+        ],
+        "conclusion": [
+          "strcpy 与 strcat 的边界都围绕“目标容量”和“`\\0`”；现代 C++ 优先 `std::string`。"
+        ],
+        "pitfalls": [
+          "目标只和源一样长但少一个字节给 `\\0`，也会溢出。",
+          "`strcpy(str1,str1)` 自己复制自己未定义，不要做。"
+        ],
+        "source": "课件·第5章 P45–P46；补充：返回值与重叠限制"
+      },
+      {
+        "id": "strcmp",
+        "type": "method",
+        "label": "5.6 strcmp",
+        "title": "`strcmp` 比较内容，不是比较两个地址",
+        "gist": [
+          "`strcmp(s,t)` 从首字符起逐个比较字符编码，遇到第一个不同或 `\\0` 就定胜负；相等返回 0，小于返回负数，大于返回正数。"
+        ],
+        "statement": [
+          "`strcmp` 按字典序比较两个 C 字符串的内容：两串从左到右找第一对不同的字符，按编码值大小决定关系；若全部相同，返回 0。返回负/正只表示大小方向，通常不保证是字符编码的精确差值。"
+        ],
+        "code": [
+          "strcmp(\"students\", \"students\") == 0;\nstrcmp(\"book\", \"pen\") < 0;       // 'b' 在 'p' 前\nstrcmp(\"first\", \"fire\") > 0;     // 's' > 'r'\nstrcmp(\"for\", \"for\") == 0;\n\nchar str1[] = \"Zara\", str2[] = \"Abby\";\nif (strcmp(str1, str2) > 0)\n    cout << \"str1 > str2 by content\" << endl;"
+        ],
+        "conditions": [
+          "必须传 C 字符串（以 `\\0` 结尾的 char 数组/指针），不能传 std::string 对象本身（它有自己的比较运算符）。",
+          "比较区分大小写（按字符编码），比如 `'A'` 与 `'a'` 不相等，具体大小看编码。",
+          "要判断相等用 `strcmp(...) == 0`，不能写成 `if (str1 == str2)`。"
+        ],
+        "conclusion": [
+          "strcmp 返回 0 才表示内容相同；非零只表示有差异。"
+        ],
+        "pitfalls": [
+          "`if (str1 > str2)` 比较的是两个数组首地址/退化成指针后的地址大小，与字符串内容字典序无关。",
+          "`if (strcmp(s,t))` 表示“不相等”，不是“相等”；人眼容易反。"
+        ],
+        "source": "课件·第5章 P47–P49"
+      },
+      {
+        "id": "cstring-header",
+        "type": "note",
+        "label": "5.6 C 字符串库",
+        "title": "使用 C 字符串函数要包含 `<cstring>`",
+        "gist": [
+          "`strlen`、`strcpy`、`strcat`、`strcmp` 都来自 C 字符串库；写 `#include <cstring>` 后调用即可，C 形式的头文件是 `<string.h>`。"
+        ],
+        "statement": [
+          "这些函数不是语言关键字，而是 C 标准库函数。C++ 通常包含 `<cstring>`，它们位于 `std` 命名空间（也可经 C 兼容声明全局使用）；C 源文件调用同一库常写 `<string.h>`。"
+        ],
+        "code": [
+          "#include <cstring>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    char s[] = \"hi\";\n    cout << strlen(s) << endl;\n    return 0;\n}"
+        ],
+        "conditions": [
+          "不要把它与提供 `std::string` 类的 `<string>` 头文件混淆。",
+          "这些 C 库函数不会自动分配内存，目标缓冲区与 `\\0` 都要调用者负责。"
+        ],
+        "conclusion": [
+          "`<cstring>` 管 C 字符数组函数，`<string>` 管 C++ `std::string` 类。"
+        ],
+        "pitfalls": [
+          "用了函数却没包含对应头文件，典型错误是 `'strlen' was not declared in this scope`。",
+          "既然用 `std::string`，多数场景不必再退回手动 `strcpy`/`strcat`；不要混用两套写法的字符串。"
+        ],
+        "source": "课件·第5章 P50–P51"
+      },
+      {
+        "id": "string-class",
+        "type": "definition",
+        "label": "5.6 std::string",
+        "title": "`std::string`：长度可变的字符串对象",
+        "gist": [
+          "`string str = \"China\";` 创建的是会自行管理长度与缓冲区的字符串对象；可默认构造、拷贝构造、赋值，能按下标逐字符访问，需要 `#include <string>`。"
+        ],
+        "statement": [
+          "C++ 标准库用 `std::string` 表示字符串对象。它把内容和长度等信息封装在一起，长度随赋值/拼接改变，不需要调用者预先给字符数组定长，也不以手动维护 `\\0` 当作主要使用接口。"
+        ],
+        "code": [
+          "#include <string>\nusing namespace std;\n\nstring str0;\nstring str1(\"Sarah\");\nstring str2(str1);\nstring str3 = \"China\";\n\nstr1 = \"Canada\";\nstr1 = str3;\nstr3[2] = 'a';       // 下标返回字符对象，可修改"
+        ],
+        "conditions": [
+          "`#include <string>` 是使用 `std::string`；不是上面的 `<cstring>`。",
+          "默认构造得到空串；可以从字符串字面量或另一个 string 构造。",
+          "`s[i]` 给出第 i 个字符，合法下标从 0 到 `s.size()-1`；对象的赋值与复制能自动处理存储。"
+        ],
+        "conclusion": [
+          "与 char 数组相比，std::string 把内存管理与长度信息装进对象，更适合常规文本处理。"
+        ],
+        "pitfalls": [
+          "`string str=\"China\";` 合法，但 `str[5]` 不是有效字符（可见长度 5，合法下标 0..4；`str[5]` 在现代实现可能是 `\\0` 但不是给用户计算长度的接口）。",
+          "不要写 `s.length` 不加括号；`length()` 是成员函数。"
+        ],
+        "source": "课件·第5章 P51–P52"
+      },
+      {
+        "id": "string-operations",
+        "type": "method",
+        "label": "5.6 string 运算",
+        "title": "`std::string` 的输入输出、拼接与比较",
+        "gist": [
+          "`cin >> s`、`cout << s` 可直接用；`s1 + s2` 拼接、`s1 += s2` 追加、`==`/`<`/`>` 按字典序比较内容，不必再写 strcmp。"
+        ],
+        "statement": [
+          "string 重载了常见的流与运算符。`+` 返回两个字符串拼接的新串；`+=` 在原串后追加；关系运算符按字典序比较对象内容，结果是 bool，不是 C 的地址比较。"
+        ],
+        "code": [
+          "string s1 = \"Hello\", s2 = \"World\";\nstring s3 = s1 + \" \" + s2;   // Hello World\ns1 += \"!\";                  // Hello!\ncout << (s1 < s2) << endl;   // 按字典序，0 或 1\n\nstring s;\ncin >> s;                    // 读入一个不含空白的字符串\ncout << s << endl;"
+        ],
+        "conditions": [
+          "`+` 至少要有一个操作数是 std::string；`\"Hello\" + \"World\"` 是两个字面量（底层是 const char 数组），不能直接相加。",
+          "`s.size()` / `s.length()` 返回字符数；`s.empty()` 判断是否为空。",
+          "`cin >> s` 同样以空白为分隔；读整行用 `getline(cin, s)`，是否与之前 `>>` 残留的换行交互要留意。"
+        ],
+        "conclusion": [
+          "string 把长度、存储和比较都变成对象自带行为，代码更直观。"
+        ],
+        "pitfalls": [
+          "`int x; string s; cin>>x; getline(cin,s);` 可能先读到换行成为空串，必要时先忽略一行或统一用 getline。",
+          "`s1 < s2` 比较内容；char 数组的 `str1 < str2` 比较地址——看到数组不要照搬 string 的直觉。"
+        ],
+        "source": "课件·第5章 P52–P54；补充：getline"
+      },
+      {
+        "id": "string-array",
+        "type": "property",
+        "label": "5.6 字符串数组",
+        "title": "`string name[5]` 的每个元素都是一个完整字符串对象",
+        "gist": [
+          "`string name[5]` 与 `char name[5][...]` 不同：每个 string 可以装不同长度的名字并重新赋值；取字符用 `name[i][j]`，取长度用 `name[i].length()`。"
+        ],
+        "statement": [
+          "C++ 字符串数组通常指 `std::string name[5]`：数组的每个元素都是 string 对象，而不是单个 char。元素可由默认构造得到空串，也可用初值列表给不同长度的名字；对某元素赋新串会按它的新长度管理存储。"
+        ],
+        "code": [
+          "string name[5] = {\"Zhang\", \"Li\", \"Fun\", \"Wang\", \"Tan\"};\ncout << name[1] << endl;            // Li\nname[1] = \"Liming\";                 // 可以变长，赋值无需手动复制\n\ncout << name[2].length() << endl;   // 元素长度\nname[2][1] = 'e';                   // \"Fun\" 的第二字符 u 改成 e，变 \"Fen\"\ncout << name[2] << endl;\n\nstring s[3];                        // 默认构造：三个空字符串"
+        ],
+        "conditions": [
+          "外层 `name[...]` 选第几个字符串对象；内层 `name[i][j]` 才是某个对象的第 j 个字符。",
+          "长度用 `.length()`/`.size()`；不要用 `sizeof(name)/sizeof(name[0])` 求某个名字的字符数，那只会得到数组元素个数。",
+          "每个 string 对象内部大小由实现决定，课件里“4 字节指针”只是其示例实现的说明，不是标准固定值。"
+        ],
+        "conclusion": [
+          "string 数组是“对象的数组”，不是一块按行等宽的字符方阵；每个元素可独立变长。"
+        ],
+        "pitfalls": [
+          "不要用二维 char 数组的思维给 `string name[5]` 定“每列”宽度；它本来就不要求名字等长。",
+          "`name[2][1]='e'` 改的是字符串内容；具体的原词、新词要按原代码的字符顺序核对。"
+        ],
+        "source": "课件·第5章 P55–P58；补充：实现大小随标准库变化"
+      },
+      {
+        "id": "multilevel-pointer",
+        "type": "definition",
+        "label": "5.7 多级指针",
+        "title": "`int**`：保存“指针变量的地址”的指针",
+        "gist": [
+          "`int a=5; int *pt=&a; int **ppt=&pt;` 中 `*pt` 与 `*ppt` 都是 pt 的内容（a 的地址）；`**ppt` 才访问 a，修改 `**ppt` 就是修改 a。"
+        ],
+        "statement": [
+          "指针变量本身也有地址。若 `pt` 是“指向 int 的指针”，则 `&pt` 是“指向 int* 的指针”，类型写 `int**`。二级指针 ppt 保存 pt 的地址，连续解引用两次访问最终的 int 对象。"
+        ],
+        "code": [
+          "int a = 5;\nint *pt = &a;\nint **ppt = &pt;\n\ncout << a << \" \" << *pt << \" \" << **ppt << endl; // 5 5 5\n**ppt = 40;               // 等价于 a = 40\ncout << a << endl;        // 40"
+        ],
+        "conditions": [
+          "`*ppt` 的结果类型是 `int*`，等于 pt 保存的地址；`**ppt` 才是 int 对象。",
+          "二级指针常用于让函数修改调用者的指针变量，或动态数组/命令行 `char** argv` 场景。"
+        ],
+        "conclusion": [
+          "层数就是“要顺几次地址才能碰到最终对象”；每解引用一次，类型去掉一个 `*`。"
+        ],
+        "pitfalls": [
+          "`*ppt = 40` 类型不匹配：`*ppt` 是 `int*`，而 40 是整数；要改 a 必须 `**ppt=40`。",
+          "未让 ppt 指向有效指针变量就 `**ppt` 解引用，无效。"
+        ],
+        "source": "课件·第5章 P59–P60"
+      },
+      {
+        "id": "pointer-to-array",
+        "type": "property",
+        "label": "5.7 行指针",
+        "title": "`int (*pt)[4]` 是行指针，不是指针数组",
+        "gist": [
+          "`int (*pt)[4]` 的 pt 一次跳一行 4 个 int：对 `int arr[3][4]` 写 `pt=arr; pt++` 到下一行。`int *pt[4]` 则是 4 个 int 指针组成的数组。"
+        ],
+        "statement": [
+          "圆括号使 `*` 先作用于 pt：`int (*pt)[4]` 读作“pt 是指针，指向含 4 个 int 的数组”。对二维数组 `int arr[3][4]`，`arr` 退化后指向首行，故可赋给 pt。`pt+i` 按整行步进，`pt[i][j]` 取第 i 行第 j 列。"
+        ],
+        "code": [
+          "int arr[3][4] = {\n    {1,2,3,4},\n    {5,6,7,8},\n    {9,10,11,12}\n};\n\nint (*pt)[4] = arr;\ncout << **pt << endl;          // 1\ncout << pt[1][2] << endl;      // 7\npt++;\ncout << **pt << endl;          // 5（下一行首元素）\n\nint *ptrs[4];                  // 指针数组：4 个 int*，先要初始化再解引用"
+        ],
+        "conditions": [
+          "`pt` 指向“含 4 个 int 的数组对象”；`pt++` 地址值增加 `4*sizeof(int)` 字节，相当于跳一整行。",
+          "`int arr[3][4]` 作表达式传给 `int (*)[4]` 形参是匹配的；不能用 `int**` 接。",
+          "`int *ptrs[4]` 中 `[]` 优先级更高：先是含 4 个元素的数组，每个元素类型才是 `int*`。"
+        ],
+        "conclusion": [
+          "看复杂声明先看括号与优先级：`(*p)[N]` 是指向数组的指针；`*p[N]` 是指针数组。"
+        ],
+        "pitfalls": [
+          "把 `int (*pt)[4] = arr;` 写成 `int **pt=arr;` 会类型不符；二维数组不是一级/二级指针随便替代。",
+          "`*pt[1]` 在 `int *pt[4]` 里是取第 2 个指针再解引用；与 `(*pt)[1]` 完全不同。"
+        ],
+        "notes": [
+          "本条把指针数组与行指针的差别补全，帮助理解为什么二维数组参数要写列数。"
+        ],
+        "source": "课件·第5章 P22–P25、P61"
+      }
+    ]
+  }
+];
+
+</script>
+    <script>
+/* app.js */
+(function () {
+  "use strict";
+
+  const sourceChapters = (window.LINEAR_REVIEW_CHAPTERS || []).slice().sort((a, b) =>
+    String(a.number).localeCompare(String(b.number), undefined, { numeric: true })
+  );
+  const sectionMeta = window.LINEAR_REVIEW_SECTIONS || [];
+  const chapterByNumber = new Map(sourceChapters.map((chapter) => [String(chapter.number), chapter]));
+
+  const chapters = sourceChapters.map((chapter) => {
+    const meta = sectionMeta.find((item) => String(item.number) === String(chapter.number)) || {};
+    return Object.assign({}, meta, chapter, {
+      kind: "chapter",
+      lead: chapter.lead || meta.lead || "",
+      map: chapter.map && chapter.map.length ? chapter.map : meta.map || [],
+      entries: chapter.entries || []
+    });
+  });
+
+  const placeholders = sectionMeta
+    .filter((section) => section.placeholder && !chapterByNumber.has(String(section.number)))
+    .map((section) => Object.assign({}, section, { kind: "placeholder", entries: [] }));
+
+  const blocks = [...placeholders, ...chapters];
+  const typeNames = {
+    definition: "定义",
+    property: "性质",
+    formula: "公式",
+    method: "方法",
+    example: "例子",
+    pitfall: "易错点",
+    note: "备注",
+    proof: "证明"
+  };
+
+  const state = { query: "", type: "all" };
+  let navigationLockUntil = 0;
+
+  const elements = {
+    nav: document.getElementById("chapter-nav"),
+    content: document.getElementById("chapter-content"),
+    search: document.getElementById("search-input"),
+    searchStatus: document.getElementById("search-status"),
+    searchResults: document.getElementById("search-results"),
+    filterTabs: document.getElementById("filter-tabs"),
+    resultCount: document.getElementById("result-count"),
+    expandAll: document.getElementById("expand-all"),
+    sidebarToggle: document.getElementById("sidebar-toggle"),
+    sidebarBackdrop: document.getElementById("sidebar-backdrop"),
+    sidebar: document.getElementById("sidebar")
+  };
+
+  function createElement(tagName, className, text) {
+    const element = document.createElement(tagName);
+    if (className) {
+      element.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      element.textContent = text;
+    }
+    return element;
+  }
+
+  function appendMath(parent, expression) {
+    const span = createElement("span", "math-inline");
+    try {
+      if (window.katex) {
+        window.katex.render(expression, span, {
+          displayMode: false,
+          throwOnError: false,
+          strict: "ignore"
+        });
+      } else {
+        span.textContent = expression;
+      }
+    } catch (error) {
+      span.textContent = expression;
+    }
+    parent.appendChild(span);
+  }
+
+  function appendRichText(parent, value) {
+    const text = value === undefined || value === null ? "" : String(value);
+    const pattern = /(`[^`\n]+`|\$[^$\n]+\$)/g;
+    let cursor = 0;
+    let match = pattern.exec(text);
+    while (match) {
+      if (match.index > cursor) {
+        parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith("`")) {
+        parent.appendChild(createElement("code", "inline-code", token.slice(1, -1)));
+      } else {
+        appendMath(parent, token.slice(1, -1));
+      }
+      cursor = match.index + token.length;
+      match = pattern.exec(text);
+    }
+    if (cursor < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+  }
+
+  function appendBlocks(parent, values) {
+    if (!values) {
+      return;
+    }
+    const list = Array.isArray(values) ? values : [values];
+    list.filter(Boolean).forEach((value) => {
+      const block = createElement("div", "text-block");
+      appendRichText(block, value);
+      parent.appendChild(block);
+    });
+  }
+
+  function flattenText(entry) {
+    return [
+      entry.label,
+      entry.title,
+      entry.gist,
+      entry.statement,
+      entry.conditions,
+      entry.conclusion,
+      entry.derivation,
+      entry.code,
+      entry.pitfalls,
+      entry.notes,
+      entry.source
+    ]
+      .flat(Infinity)
+      .filter(Boolean)
+      .join(" ");
+  }
+
+  function createBadge(type) {
+    return createElement("span", `entry-badge entry-badge--${type}`, typeNames[type] || type);
+  }
+
+  function createField(title, values, className) {
+    if (!values || !values.length) {
+      return null;
+    }
+    const section = createElement("section", `detail-section${className ? ` ${className}` : ""}`);
+    section.appendChild(createElement("h4", "detail-title", title));
+    const list = createElement("ul", "detail-list");
+    const items = Array.isArray(values) ? values : [values];
+    items.filter(Boolean).forEach((value) => {
+      const item = createElement("li");
+      appendRichText(item, value);
+      list.appendChild(item);
+    });
+    if (!list.children.length) {
+      return null;
+    }
+    section.appendChild(list);
+    return section;
+  }
+
+  function createDerivation(values) {
+    if (!values || !values.length) {
+      return null;
+    }
+    const detail = createElement("details", "proof-disclosure");
+    const summary = createElement("summary", "proof-disclosure__summary");
+    summary.appendChild(createElement("span", "proof-disclosure__title", "推演与步骤"));
+    summary.appendChild(createElement("span", "proof-disclosure__count", `${values.length} 步`));
+    detail.appendChild(summary);
+    const list = createElement("ol", "proof-list");
+    values.forEach((value) => {
+      const item = createElement("li");
+      appendRichText(item, value);
+      list.appendChild(item);
+    });
+    detail.appendChild(list);
+    return detail;
+  }
+
+  function createCodeSection(values) {
+    if (!values || !values.length) {
+      return null;
+    }
+    const section = createElement("section", "detail-section detail-section--code");
+    const head = createElement("div", "code-head");
+    head.appendChild(createElement("h4", "detail-title", "代码 / 示例"));
+    const copy = createElement("button", "copy-code", "复制代码");
+    copy.type = "button";
+    head.appendChild(copy);
+    section.appendChild(head);
+
+    values.forEach((value) => {
+      const pre = createElement("pre", "code-block");
+      const code = createElement("code");
+      code.textContent = String(value).replace(/\t/g, "    ");
+      pre.appendChild(code);
+      section.appendChild(pre);
+    });
+    return section;
+  }
+
+  function createSource(source) {
+    if (!source) {
+      return null;
+    }
+    const line = createElement("p", "source-line");
+    line.appendChild(createElement("span", "source-label", "来源"));
+    line.appendChild(document.createTextNode(String(source)));
+    return line;
+  }
+
+  function createEntryCard(entry, chapter) {
+    const article = createElement(
+      "article",
+      `entry-card entry-card--${entry.type}`
+    );
+    article.id = entry.id || `${chapter.number}-${entry.label}`.replace(/[\s.]+/g, "-");
+    article.dataset.type = entry.type;
+    article.dataset.chapter = String(chapter.number);
+    article.dataset.label = entry.label;
+    article.dataset.title = String(entry.title || "").replace(/[`$]/g, "");
+    article.dataset.search = flattenText(entry).toLowerCase();
+    article.dataset.derivation = (entry.derivation || []).join(" ").toLowerCase();
+
+    const summary = createElement("button", "entry-summary");
+    summary.type = "button";
+    summary.setAttribute("aria-expanded", "false");
+
+    const topLine = createElement("span", "entry-topline");
+    topLine.appendChild(createBadge(entry.type));
+    topLine.appendChild(createElement("span", "entry-label", entry.label));
+    summary.appendChild(topLine);
+
+    const title = createElement("span", "entry-title");
+    appendRichText(title, entry.title);
+    summary.appendChild(title);
+
+    const preview = createElement("span", "entry-preview");
+    appendBlocks(preview, entry.gist || entry.statement);
+    summary.appendChild(preview);
+
+    const indicator = createElement("span", "entry-indicator");
+    indicator.setAttribute("aria-hidden", "true");
+    summary.appendChild(indicator);
+
+    const details = createElement("div", "entry-details");
+    details.hidden = true;
+
+    const fields = [
+      createField(entry.type === "definition" ? "定义陈述" : "展开说明", entry.statement),
+      createField("条件 / 语法", entry.conditions, "detail-section--conditions"),
+      createField("结论 / 用法", entry.conclusion, "detail-section--conclusion"),
+      createDerivation(entry.derivation),
+      createCodeSection(entry.code),
+      createField("易错点", entry.pitfalls, "detail-section--warning"),
+      createField("备注", entry.notes, "detail-section--note"),
+      createSource(entry.source)
+    ];
+    fields.forEach((field) => {
+      if (field) {
+        details.appendChild(field);
+      }
+    });
+
+    article.appendChild(summary);
+    article.appendChild(details);
+    return article;
+  }
+
+  function chapterAnchor(chapter) {
+    if (chapter.kind === "placeholder") {
+      return "chapter-missing";
+    }
+    return `chapter-${String(chapter.number).replace(".", "-")}`;
+  }
+
+  function createPlaceholderSection(chapter) {
+    const section = createElement("section", "chapter-section chapter-placeholder");
+    section.id = chapterAnchor(chapter);
+    section.dataset.chapter = String(chapter.number);
+    const header = createElement("header", "chapter-header");
+    header.appendChild(createElement("p", "chapter-eyebrow", "BEFORE CHAPTER 03 · 留白"));
+    header.appendChild(createElement("h2", "chapter-title", chapter.title || "待补前置章"));
+    const lead = createElement("p", "chapter-lead");
+    appendRichText(lead, chapter.lead || "缺章先留空，不猜内容。");
+    header.appendChild(lead);
+
+    const map = createElement("div", "chapter-map");
+    (chapter.map || []).forEach((item) => {
+      map.appendChild(createElement("span", "chapter-map__item", item));
+    });
+    header.appendChild(map);
+    section.appendChild(header);
+
+    const slot = createElement("div", "placeholder-slot");
+    const marker = createElement("span", "placeholder-slot__index", "空位 00");
+    const title = createElement("strong", "placeholder-slot__title", "这一章先不填内容");
+    const note = createElement(
+      "p",
+      "placeholder-slot__note",
+      "现有三份讲义从第 3 章开始。等拿到缺失章节的原稿，再把定义、例子和易错点补进来。"
+    );
+    slot.appendChild(marker);
+    slot.appendChild(title);
+    slot.appendChild(note);
+    section.appendChild(slot);
+    return section;
+  }
+
+  function createChapterSection(chapter) {
+    if (chapter.kind === "placeholder") {
+      return createPlaceholderSection(chapter);
+    }
+
+    const section = createElement("section", "chapter-section");
+    section.id = chapterAnchor(chapter);
+    section.dataset.chapter = String(chapter.number);
+    if (chapter.color) {
+      section.style.setProperty("--chapter-accent", chapter.color);
+    }
+
+    const header = createElement("header", "chapter-header");
+    header.appendChild(createElement("p", "chapter-eyebrow", chapter.kicker || `CHAPTER ${chapter.number}`));
+    header.appendChild(createElement("h2", "chapter-title", chapter.title));
+
+    if (chapter.lead) {
+      const lead = createElement("p", "chapter-lead");
+      appendRichText(lead, chapter.lead);
+      header.appendChild(lead);
+    }
+    if (chapter.summary) {
+      const summary = createElement("p", "chapter-summary");
+      appendRichText(summary, chapter.summary);
+      header.appendChild(summary);
+    }
+
+    if (chapter.objectives && chapter.objectives.length) {
+      const objectives = createElement("div", "chapter-objectives");
+      objectives.appendChild(createElement("p", "chapter-objectives__title", "这一章要能回答"));
+      const list = createElement("ul", "chapter-objectives__list");
+      chapter.objectives.forEach((item) => {
+        const li = createElement("li");
+        appendRichText(li, item);
+        list.appendChild(li);
+      });
+      objectives.appendChild(list);
+      header.appendChild(objectives);
+    }
+
+    if (chapter.exam) {
+      const exam = createElement("div", "exam-note");
+      exam.appendChild(createElement("span", "exam-note__label", "刷题先练"));
+      const text = createElement("span", "exam-note__text");
+      appendRichText(text, chapter.exam);
+      exam.appendChild(text);
+      header.appendChild(exam);
+    }
+
+    if (chapter.map && chapter.map.length) {
+      const map = createElement("div", "chapter-map");
+      chapter.map.forEach((item, index) => {
+        if (index > 0) {
+          const separator = createElement("span", "chapter-map__separator", "→");
+          separator.setAttribute("aria-hidden", "true");
+          map.appendChild(separator);
+        }
+        map.appendChild(createElement("span", "chapter-map__item", item));
+      });
+      header.appendChild(map);
+    }
+
+    const body = createElement("div", "chapter-body");
+    const entryList = createElement("div", "entry-list");
+    chapter.entries.forEach((entry) => {
+      entryList.appendChild(createEntryCard(entry, chapter));
+    });
+    body.appendChild(entryList);
+    section.appendChild(header);
+    section.appendChild(body);
+    return section;
+  }
+
+  function buildNavigation() {
+    blocks.forEach((chapter) => {
+      const link = createElement("a", "chapter-nav-link");
+      if (chapter.kind === "placeholder") {
+        link.classList.add("chapter-nav-link--placeholder");
+      }
+      link.href = `#${chapterAnchor(chapter)}`;
+      link.appendChild(
+        createElement(
+          "span",
+          "chapter-nav__number",
+          chapter.kind === "placeholder" ? "—" : String(chapter.number)
+        )
+      );
+      link.appendChild(createElement("span", "chapter-nav__title", chapter.title));
+      link.appendChild(
+        createElement(
+          "span",
+          "chapter-nav__count",
+          chapter.kind === "placeholder" ? "待补" : String(chapter.entries.length)
+        )
+      );
+      elements.nav.appendChild(link);
+    });
+  }
+
+  function buildContent() {
+    blocks.forEach((chapter) => {
+      elements.content.appendChild(createChapterSection(chapter));
+    });
+  }
+
+  function toggleCard(card, forceState) {
+    const button = card.querySelector(".entry-summary");
+    const details = card.querySelector(".entry-details");
+    const shouldOpen =
+      forceState === undefined ? button.getAttribute("aria-expanded") !== "true" : forceState;
+    button.setAttribute("aria-expanded", String(shouldOpen));
+    details.hidden = !shouldOpen;
+    card.classList.toggle("is-open", shouldOpen);
+  }
+
+  function updateExpandAllLabel() {
+    const cards = Array.from(document.querySelectorAll(".entry-card")).filter((card) => !card.hidden);
+    const allOpen = cards.length > 0 && cards.every((card) => card.classList.contains("is-open"));
+    elements.expandAll.textContent = allOpen ? "全部收起" : "全部展开";
+    elements.expandAll.dataset.expanded = String(allOpen);
+  }
+
+  function setFilter(type) {
+    state.type = type;
+    Array.from(elements.filterTabs.querySelectorAll(".filter-tab")).forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.filter === type);
+      button.setAttribute("aria-pressed", String(button.dataset.filter === type));
+    });
+    applyFilters();
+  }
+
+  function setActiveNavigation(targetId) {
+    document.querySelectorAll(".chapter-nav-link").forEach((link) => {
+      const isActive = link.getAttribute("href") === `#${targetId}`;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function updateActiveNavigationFromScroll() {
+    if (Date.now() < navigationLockUntil) {
+      return;
+    }
+    const sections = Array.from(document.querySelectorAll(".chapter-section")).filter(
+      (section) => !section.hidden
+    );
+    if (!sections.length) {
+      return;
+    }
+    const threshold = window.innerWidth <= 900 ? 190 : 150;
+    let activeSection = sections[0];
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= threshold) {
+        activeSection = section;
+      }
+    });
+    const nearPageBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    if (nearPageBottom) {
+      activeSection = sections[sections.length - 1];
+    }
+    setActiveNavigation(activeSection.id);
+  }
+
+  function renderSearchResults(query, matchingCards) {
+    elements.searchResults.textContent = "";
+    if (!query) {
+      elements.searchResults.hidden = true;
+      return;
+    }
+    const list = createElement("div", "search-results__list");
+    matchingCards.slice(0, 8).forEach((card) => {
+      const button = createElement("button", "search-result");
+      button.type = "button";
+      button.dataset.target = card.id;
+      const meta = createElement("span", "search-result__meta");
+      meta.appendChild(createElement("span", "search-result__chapter", `§${card.dataset.chapter}`));
+      meta.appendChild(createElement("span", "search-result__label", card.dataset.label));
+      button.appendChild(meta);
+      button.appendChild(createElement("span", "search-result__title", card.dataset.title));
+      list.appendChild(button);
+    });
+    if (matchingCards.length > 8) {
+      list.appendChild(
+        createElement(
+          "p",
+          "search-results__more",
+          `另有 ${matchingCards.length - 8} 条匹配，继续输入关键词可缩小范围。`
+        )
+      );
+    }
+    elements.searchResults.appendChild(list);
+    elements.searchResults.hidden = false;
+  }
+
+  function applyFilters() {
+    const query = state.query.trim().toLowerCase();
+    let visible = 0;
+    const matchingCards = [];
+
+    document.querySelectorAll(".entry-card").forEach((card) => {
+      const matchesType = state.type === "all" || card.dataset.type === state.type;
+      const matchesQuery = !query || card.dataset.search.includes(query);
+      const show = matchesType && matchesQuery;
+      card.hidden = !show;
+      if (show) {
+        visible += 1;
+        matchingCards.push(card);
+        if (query) {
+          toggleCard(card, true);
+          const proofDisclosure = card.querySelector(".proof-disclosure");
+          if (proofDisclosure && card.dataset.derivation.includes(query)) {
+            proofDisclosure.open = true;
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll(".chapter-section").forEach((section) => {
+      if (section.classList.contains("chapter-placeholder")) {
+        section.hidden = Boolean(query) || state.type !== "all";
+        return;
+      }
+      const hasVisibleCards = Array.from(section.querySelectorAll(".entry-card")).some(
+        (card) => !card.hidden
+      );
+      section.hidden = !hasVisibleCards;
+    });
+
+    const countLabel = visible === 1 ? "1 条内容" : `${visible} 条内容`;
+    elements.resultCount.textContent = countLabel;
+    elements.searchStatus.textContent = query ? `${visible} 条匹配` : countLabel;
+    renderSearchResults(query, matchingCards);
+  }
+
+  function openSidebar() {
+    document.body.classList.add("sidebar-open");
+    elements.sidebarToggle.setAttribute("aria-expanded", "true");
+    elements.sidebarBackdrop.hidden = false;
+  }
+
+  function closeSidebar() {
+    document.body.classList.remove("sidebar-open");
+    elements.sidebarToggle.setAttribute("aria-expanded", "false");
+    elements.sidebarBackdrop.hidden = true;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(textarea);
+    return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+  }
+
+  function wireEvents() {
+    elements.content.addEventListener("click", (event) => {
+      const copyButton = event.target.closest(".copy-code");
+      if (copyButton) {
+        const section = copyButton.closest(".detail-section--code");
+        const text = Array.from(section.querySelectorAll("pre code"))
+          .map((node) => node.textContent)
+          .join("\n\n");
+        const original = copyButton.textContent;
+        copyText(text)
+          .then(() => {
+            copyButton.textContent = "已复制";
+            window.setTimeout(() => {
+              copyButton.textContent = original;
+            }, 1400);
+          })
+          .catch(() => {
+            copyButton.textContent = "复制失败";
+            window.setTimeout(() => {
+              copyButton.textContent = original;
+            }, 1400);
+          });
+        return;
+      }
+
+      const summary = event.target.closest(".entry-summary");
+      if (summary) {
+        toggleCard(summary.closest(".entry-card"));
+        updateExpandAllLabel();
+      }
+    });
+
+    elements.search.addEventListener("input", () => {
+      state.query = elements.search.value;
+      applyFilters();
+    });
+    elements.search.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || !state.query.trim()) {
+        return;
+      }
+      const firstMatch = Array.from(document.querySelectorAll(".entry-card")).find(
+        (card) => !card.hidden
+      );
+      if (firstMatch) {
+        event.preventDefault();
+        toggleCard(firstMatch, true);
+        firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    elements.searchResults.addEventListener("click", (event) => {
+      const result = event.target.closest(".search-result");
+      if (!result) {
+        return;
+      }
+      const card = document.getElementById(result.dataset.target);
+      if (card) {
+        toggleCard(card, true);
+        setActiveNavigation(card.closest(".chapter-section").id);
+        card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    elements.filterTabs.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter-tab");
+      if (button) {
+        setFilter(button.dataset.filter);
+      }
+    });
+
+    elements.expandAll.addEventListener("click", () => {
+      const shouldOpen = elements.expandAll.dataset.expanded !== "true";
+      document.querySelectorAll(".entry-card").forEach((card) => {
+        if (!card.hidden) {
+          toggleCard(card, shouldOpen);
+        }
+      });
+      updateExpandAllLabel();
+    });
+
+    elements.sidebarToggle.addEventListener("click", () => {
+      if (document.body.classList.contains("sidebar-open")) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
+    });
+    elements.sidebarBackdrop.addEventListener("click", closeSidebar);
+    elements.sidebar.addEventListener("click", (event) => {
+      const link = event.target.closest(".chapter-nav-link");
+      if (link) {
+        const targetId = link.getAttribute("href").slice(1);
+        navigationLockUntil = Date.now() + 700;
+        setActiveNavigation(targetId);
+        closeSidebar();
+        window.setTimeout(updateActiveNavigationFromScroll, 720);
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeSidebar();
+      }
+    });
+  }
+
+  function wireNavigationTracking() {
+    let framePending = false;
+    const scheduleUpdate = () => {
+      if (framePending) {
+        return;
+      }
+      framePending = true;
+      window.requestAnimationFrame(() => {
+        framePending = false;
+        updateActiveNavigationFromScroll();
+      });
+    };
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    updateActiveNavigationFromScroll();
+  }
+
+  function updateStats() {
+    const entries = chapters.flatMap((chapter) => chapter.entries);
+    const itemCount = entries.length;
+    const formulaCount = entries.filter((entry) => ["formula", "method"].includes(entry.type)).length;
+    document.getElementById("stat-items").textContent = String(itemCount);
+    document.getElementById("stat-formulas").textContent = String(formulaCount);
+    document.getElementById("stat-chapters").textContent = String(chapters.length);
+  }
+
+  function initialize() {
+    buildNavigation();
+    buildContent();
+    wireEvents();
+    wireNavigationTracking();
+    updateStats();
+    updateExpandAllLabel();
+    applyFilters();
+  }
+
+  initialize();
+})();
+
+</script>
+  </body>
+</html>
