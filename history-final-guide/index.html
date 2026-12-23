@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe2">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="小海豹历史书桌：近代史纲要七本题库的本地刷题书桌，325 道去重题，可搜索、自测、记错题。">
+  <meta name="robots" content="noindex, nofollow">
+  <title>小海豹历史书桌 · 近代史纲要题库陪读</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#/home" aria-label="小海豹历史书桌，回到今日">
+        <span class="brand__mark" id="brandMark" aria-hidden="true"></span>
+        <span class="brand__words">
+          <strong>小海豹历史书桌</strong>
+          <small>近代史纲要 · 题库陪读</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/home" data-nav="home">今日</a>
+        <a href="#/banks" data-nav="banks">题库</a>
+        <a href="#/quiz" data-nav="quiz">自测</a>
+        <a href="#/wrong" data-nav="wrong">错题本</a>
+        <a href="#/notes" data-nav="notes">说明</a>
+      </nav>
+      <a class="top-progress" href="#/banks" aria-label="查看已拿下的题" title="标记为“已拿下”的题会记在这里">
+        <span class="top-progress__label">已拿下</span>
+        <span class="top-progress__value"><b id="topMastered">0</b><span id="topTotal">/ 0</span></span>
+        <svg class="progress-ring" viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="progress-ring__track" cx="12" cy="12" r="9"></circle>
+          <circle class="progress-ring__fill" id="topRing" cx="12" cy="12" r="9"></circle>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-content" tabindex="-1">
+    <div class="view-root" id="viewRoot"></div>
+    <noscript>
+      <div class="noscript-card">
+        <strong>需要开启 JavaScript</strong>
+        <p>这是一张在浏览器里自己算分的书桌：刷题、判分和错题本都在本机完成，所以需要开启 JavaScript。开了之后刷新一下就好。</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="footer-seal">
+        <span class="footer-seal__dot" aria-hidden="true"></span>
+        <span>小海豹历史书桌 · 慢慢来，也是在向前</span>
+      </div>
+      <div class="footer-links">
+        <a href="../seal-study-desk/index.html">回小海豹书桌</a>
+        <a href="../chemistry-final-guide/index.html">化学书桌 →</a>
+        <a href="#/notes">来源与隐私</a>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="text-button" id="resetProgress">清空本机进度</button>
+        <p class="local-note">进度只存在这台设备的当前浏览器里，不上传、不同步；和化学书桌各记各的。</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="pet-dock" id="petDock" hidden>
+    <div class="pet-bubble" id="petBubble" role="status" aria-live="polite" hidden>
+      <p id="petBubbleText"></p>
+      <button type="button" class="pet-bubble__quiet" id="petQuietBtn">让我安静 30 分钟</button>
+    </div>
+    <button type="button" class="pet-dock__button" id="petDockButton" aria-label="摸摸小海豹，听它说句话">
+      <span class="pet-dock__halo" aria-hidden="true"></span>
+      <span class="pet-dock__art" id="petDockArt" aria-hidden="true"></span>
+      <span class="pet-dock__tag">小海豹</span>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
