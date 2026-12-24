@@ -201,6 +201,9 @@
   var route = { name: 'home', arg: '' };
   var ui = { query: '', type: 'all', highOnly: false, page: 1, quizCfg: { scope: 'all', type: 'all', count: 10 } };
   var quiz = null;
+  // 题库里的作答只留在本次页面会话里；「已拿下 / 错题本 / 统计」才写入 localStorage。
+  var bankAttempts = {};
+  var bankOpen = {};
   var toastTimer = null, bubbleTimer = null, greetTimer = null, lastPetLine = '';
 
   function readRoute() {
@@ -357,13 +360,71 @@
     return '<p class="q-answer__origin">出处：' + esc(originsLine(q)) + '</p>';
   }
 
+  function picksAreRight(q, picks) {
+    if (!picks || !picks.length) return false;
+    if (q.t === 'multi') {
+      if (picks.length !== q.a.length) return false;
+      for (var i = 0; i < q.a.length; i++) if (picks.indexOf(q.a[i]) === -1) return false;
+      return true;
+    }
+    return q.a.length === 1 && picks.length === 1 && picks[0] === q.a[0];
+  }
+
+  function bankFeedbackHtml(q, correct) {
+    var icon = correct ? '✓' : '×';
+    var title;
+    if (correct) title = '答对了，这题拿下了。';
+    else if (q.t === 'multi') title = '差一点。多选题要全选对才算对，这题已收进错题本。';
+    else if (q.t === 'short') title = '没关系，这题已收进错题本，过一会儿再来翻翻。';
+    else title = '答错了，这题已收进错题本。';
+    return '<div class="quiz-feedback bank-feedback ' + (correct ? 'is-correct' : 'is-wrong') + '" role="status" aria-live="polite">' +
+      '<div class="quiz-feedback__title"><span class="quiz-feedback__icon" aria-hidden="true">' + icon + '</span><span>' + title + '</span></div>' +
+      '<button type="button" class="mini-btn bank-feedback__retry" data-action="bank-retry" data-qid="' + esc(q.id) + '">再做一次</button>' +
+      '</div>';
+  }
+
   function qCardHtml(q) {
     var wrong = isWrong(q.id);
     var mastered = !!state.mastered[q.id];
     var repro = distinctBankCount(q) > 1 ? '<span class="q-repro">' + distinctBankCount(q) + ' 个题库收录</span>' : '';
-    var opts = q.o.map(function (o) {
-      return '<div class="q-opt"><span class="q-opt__key">' + esc(o[0]) + '</span><span class="q-opt__text">' + esc(o[1]) + '</span></div>';
-    }).join('');
+    var attempt = bankAttempts[q.id] || null;
+    var submitted = !!(attempt && attempt.submitted);
+    var picked = attempt ? attempt.picks : [];
+    var detailsOpen = !!bankOpen[q.id];
+    var opts = '';
+    if (q.t !== 'short') {
+      opts = '<div class="option-list q-card__options" role="group" aria-label="选项">' + optionsFor(q).map(function (o) {
+        var key = o[0];
+        var isPicked = picked.indexOf(key) !== -1;
+        var cls = 'option-btn';
+        var letter = key;
+        if (q.t === 'judge') letter = key === '正确' ? '对' : '错';
+        if (!submitted) {
+          if (isPicked) cls += ' is-selected';
+        } else {
+          var keyRight = q.a.indexOf(key) !== -1;
+          if (keyRight) cls += ' is-correct';
+          else if (isPicked) cls += ' is-wrong';
+          else cls += ' is-other';
+          if (q.t === 'multi' && isPicked) cls += ' is-selected';
+        }
+        return '<button type="button" class="' + cls + '" data-action="bank-pick" data-qid="' + esc(q.id) + '" data-key="' + esc(key) + '" aria-pressed="' + (isPicked ? 'true' : 'false') + '"' + (submitted ? ' disabled' : '') + '><span class="option-letter">' + esc(letter) + '</span><span class="option-text">' + esc(o[1]) + '</span></button>';
+      }).join('') + '</div>';
+    }
+    var attemptHtml = '';
+    if (q.t === 'multi') {
+      if (submitted) attemptHtml = bankFeedbackHtml(q, !!attempt.correct);
+      else attemptHtml = '<div class="q-attempt-bar"><span class="q-attempt-bar__hint">多选题：选出所有正确选项后提交，全对才算对</span><div class="q-attempt-bar__buttons"><button type="button" class="mini-btn mini-btn--primary" data-action="bank-submit-multi" data-qid="' + esc(q.id) + '"' + (picked.length ? '' : ' disabled') + '>提交答案</button></div></div>';
+    } else if (q.t === 'single' || q.t === 'judge') {
+      if (submitted) attemptHtml = bankFeedbackHtml(q, !!attempt.correct);
+      else attemptHtml = '<div class="q-attempt-bar"><span class="q-attempt-bar__hint">' + (q.t === 'judge' ? '判断题：点一下你的选择就会判分' : '单选题：点一下你的选择就会判分') + '</span></div>';
+    }
+    var shortPrompt = q.t === 'short' && !submitted ? '<p class="bank-short-prompt">简答题：先自己在纸上写下关键词，再点开下面“看答案' + (q.e ? '与解析' : '') + '”，对照参考答案给自己评一评。</p>' : '';
+    var shortAssess = '';
+    if (q.t === 'short') {
+      if (submitted) shortAssess = bankFeedbackHtml(q, !!attempt.correct);
+      else shortAssess = '<div class="q-attempt-self"><span>和参考答案对一下：</span><button type="button" class="self-btn self-btn--right" data-action="bank-short-self" data-self="right" data-qid="' + esc(q.id) + '">我答对了</button><button type="button" class="self-btn self-btn--wrong" data-action="bank-short-self" data-self="wrong" data-qid="' + esc(q.id) + '">没答全 / 答错了</button></div>';
+    }
     return `
 <article class="q-card" data-qid="${esc(q.id)}">
   <div class="q-card__top">
@@ -372,8 +433,9 @@
     ${repro}
   </div>
   <h3 class="q-stem">${esc(q.s)}</h3>
-  ${opts ? `<div class="q-options">${opts}</div>` : ''}
-  <details class="q-answer">
+  ${opts}
+  ${q.t === 'short' ? shortPrompt : attemptHtml}
+  <details class="q-answer" data-qid="${esc(q.id)}"${detailsOpen ? ' open' : ''}>
     <summary>看答案${q.e ? '与解析' : ''}</summary>
     <div class="q-answer__body">
       ${answerBodyHtml(q)}
@@ -381,6 +443,7 @@
       ${originNoteHtml(q)}
     </div>
   </details>
+  ${q.t === 'short' ? shortAssess : ''}
   <div class="q-card__foot">
     <button type="button" class="mini-btn mini-btn--wrong ${wrong ? 'is-on' : ''}" data-action="toggle-wrong" data-qid="${esc(q.id)}" aria-pressed="${wrong}">${wrong ? '已在错题本 · 点击移出' : '收进错题本'}</button>
     <button type="button" class="mini-btn ${mastered ? 'is-on' : ''}" data-action="toggle-mastered" data-qid="${esc(q.id)}" aria-pressed="${mastered}">${mastered ? '已拿下 ✓' : '标记已拿下'}</button>
@@ -492,8 +555,8 @@
     <p class="how-strip__lead">不用按顺序，也不用一次做完。每一道“拿下”，小海豹都会记着。</p>
   </div>
   <ol class="how-steps">
-    <li class="how-step"><b>01</b><strong>选一本顺眼的</strong><span>七本题库都能单独翻，也能在“自测”里跨库抽题。</span></li>
-    <li class="how-step"><b>02</b><strong>先想，再看答案</strong><span>单选、判断点一下就判；多选选齐再提交；简答自己对照参考答案。</span></li>
+    <li class="how-step"><b>01</b><strong>选一本顺眼的</strong><span>七本题库都能单独翻、直接做题，也能在“自测”里自定题量抽题。</span></li>
+    <li class="how-step"><b>02</b><strong>先想，再看答案</strong><span>题库卡片上直接作答：单选、判断点一下就判，多选选齐再提交，简答自己对照参考答案；想先看答案也随时点得开。</span></li>
     <li class="how-step"><b>03</b><strong>错的留下，对的拿下</strong><span>答错自动进错题本，答对自动移出并标记“已拿下”。进度只存在这台设备。</span></li>
   </ol>
 </section>`;
@@ -680,8 +743,16 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
     return ids;
   }
 
+  function normalizeCount(value) {
+    var n = Math.floor(Number(value));
+    if (!isFinite(n) || n < 1) return 1;
+    if (n > TOTAL) return TOTAL;
+    return n;
+  }
+
   function renderQuizSetup() {
     var cfg = ui.quizCfg;
+    cfg.count = normalizeCount(cfg.count);
     var wrongCount = state.wrong.length;
     var scopeOpts = '<option value="all"' + (cfg.scope === 'all' ? ' selected' : '') + '>全部题库（' + TOTAL + ' 道）</option>' +
       '<option value="high"' + (cfg.scope === 'high' ? ' selected' : '') + '>只看多库高频（' + (DATA.meta.highfreqCount != null ? DATA.meta.highfreqCount : 126) + ' 道）</option>' +
@@ -693,15 +764,12 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       TYPE_ORDER.map(function (t) {
         return '<option value="' + t + '"' + (cfg.type === t ? ' selected' : '') + '>' + TYPE_LABEL[t] + '</option>';
       }).join('');
-    var countOpts = [5, 10, 20, 30, 40].map(function (n) {
-      return '<option value="' + n + '"' + (Number(cfg.count) === n ? ' selected' : '') + '>' + n + ' 道</option>';
-    }).join('');
     return `
 <section class="page-head tone-ochre">
   <div class="page-head__copy">
     <span class="eyebrow">自测 · 抽一小把题，试个手感</span>
     <h1>来一小把，<em>试个手感</em></h1>
-    <p class="page-lead">从 325 道里随机抽题，做错了自动收进错题本，做对了自动标记“已拿下”。单选、判断点一下就判；多选选齐再提交；简答题先自己写，再对照参考答案自评。</p>
+    <p class="page-lead">从 325 道里随机抽题，题量随你定（1–325 道）。做错了自动收进错题本，做对了自动标记“已拿下”。单选、判断点一下就判；多选选齐再提交；简答题先自己写，再对照参考答案自评。</p>
   </div>
   <div class="page-head__stamp" aria-hidden="true"><span>去重题库<b>${TOTAL}</b>道</span></div>
 </section>
@@ -718,8 +786,8 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       <label class="quiz-setup__field"><span class="quiz-setup__label">题型</span>
         <select class="quiz-select" id="quizType" data-quiz-field="type">${typeOpts}</select>
       </label>
-      <label class="quiz-setup__field"><span class="quiz-setup__label">题数</span>
-        <select class="quiz-select" id="quizCount" data-quiz-field="count">${countOpts}</select>
+      <label class="quiz-setup__field"><span class="quiz-setup__label">题数（1–${TOTAL} 道，可自定义）</span>
+        <input class="quiz-select quiz-count-input" id="quizCount" data-quiz-field="count" type="number" min="1" max="${TOTAL}" step="1" inputmode="numeric" autocomplete="off" value="${normalizeCount(cfg.count)}" aria-label="自定义题数，1 到 ${TOTAL} 道">
       </label>
     </div>
     <p class="quiz-setup__note" id="quizPoolInfo" role="status" aria-live="polite"></p>
@@ -735,21 +803,24 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
     var btn = document.getElementById('quizStartBtn');
     if (!info) return;
     var pool = poolFor(ui.quizCfg);
-    var take = Math.min(pool.length, Number(ui.quizCfg.count) || 10);
+    var wanted = normalizeCount(ui.quizCfg.count);
+    var take = Math.min(pool.length, wanted);
     if (!pool.length) {
       info.textContent = '这个范围里暂时没有题。换个范围或题型试试。';
       if (btn) btn.disabled = true;
       return;
     }
     if (btn) btn.disabled = false;
-    info.textContent = '这个范围有 ' + pool.length + ' 道可抽；本次会随机抽 ' + take + ' 道' + (pool.length < Number(ui.quizCfg.count) ? '（不够就全带上）' : '') + '。';
+    info.textContent = '这个范围有 ' + pool.length + ' 道可抽；本次会随机抽 ' + take + ' 道' + (pool.length < wanted ? '（不够就全带上）' : '') + '。';
   }
 
   function startQuiz(cfg) {
     var pool = poolFor(cfg);
     if (!pool.length) { toast('这个范围里暂时没有题，换一个试试。'); return; }
-    var ids = shuffle(pool.slice()).slice(0, Math.min(Number(cfg.count) || 10, pool.length));
-    quiz = { ids: ids, index: 0, picks: {}, submitted: {}, correct: {}, recorded: {}, finished: false, cfg: cfg };
+    var wanted = normalizeCount(cfg.count);
+    var nextCfg = { scope: cfg.scope, type: cfg.type, count: wanted };
+    var ids = shuffle(pool.slice()).slice(0, Math.min(wanted, pool.length));
+    quiz = { ids: ids, index: 0, picks: {}, submitted: {}, correct: {}, recorded: {}, finished: false, cfg: nextCfg };
     route = { name: 'quiz', arg: '' };
     if (location.hash !== '#/quiz') {
       history.replaceState(null, '', '#/quiz');
@@ -977,6 +1048,8 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       <li><b>单选、判断：</b>点选后立刻判分。选对就拿下，选错就自动收进错题本。</li>
       <li><b>多选：</b>可以选多个，点“提交答案”才判。全选对才算对；少选、错选、多选都算错。</li>
       <li><b>简答：</b>先自己写关键词，点“看参考答案”后自评。自评“我答对了”计为答对；否则算错并收进错题本。只有 1 道简答，它是伟大建党精神那道。</li>
+      <li><b>题库里也能直接做：</b>题库和错题本的卡片上同样按上面的规则作答；想先看答案，随时点开“看答案与解析”，不会自动判分。每题答完可以“再做一次”，每次判分都计入累计作答与正确率。</li>
+      <li><b>自测题量：</b>1–325 道之间任意整数；题量超过当前范围可抽的数量时，就把范围内能抽的题全带上。</li>
       <li><b>“已拿下”和错题本：</b>答对会自动标记“已拿下”并移出错题本；答错会自动收进错题本并取消“已拿下”。题库里也能手动标记或移出。</li>
       <li><b>“多库高频”：</b>只是“同一道题在 ≥2 个题库里出现过”，共 ${DATA.meta.highfreqCount != null ? DATA.meta.highfreqCount : 126} 道；不是押题，也不保证考试一定考。</li>
       <li><b>不补造：</b>原文件里的跳号、重号都按原样说明，不替它补题或改编号。</li>
@@ -1068,6 +1141,64 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       saveState(); render(); return;
     }
 
+    /* --- library cards: answer right here --- */
+    if (action === 'bank-pick') {
+      var bqid = el.getAttribute('data-qid');
+      var bq = Q_BY_ID[bqid];
+      if (!bq || bq.t === 'short') return;
+      var batt = bankAttempts[bqid] || (bankAttempts[bqid] = { picks: [], submitted: false, correct: undefined });
+      if (batt.submitted) return;
+      var bkey = el.getAttribute('data-key');
+      if (bq.t === 'multi') {
+        if (batt.picks.indexOf(bkey) === -1) batt.picks.push(bkey);
+        else batt.picks = batt.picks.filter(function (k) { return k !== bkey; });
+        render();
+      } else {
+        batt.picks = [bkey];
+        batt.submitted = true;
+        batt.correct = picksAreRight(bq, batt.picks);
+        bankOpen[bqid] = true;
+        recordResult(bq, batt.correct);
+        toast(batt.correct ? '答对了，已标记“已拿下”' : '答错了，已收进错题本');
+        render();
+      }
+      return;
+    }
+    if (action === 'bank-submit-multi') {
+      var mqid = el.getAttribute('data-qid');
+      var mq = Q_BY_ID[mqid];
+      var matt = bankAttempts[mqid];
+      if (!mq || mq.t !== 'multi' || !matt || matt.submitted || !matt.picks.length) return;
+      matt.submitted = true;
+      matt.correct = picksAreRight(mq, matt.picks);
+      bankOpen[mqid] = true;
+      recordResult(mq, matt.correct);
+      toast(matt.correct ? '答对了，已标记“已拿下”' : '答错了，已收进错题本');
+      render();
+      return;
+    }
+    if (action === 'bank-short-self') {
+      var sqid = el.getAttribute('data-qid');
+      var sq = Q_BY_ID[sqid];
+      var satt = bankAttempts[sqid] || (bankAttempts[sqid] = { picks: [], submitted: false, correct: undefined });
+      if (!sq || sq.t !== 'short' || satt.submitted) return;
+      satt.submitted = true;
+      satt.correct = el.getAttribute('data-self') === 'right';
+      bankOpen[sqid] = true;
+      recordResult(sq, satt.correct);
+      toast(satt.correct ? '已标记“已拿下”' : '已收进错题本');
+      render();
+      return;
+    }
+    if (action === 'bank-retry') {
+      var rqid = el.getAttribute('data-qid');
+      if (!Q_BY_ID[rqid]) return;
+      delete bankAttempts[rqid];
+      bankOpen[rqid] = false;
+      render();
+      return;
+    }
+
     if (action === 'set-type') {
       ui.type = el.getAttribute('data-type') || 'all';
       ui.page = 1;
@@ -1100,7 +1231,14 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       return;
     }
 
-    if (action === 'start-quiz') { startQuiz({ scope: ui.quizCfg.scope, type: ui.quizCfg.type, count: Number(ui.quizCfg.count) || 10 }); return; }
+    if (action === 'start-quiz') {
+      var wantedCount = normalizeCount(ui.quizCfg.count);
+      ui.quizCfg.count = wantedCount;
+      var countInput = document.getElementById('quizCount');
+      if (countInput) countInput.value = String(wantedCount);
+      startQuiz({ scope: ui.quizCfg.scope, type: ui.quizCfg.type, count: wantedCount });
+      return;
+    }
     if (action === 'quick-quiz') {
       var mode = el.getAttribute('data-mode');
       if (mode === 'high') startQuiz({ scope: 'high', type: 'all', count: 10 });
@@ -1112,7 +1250,7 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
     }
     if (action === 'retry-quiz') {
       if (!quiz) return;
-      startQuiz({ scope: quiz.cfg.scope, type: quiz.cfg.type, count: Number(quiz.cfg.count) || 10 });
+      startQuiz({ scope: quiz.cfg.scope, type: quiz.cfg.type, count: normalizeCount(quiz.cfg.count) });
       return;
     }
     if (action === 'leave-quiz') {
@@ -1203,6 +1341,9 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       ui.query = e.target.value;
       ui.page = 1;
       refreshBankResults();
+    } else if (e.target && e.target.id === 'quizCount') {
+      ui.quizCfg.count = e.target.value;
+      updateQuizCount();
     }
   });
 
@@ -1210,11 +1351,22 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
     var t = e.target;
     if (!t || !t.getAttribute || !t.getAttribute('data-quiz-field')) return;
     var field = t.getAttribute('data-quiz-field');
-    if (field === 'count') ui.quizCfg.count = Number(t.value) || 10;
-    else if (field === 'scope') ui.quizCfg.scope = t.value;
+    if (field === 'count') {
+      var n = normalizeCount(t.value);
+      ui.quizCfg.count = n;
+      if (String(t.value).trim() !== String(n)) t.value = String(n);
+    } else if (field === 'scope') ui.quizCfg.scope = t.value;
     else if (field === 'type') ui.quizCfg.type = t.value;
     updateQuizCount();
   });
+
+  // <details> 的 toggle 不冒泡，用捕获阶段记住每张卡答案区的开合，作答重绘时保持展开。
+  root.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.matches && d.matches('details.q-answer[data-qid]')) {
+      bankOpen[d.getAttribute('data-qid')] = d.open;
+    }
+  }, true);
 
   function petFromDock() {
     var btn = document.getElementById('petDockButton');
@@ -1247,6 +1399,8 @@ ${pagerHtml(ui.page, pages, ids.length)}`;
       if (!window.confirm('清空历史书桌的全部本机进度？这只会清掉“已拿下”、错题本和统计，不会动题目，也不会动化学书桌。')) return;
       state = defaultState();
       quiz = null;
+      bankAttempts = {};
+      bankOpen = {};
       saveState();
       render();
       toast('历史书桌的本机进度已清空');

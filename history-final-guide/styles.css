@@ -1899,6 +1899,26 @@ details.q-answer > summary:focus-visible { outline: 2px solid var(--coral); outl
 .quiz-review__item summary .review-mark { flex-shrink: 0; }
 .quiz-review__body .ans-text { font-size: 13px; }
 
+/* ---------- library cards: answer right on the card ---------- */
+.q-card .q-card__options { gap: 6px; margin-bottom: 10px; }
+.q-card .option-btn { padding: 9px 12px; border-radius: 11px; gap: 10px; font-size: 13px; line-height: 1.7; }
+.q-card .option-letter { width: 25px; height: 25px; margin-top: 1px; font-size: 12px; }
+.q-card .option-text { min-width: 0; overflow-wrap: anywhere; }
+/* 按钮紧跟文案靠左排：右下角有固定的小海豹，靠右的按钮在页面底部会被它压住。 */
+.bank-feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 12px; margin: 4px 0 8px; padding: 10px 13px; border-radius: 12px; }
+.bank-feedback .quiz-feedback__title { margin: 0; font-size: 13px; }
+.bank-feedback__retry { flex-shrink: 0; background: rgba(255, 252, 246, .75); }
+.q-attempt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 12px; margin: 0 0 8px; }
+.q-attempt-bar__hint { font-size: 12px; line-height: 1.7; color: var(--muted); }
+.q-attempt-bar__buttons { display: flex; gap: 8px; }
+.mini-btn--primary { background: var(--ink); border-color: var(--ink); color: #fff8ec; }
+.mini-btn--primary:hover:not(:disabled) { background: #4a3021; border-color: #4a3021; color: #fff8ec; }
+.bank-short-prompt { margin: 0 0 6px; font-size: 12.5px; line-height: 1.85; color: var(--muted); }
+.q-attempt-self { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.q-attempt-self .self-btn { min-height: 32px; padding: 4px 12px; }
+.quiz-count-input { padding-right: 34px; cursor: text; }
+.quiz-count-input::-webkit-inner-spin-button { opacity: 1; }
+
 /* ---------- pet dock ---------- */
 .pet-bubble {
   background: var(--surface);
