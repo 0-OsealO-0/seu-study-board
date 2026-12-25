@@ -18,6 +18,11 @@
       title: "第三章",
       subtitle: "一元函数积分学"
     },
+    "4": {
+      number: "4",
+      title: "第四章",
+      subtitle: "常微分方程"
+    }
   };
   chapters.forEach((chapter) => {
     chapter.bookChapter = String(chapter.bookChapter || chapter.number).split(".")[0];
