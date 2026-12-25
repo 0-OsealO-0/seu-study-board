@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C++程序设计 课后复习题</title>
+  <style>
+    :root { --bg:#f4f6f8; --surface:#fff; --text:#18212b; --muted:#5f6b76; --line:#d9e0e6; --blue:#1769aa; --amber:#9a6500; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",sans-serif; line-height:1.65; }
+    .page { width:min(900px,calc(100% - 32px)); margin:0 auto; padding:28px 0 48px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    .subtitle,.meta { color:var(--muted); }
+    .notice { margin:20px 0; padding:14px 16px; border-left:4px solid var(--amber); background:#fbf0d5; border-radius:5px; }
+    ol { margin:0; padding:18px 18px 8px 46px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    li { margin-bottom:16px; }
+    .answers { margin-top:28px; }
+    .answers h2 { margin:0 0 6px; font-size:21px; }
+    .answers .hint { margin:0 0 14px; color:var(--muted); font-size:14px; }
+    details { margin-bottom:10px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
+    summary { cursor:pointer; color:var(--blue); font-weight:600; }
+    details p { margin:10px 0 2px; white-space:pre-wrap; }
+    @media (max-width:620px) { .page { width:min(100% - 20px,900px); padding-top:18px; } h1 { font-size:23px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>C++程序设计 课后复习题</h1>
+    <p class="subtitle">2026-12-26 课堂内容。先独立作答，不查课件或答案。</p>
+    <p class="meta">共 12 题</p>
+    <div class="notice">先遮住答案独立作答：折半题把每一轮的 low、high、mid、a[mid] 写在纸上；排序题先写出每一趟后的数组再对答案；排序代码题先写核心循环再检查边界。做完后展开答案逐题核对，错题回到 notes.md 对应小节重读，再把第几题错、错因和正确规则记下来。</div>
+    <ol><li id="q1">折半查找对数据有什么前提？为什么比较后要把区间改成 [low, mid-1] 或 [mid+1, high]，而不是继续保留 mid？low &gt; high 说明什么？</li>
+<li id="q2">有序数组 a = {2, 3, 5, 8, 10, 15, 16, 18, 24, 28, 30}，下标 0–10。按折半查找（mid=(low+high)/2，整数除法）查 x=8，请列出每一轮的 low、high、mid、a[mid] 以及区间如何移动，最后返回什么？一共比较了几次？</li>
+<li id="q3">仍用有序数组 a = {2, 3, 5, 8, 10, 15, 16, 18, 24, 28, 30} 查 x=14。请写出每轮的 low、high、mid、a[mid] 和移动方向；循环/递归在什么条件下停止，返回什么？</li>
+<li id="q4">读递归版 Binarysearch：
+int Binarysearch(const int slist[], const int &amp;x, const int low, const int high) {
+    int mid = -1;
+    if (low &lt;= high) {
+        mid = (low + high) / 2;
+        if (slist[mid] &lt; x) mid = Binarysearch(slist, x, mid + 1, high);
+        else if (x &lt; slist[mid]) mid = Binarysearch(slist, x, low, mid - 1);
+    }
+    return mid;
+}
+回答：① mid 为什么要初始化成 -1？② 当 slist[mid] == x 时函数走哪条分支、为什么能返回正确下标？③ 若把两个递归调用前的 “mid =” 去掉，会发生什么？④ 找不到时 -1 是怎么一层层传回来的？</li>
+<li id="q5">默写折半查找的迭代版：int Binarysearch(const int slist[], const int x, const int n)，要求 slist 为升序数组、找不到返回 -1。写出初始值、while 条件和三个分支，并说明为什么 high 的初值是 n-1。</li>
+<li id="q6">对 a = {8, 6, 7, 9, 4, 5, 2} 做直接插入排序（升序）。写出 i=1,2,…,6 每一趟结束后的数组状态，并指出哪些趟没有发生元素移动。</li>
+<li id="q7">InsertSort 的内层是：while (j &gt; 0 &amp;&amp; temp &lt; slist[j-1]) { slist[j] = slist[j-1]; j--; } slist[j] = temp;。请回答：① 为什么 j&gt;0 必须写在 temp&lt;slist[j-1] 前面？② 循环结束时 j 指向什么？③ 若把 temp&lt;slist[j-1] 的 &lt; 改成 &lt;=，排序结果还对吗？相等元素的相对次序会怎样？</li>
+<li id="q8">冒泡排序（本讲代码）升序时，内层为什么写 for (j=n-1; j&gt;i; j--) 从后向前扫？第 i 趟结束后哪个元素已确定在最终位置？noswap 标志的作用是什么，为什么它必须在外层循环体内、每趟开始时重新赋值为 true？</li>
+<li id="q9">按本讲冒泡代码，对 a = {15, 18, 5, 9, 23, 10, 13, 7, 16} 做升序排序。写出第一趟（i=0）结束后数组的状态、第一趟发生的交换次数，以及哪些 j 的相邻比较发生了交换；第一趟结束 noswap 是什么值？</li>
+<li id="q10">对 a = {45, 64, 24, 72, 18, 8} 做直接选择排序（升序，n=6）。逐趟写出 i、待排区 a[i..5] 中的最小值及其下标 k、是否交换、该趟结束后的数组；一共几趟？哪几趟 k==i？</li>
+<li id="q11">在直接插入、冒泡（带 noswap 早停）、直接选择三种排序中：① 哪种在数据已经基本有序时还能利用有序性、最好情况只需 O(n) 次比较？② 哪种比较次数与输入顺序无关、最好最坏都是 O(n^2)？③ 哪两种是稳定的、哪种不稳定？④ 哪种每趟最多交换一次、总交换次数不超过 n-1？</li>
+<li id="q12">默写升序直接插入排序：void InsertSort(int slist[], int n)。要求写出 temp 的保存、内层 while 的两个条件、元素的移动以及最后放回 temp 的位置；并指出最坏与最好情况的时间复杂度。</li></ol>
+    <section class="answers">
+      <h2>答案与要点</h2>
+      <p class="hint">先独立作答，再逐题展开对照；写错的题回 notes.md 找对应小节重读一遍。</p>
+<details><summary>第 1 题</summary><p>前提是数据有序（本讲按升序）。折半查找把候选范围看成闭区间 [low, high]，先算 mid=(low+high)/2 并比较 a[mid] 与 x：相等就返回 mid；若 a[mid] 大于 x，x 只可能在左半 [low, mid-1]；若 a[mid] 小于 x，x 只可能在右半 [mid+1, high]。mid 已经比较过且不相等，不可能是答案，所以必须排除在外；如果写成 high=mid 或 low=mid，区间没有真正缩小，当 low==high==mid 时会一直用同一个 mid 循环或递归，停不下来。若最后 low&gt;high，说明闭区间里已经没有元素（候选集合为空），查找失败，返回 -1。</p></details>
+<details><summary>第 2 题</summary><p>初始 low=0，high=10。
+第 1 轮：mid=(0+10)/2=5，a[5]=15。15&gt;8，目标只可能在左半，令 high=mid-1=4，区间 [0,4]。
+第 2 轮：low=0，high=4，mid=(0+4)/2=2，a[2]=5。5&lt;8，目标只可能在右半，令 low=mid+1=3，区间 [3,4]。
+第 3 轮：low=3，high=4，mid=(3+4)/2=3，a[3]=8，与 x 相等，返回下标 3。
+共比较 3 次（15 → 5 → 8）。</p></details>
+<details><summary>第 3 题</summary><p>初始 low=0，high=10。
+第 1 轮：mid=5，a[5]=15&gt;14 → high=4，区间 [0,4]。
+第 2 轮：low=0，high=4，mid=2，a[2]=5&lt;14 → low=3，区间 [3,4]。
+第 3 轮：low=3，high=4，mid=3，a[3]=8&lt;14 → low=4，区间 [4,4]。
+第 4 轮：low=4，high=4，mid=4，a[4]=10&lt;14 → low=5，此时 low=5&gt;high=4，区间为空。
+停止查找（迭代版跳出 while，递归版在 low&gt;high 的那层直接返回），返回 -1 表示 14 不存在。共比较 4 次。注意最后一定要等 low&gt;high 才能下结论，不能因为某次没碰上就提前说找不到。</p></details>
+<details><summary>第 4 题</summary><p>① mid 初始化为 -1 是“没找到”的标记：当 low&gt;high（空区间）时不进入 if，直接 return mid，返回的就是 -1；递归调用失败时也会把这个 -1 接回父层。② 相等时 slist[mid]&lt;x 与 x&lt;slist[mid] 都不成立，两个 if 都不执行，mid 保留本层 (low+high)/2 算出的中点下标，随后 return mid，正好是找到的下标。③ 去掉 “mid =” 后，父层虽然做了递归，却不接收返回值，返回的仍是父层自己的 mid，而不是子问题找到的下标；例如在 {3,5,8,10,21,34,56,66,89,90} 中找 34，最终会返回 7 而不是 5。④ 当区间为空（low&gt;high）的那层不进入 if，自己的 mid=-1，return -1；父层执行 mid = Binarysearch(...) 把 -1 赋给自己的 mid，再 return mid，这样 -1 逐层向上传回最初的调用者。</p></details>
+<details><summary>第 5 题</summary><p>int Binarysearch(const int slist[], const int x, const int n)
+{
+    int high = n - 1, low = 0, mid;
+    while (low &lt;= high)
+    {
+        mid = (low + high) / 2;
+        if (x &lt; slist[mid]) high = mid - 1;
+        else if (slist[mid] &lt; x) low = mid + 1;
+        else return mid;
+    }
+    return -1;
+}
+说明：n 个元素的下标是 0..n-1，所以 high 的初值是 n-1；low&lt;=high 表示闭区间里还有元素，low==high 时还剩一个元素必须继续比。每轮先算中点：x 比中点小就去左半并令 high=mid-1；x 比中点大就去右半并令 low=mid+1；相等马上 return mid。循环因 low&gt;high 结束时说明区间为空，return -1。</p></details>
+<details><summary>第 6 题</summary><p>初始：有序前缀是 [8]。
+i=1：temp=6，8 后移，6 放到最前 → {6, 8, 7, 9, 4, 5, 2}。
+i=2：temp=7，7&lt;8 所以 8 后移，7&gt;6 停 → {6, 7, 8, 9, 4, 5, 2}。
+i=3：temp=9，9 不小于 8，立刻停 → {6, 7, 8, 9, 4, 5, 2}（本趟无移动）。
+i=4：temp=4，依次比 9、8、7、6 都小，它们各后移一格 → {4, 6, 7, 8, 9, 5, 2}。
+i=5：temp=5，9、8、7、6 后移，停在 4 后面 → {4, 5, 6, 7, 8, 9, 2}。
+i=6：temp=2，前面 6 个元素全部后移，2 放到最前 → {2, 4, 5, 6, 7, 8, 9}。
+只有 i=3（temp=9）那趟没有移动元素；每趟结束时有序前缀长度为 i+1。</p></details>
+<details><summary>第 7 题</summary><p>① 这两个条件用 &amp;&amp; 连接，&amp;&amp; 从左到右求值且是短路：当 j==0 时第一个条件已为假，不再计算第二个条件 slist[j-1]，就不会访问下标 -1。若把比较写在前面，j==0 时会先读 slist[-1]，越界访问，结果未定义。② 循环结束时，j 就是 temp 应该插入的位置：下标 j..i-1 上比 temp 大的元素都已经向右挪了一格，下标 0..j-1 的元素都不大于 temp（严格按 &lt; 时遇到相等就停），所以把 temp 写回 slist[j] 正好。③ 改成 &lt;= 后，等于 temp 的元素也会被右移，temp 会被放到相等元素的前面，相等元素的相对次序被颠倒，稳定性被破坏；数组仍然是升序的，排序结果本身正确。原版用严格小于，相等时停止、不移动，保持稳定。</p></details>
+<details><summary>第 8 题</summary><p>升序时若相邻两项满足 slist[j] &lt; slist[j-1]（即前者大于后者，逆序）就交换它们；内层 j 从 n-1 递减到 i+1，相当于从数组末尾向前比较相邻两项，较小的元素一路向低下标“冒”，所以第 i 趟结束后，当前未排部分 a[i..n-1] 里的最小值被放到 a[i]，最终位置确定；前面 0..i-1 已经是更小的有序元素，不用再碰。
+noswap 用来记录“本趟有没有发生过交换”：每趟开始先设为 true，内层只要交换过一次就改成 false；整趟结束仍是 true，说明相邻元素处处有序，整个数组已经升序，可以直接 break 提前结束。
+如果只在所有循环开始前设一次 true，那么只要前面的某一趟交换过，noswap 就永远是 false，后面即使数组已经有序也不会 break，排序结果仍正确但会多跑完剩下的趟，失去早停的好处。</p></details>
+<details><summary>第 9 题</summary><p>第一趟 j 从 8 到 1：
+j=8：a[8]=16 与 a[7]=7，16&lt;7 不成立，不交换。
+j=7：a[7]=7 &lt; a[6]=13，交换，7 左移。
+j=6：a[6]=7 &lt; a[5]=10，交换。
+j=5：a[5]=7 &lt; a[4]=23，交换。
+j=4：a[4]=7 &lt; a[3]=9，交换。
+j=3：a[3]=7 与 a[2]=5，7&lt;5 不成立，不交换。
+j=2：a[2]=5 &lt; a[1]=18，交换。
+j=1：a[1]=5 &lt; a[0]=15，交换。
+交换的 j 是 7、6、5、4、2、1，共 6 次交换（9 次比较）。第一趟结束数组为 {5, 15, 18, 7, 9, 23, 10, 13, 16}，最小值 5 已到 a[0]。本趟发生过交换，noswap=false，不会提前结束。</p></details>
+<details><summary>第 10 题</summary><p>i=0：待排区 45 64 24 72 18 8，最小值 8 下标 5；与 a[0]=45 交换 → {8, 64, 24, 72, 18, 45}。
+i=1：待排区 64 24 72 18 45，最小值 18 下标 4；与 a[1]=64 交换 → {8, 18, 24, 72, 64, 45}。
+i=2：待排区 24 72 64 45，最小值 24 下标 2（k==i）；不交换 → {8, 18, 24, 72, 64, 45}。
+i=3：待排区 72 64 45，最小值 45 下标 5；与 a[3]=72 交换 → {8, 18, 24, 45, 64, 72}。
+i=4：待排区 64 72，最小值 64 下标 4（k==i）；不交换 → {8, 18, 24, 45, 64, 72}。
+i 到 n-2=4 结束，共 5 趟；最后一个元素 72 自然就位。k==i 的是 i=2 与 i=4。</p></details>
+<details><summary>第 11 题</summary><p>① 直接插入排序和带 noswap 早停的冒泡排序。插入排序在已升序时每趟只比较一次（temp 与紧邻前一个元素比较后立即停，不移动），共 n-1 次比较，O(n)；带早停的冒泡在已升序时只跑第 1 趟、比较 n-1 次、无交换后 break，也是 O(n)。② 直接选择排序：不管数据是否有序，每趟都要在待排区里把元素全部比较一遍找最小，比较次数固定为 (n-1)+(n-2)+…+1=n(n-1)/2，最好最坏都是 O(n^2)，而且它没有提前结束的分支。③ 直接插入与冒泡是稳定的（都在严格小于时才移动/交换，相等元素不越过对方）；直接选择不稳定，如 2a, 2b, 1：第一趟把 1 与第一个 2 交换后，2a 跑到 2b 后面。④ 直接选择排序：每趟选最小值时只记录下标 k，扫完才交换一次（k!=i 时），总交换次数至多 n-1。注：本讲课件只明确说了冒泡能利用部分有序性，复杂度与稳定性属于补充分析。</p></details>
+<details><summary>第 12 题</summary><p>void InsertSort(int slist[], int n)
+{
+    int temp;
+    int i, j;
+    for (i = 1; i &lt; n; i++)
+    {
+        temp = slist[i];
+        j = i;
+        while (j &gt; 0 &amp;&amp; temp &lt; slist[j - 1])
+        {
+            slist[j] = slist[j - 1];
+            j--;
+        }
+        slist[j] = temp;
+    }
+}
+说明：i 从 1 开始，a[0] 先视为长度为 1 的有序前缀；temp 先存好 a[i]；内层 j 从 i 向前找位置，只要 j&gt;0 且 temp 小于前一个元素，就把前一个元素右移一格并令 j--；循环停在 j==0 或前一个元素不大于 temp 时，slist[j] 就是 temp 的位置。
+复杂度（补充分析）：最坏（完全逆序）每趟约 i 次比较与移动，总 O(n^2)；最好（已经升序）每趟只比较一次、不移动，总 O(n)；额外空间 O(1)。</p></details>
+    </section>
+  </main>
+</body>
+</html>

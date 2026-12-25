@@ -297,7 +297,7 @@
     const note = createElement(
       "p",
       "placeholder-slot__note",
-      "现有三份讲义从第 3 章开始。等拿到缺失章节的原稿，再把定义、例子和易错点补进来。"
+      "现有四份讲义从第 3 章开始。第 1、2 章还没有写入本页；等拿到原稿，再把定义、例子和易错点补进来。"
     );
     slot.appendChild(marker);
     slot.appendChild(title);
