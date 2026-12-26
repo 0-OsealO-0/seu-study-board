@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="期末冲刺各科入口：工科数学分析、线性代数、大学化学、中国近现代史纲要、Python 程序设计、C++ 程序设计与大学英语，一页直达各自的复习页。">
+<title>期末冲刺 · 各科入口</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --text: #18212b;
+    --muted: #52606c;
+    --line: #d9e0e6;
+    --blue: #1769aa;
+    --blue-deep: #12588e;
+    --serif: "STZhongsong", "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", Georgia, "SimSun", serif;
+    --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    background:
+      radial-gradient(1100px 480px at 88% -12%, #dce9f6 0%, rgba(220, 233, 246, 0) 70%),
+      radial-gradient(800px 380px at -8% 4%, #e8f0e9 0%, rgba(232, 240, 233, 0) 70%),
+      var(--bg);
+    background-repeat: no-repeat;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--blue); }
+  a:focus-visible { outline: 3px solid #d99a3c; outline-offset: 3px; border-radius: 8px; }
+  .skip-link {
+    position: absolute; left: 16px; top: -60px; z-index: 50;
+    padding: 10px 16px; border-radius: 10px; background: var(--text); color: #ffffff;
+    text-decoration: none; font-size: 14px; font-weight: 600; transition: top 0.2s ease;
+  }
+  .skip-link:focus { top: 10px; }
+  .wrap { width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(244, 246, 248, 0.88);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(217, 224, 230, 0.85);
+  }
+  .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; text-decoration: none; color: var(--text); }
+  .brand__mark {
+    display: grid; place-items: center; flex: none; width: 38px; height: 38px;
+    border-radius: 11px; background: linear-gradient(135deg, #1f74b8, #12588e);
+    color: #ffffff; font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1;
+    box-shadow: 0 6px 14px rgba(23, 105, 170, 0.25);
+  }
+  .brand__text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+  .brand__text b { font-size: 16.5px; letter-spacing: 0.04em; }
+  .brand__text small { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); white-space: nowrap; }
+  .back {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78); color: #1c5f96; font-size: 13px; font-weight: 600;
+    text-decoration: none; white-space: nowrap; transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .back:hover { border-color: var(--blue); background: #ffffff; }
+
+  /* ---------- 头图 ---------- */
+  .hero { padding: 58px 0 30px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--blue); text-transform: uppercase;
+  }
+  .eyebrow::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.6; }
+  .hero h1 {
+    margin: 0 0 20px; font-family: var(--serif); font-weight: 700;
+    font-size: clamp(38px, 5.6vw, 72px); line-height: 1.15; letter-spacing: -0.01em; color: #13202c;
+  }
+  .hero h1 em { position: relative; display: inline-block; font-style: normal; color: #135e97; white-space: nowrap; }
+  .hero h1 em::after {
+    content: ""; position: absolute; left: 0; right: -2%; bottom: 0.04em; height: 0.16em; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(92, 163, 222, 0.5), rgba(242, 198, 111, 0.6));
+    z-index: -1; transform: rotate(-1deg);
+  }
+  .hero__lede { margin: 0; max-width: 44em; font-size: 17px; line-height: 1.9; color: #3c4a57; }
+  .hero__lede strong { color: var(--text); font-weight: 600; }
+  .hero__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 30px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .hero__facts li { display: inline-flex; align-items: baseline; gap: 6px; font-size: 14px; color: #46535f; }
+  .hero__facts b { font-family: Georgia, var(--serif); font-size: 26px; line-height: 1; color: #13202c; font-weight: 700; }
+
+  /* ---------- 科目快速跳转 ---------- */
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 0; }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 36px;
+    padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8); color: #22303c; font-size: 13.5px; font-weight: 600;
+    text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+  .jump a:hover { border-color: #9db9d1; background: #ffffff; transform: translateY(-1px); }
+  .jump .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); flex: none; }
+
+  /* ---------- 科目卡片 ---------- */
+  .subjects { padding: 34px 0 8px; }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap; margin-bottom: 20px; }
+  .section-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); line-height: 1.25; letter-spacing: 0.01em; }
+  .section-head p { margin: 0; max-width: 36em; font-size: 14px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; min-width: 0;
+    padding: 26px 28px 24px; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(24, 33, 43, 0.04), 0 12px 30px rgba(24, 33, 43, 0.06);
+    overflow: hidden; scroll-margin-top: 88px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--a); }
+  .card::after {
+    content: attr(data-no); position: absolute; right: 12px; top: 0; z-index: 0;
+    font: 700 96px/1 Georgia, serif; letter-spacing: -0.05em; color: var(--a-soft);
+    pointer-events: none; user-select: none;
+  }
+  .card > * { position: relative; z-index: 1; }
+  .card:hover {
+    transform: translateY(-4px); border-color: var(--a-line);
+    box-shadow: 0 2px 4px rgba(24, 33, 43, 0.05), 0 22px 44px rgba(24, 33, 43, 0.1);
+  }
+  .card__top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 11px;
+    border: 1px solid var(--a-line); border-radius: 999px; background: var(--a-soft);
+    color: var(--a-deep); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+  }
+  .card h3 { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.3; letter-spacing: 0.01em; color: #13202c; }
+  .card__sub { margin: 4px 0 0; font-size: 14.5px; font-weight: 600; color: var(--a-deep); }
+  .card__desc { margin: 12px 0 0; font-size: 14.5px; line-height: 1.8; color: #3c4a57; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .chips li {
+    padding: 3px 10px; border: 1px solid var(--a-line); border-radius: 999px;
+    background: var(--a-soft); color: #24323f; font-size: 12.5px; line-height: 1.6; white-space: nowrap;
+  }
+  .chips b { color: var(--a-deep); font-weight: 700; margin-right: 2px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 20px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 9px 18px; border: 1px solid var(--a); border-radius: 11px;
+    background: var(--a); color: #ffffff; font-size: 14.5px; font-weight: 600; line-height: 1.4;
+    text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { background: var(--a-deep); border-color: var(--a-deep); }
+  .btn .arrow { display: inline-block; transition: transform 0.2s ease; }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn--ghost { background: transparent; color: var(--a-deep); border-color: var(--a-line); }
+  .btn--ghost:hover { background: var(--a-soft); border-color: var(--a); color: var(--a-deep); }
+
+  /* ---------- 提示与页脚 ---------- */
+  .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 22px 0 0; }
+  .note {
+    margin: 0; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62); font-size: 13.5px; line-height: 1.8; color: #46535f;
+  }
+  .note strong { display: block; margin-bottom: 2px; font-size: 14px; color: #1f2c38; letter-spacing: 0.02em; }
+  .foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    margin: 28px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .foot a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .hero { padding: 44px 0 26px; }
+    .grid, .notes { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .wrap { width: min(1140px, calc(100% - 32px)); }
+    .brand__text small { display: none; }
+    .back { padding: 6px 12px; font-size: 12.5px; }
+    .hero h1 { font-size: 34px; }
+    .hero__lede { font-size: 15.5px; }
+    .hero__facts { gap: 8px 20px; }
+    .hero__facts b { font-size: 22px; }
+    .card { padding: 22px 20px 20px; }
+    .card h3 { font-size: 24px; }
+    .card::after { font-size: 74px; }
+    .acts { flex-direction: column; }
+    .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .btn, .btn .arrow, .jump a, .back { transition: none; }
+    .card:hover, .jump a:hover { transform: none; }
+    .btn:hover .arrow { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#subjects">跳到各科入口</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="index.html#resources" aria-label="期末冲刺 · 返回作战板学习资料整理">
+      <span class="brand__mark" aria-hidden="true">冲</span>
+      <span class="brand__text"><b>期末冲刺</b><small>FINAL SPRINT · 各科入口</small></span>
+    </a>
+    <a class="back" href="index.html#resources">← 返回作战板 · 学习资料整理</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <p class="eyebrow">Final Sprint · 期末季</p>
+    <h1 id="hero-title">期末冲刺，<br><em>各科入口</em>都在这里。</h1>
+    <p class="hero__lede">数学分析、线性代数、大学化学、近代史纲要、Python 各有自己的<strong>期末冲刺页</strong>；C++ 程序和大学英语走的是<strong>知识整理入口</strong>。按科目选一张卡片，一个按钮直达。</p>
+    <ul class="hero__facts" aria-label="入口数量">
+      <li><b>7</b> 门科目</li>
+      <li><b>5</b> 份期末冲刺页</li>
+      <li><b>2</b> 份知识整理入口</li>
+    </ul>
+  </section>
+
+  <nav class="wrap jump" aria-label="按科目快速跳转">
+    <a href="#math" style="--dot:#1d4f91"><span class="dot" aria-hidden="true"></span>工科数学分析</a>
+    <a href="#linear" style="--dot:#5b3d93"><span class="dot" aria-hidden="true"></span>线性代数</a>
+    <a href="#chemistry" style="--dot:#0d6e69"><span class="dot" aria-hidden="true"></span>大学化学</a>
+    <a href="#history" style="--dot:#a0472a"><span class="dot" aria-hidden="true"></span>中国近现代史纲要</a>
+    <a href="#python" style="--dot:#7a5c00"><span class="dot" aria-hidden="true"></span>Python</a>
+    <a href="#cpp" style="--dot:#34495e"><span class="dot" aria-hidden="true"></span>C++</a>
+    <a href="#english" style="--dot:#2a6a4a"><span class="dot" aria-hidden="true"></span>大学英语</a>
+  </nav>
+
+  <section class="wrap subjects" id="subjects" aria-labelledby="subjects-title">
+    <div class="section-head">
+      <h2 id="subjects-title">各科入口</h2>
+      <p>按科目排列，按钮会在新标签页打开对应页面。</p>
+    </div>
+
+    <div class="grid">
+      <article class="card" id="math" data-no="01" style="--a:#1d4f91;--a-deep:#143a6c;--a-soft:#e4eefb;--a-line:#c5d7ef" aria-labelledby="math-title">
+        <div class="card__top"><span class="badge">期末冲刺页</span></div>
+        <h3 id="math-title">工科数学分析（上）</h3>
+        <p class="card__sub">七套真题，一张得分地图</p>
+        <p class="card__desc">东大 2018–2024 七套期末真题：命题雷达、12 个考点图谱、125 道完整题干与答案、14 道补全详解、60 个填空答案，另有三档冲刺计划与一页救命卡。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>7</b> 套真题</li>
+          <li><b>12</b> 个考点图谱</li>
+          <li><b>125</b> 道题干与答案</li>
+          <li><b>14</b> 道补全详解</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="gongshu-final-crash-single.html" target="_blank" rel="noopener">打开数学分析期末冲刺 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="gongshu-final-cheatsheet-a4.pdf" target="_blank" rel="noopener">一页救命卡 PDF</a>
+        </div>
+      </article>
+
+      <article class="card" id="linear" data-no="02" style="--a:#5b3d93;--a-deep:#442c72;--a-soft:#efe9f8;--a-line:#d8cdec" aria-labelledby="linear-title">
+        <div class="card__top"><span class="badge">期末冲刺页</span></div>
+        <h3 id="linear-title">线性代数</h3>
+        <p class="card__sub">八套模拟卷，一张线代得分地图</p>
+        <p class="card__desc">八套期末试题共 134 题、82 空答案、15 道补全详解：含命题雷达、12 个考点图谱、134 题完整题干、答案墙、三档冲刺计划和一页救命卡。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>8</b> 套试题</li>
+          <li><b>134</b> 题完整题干</li>
+          <li><b>12</b> 个考点图谱</li>
+          <li><b>15</b> 道补全详解</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="gongshu-linear-final-crash-single.html" target="_blank" rel="noopener">打开线性代数期末冲刺 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="gongshu-linear-cheatsheet-a4.pdf" target="_blank" rel="noopener">一页救命卡 PDF</a>
+        </div>
+      </article>
+
+      <article class="card" id="chemistry" data-no="03" style="--a:#0d6e69;--a-deep:#09514e;--a-soft:#e1f2ef;--a-line:#bfe0da" aria-labelledby="chem-title">
+        <div class="card__top"><span class="badge">期末冲刺页</span></div>
+        <h3 id="chem-title">大学化学</h3>
+        <p class="card__sub">期末陪读指南 · 五条复习小径</p>
+        <p class="card__desc">依据 14 份课件（774 页）整理：100 个考点排进五条复习小径，配 78 张公式卡、24 道课件例题和 56 道原创巩固题（非历年真题）；按掌握度记进度，答错自动进错题本。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>100</b> 个考点</li>
+          <li><b>78</b> 张公式卡</li>
+          <li><b>56</b> 道原创自测</li>
+          <li><b>14</b> 份课件</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="chemistry-final-guide/index.html" target="_blank" rel="noopener">打开化学陪读站 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="chemistry-final-guide/seal-chemistry-review.html" target="_blank" rel="noopener">手机离线版</a>
+        </div>
+      </article>
+
+      <article class="card" id="history" data-no="04" style="--a:#a0472a;--a-deep:#7c3520;--a-soft:#fbeae2;--a-line:#efcfc0" aria-labelledby="history-title">
+        <div class="card__top"><span class="badge">期末冲刺页</span></div>
+        <h3 id="history-title">中国近现代史纲要</h3>
+        <p class="card__sub">七本口袋书与 325 道题</p>
+        <p class="card__desc">7 份题库去重成 325 道可搜、可练的题，其中 126 道多库高频；以《中国近现代史纲要》题库为主干，另收四史与多选补充题。答错自动进错题本，做对可标“已拿下”。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>7</b> 份题库</li>
+          <li><b>325</b> 道去重题</li>
+          <li><b>126</b> 道多库高频</li>
+          <li>题量 <b>1–325</b> 自定义</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="history-final-guide/index.html" target="_blank" rel="noopener">打开近代史题库 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="history-final-guide/index.html#/notes" target="_blank" rel="noopener">资料来源与说明</a>
+        </div>
+      </article>
+
+      <article class="card" id="python" data-no="05" style="--a:#7a5c00;--a-deep:#5c4500;--a-soft:#fbf1cf;--a-line:#ecdda1" aria-labelledby="python-title">
+        <div class="card__top"><span class="badge">期末冲刺页</span></div>
+        <h3 id="python-title">Python 程序设计</h3>
+        <p class="card__sub">期末上复习资料 · 零基础通俗讲解</p>
+        <p class="card__desc">从“计算机怎么存数、怎么算”一路讲到函数和经典算法：10 讲 39 节、84 个自测点，每节有大白话解释、能跑的例子和踩过的坑，最后配三套同难度的模拟卷。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>10</b> 讲</li>
+          <li><b>39</b> 节</li>
+          <li><b>84</b> 个自测点</li>
+          <li><b>3</b> 套模拟卷</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="python-final-review-single.html" target="_blank" rel="noopener">打开 Python 期末复习 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="cpp" data-no="06" style="--a:#34495e;--a-deep:#22323f;--a-soft:#e8edf2;--a-line:#cbd6e0" aria-labelledby="cpp-title">
+        <div class="card__top"><span class="badge">知识整理入口</span></div>
+        <h3 id="cpp-title">C++ 程序设计</h3>
+        <p class="card__sub">第 1–6 章 · 156 条知识点</p>
+        <p class="card__desc">从计算机基础、C++ 初步、函数、引用、数组与指针，到查找与排序：每条有直觉、要点、代码或例句和课件出处，支持按章节、类型和关键词查找。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>1–6</b> 章</li>
+          <li><b>156</b> 条知识点</li>
+          <li>关键词查找</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="cpp-knowledge-review-single.html" target="_blank" rel="noopener">打开 C++ 知识整理 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="card" id="english" data-no="07" style="--a:#2a6a4a;--a-deep:#1d4e35;--a-soft:#e3f1e9;--a-line:#c1dccb" aria-labelledby="english-title">
+        <div class="card__top"><span class="badge">知识整理入口</span></div>
+        <h3 id="english-title">大学英语</h3>
+        <p class="card__sub">一站式入口 · 四单元 + 红书词汇</p>
+        <p class="card__desc">课本 Unit 1、3、5、6 与红书词汇总册全部收在一页：词表、短语、专名、语言点、课文译文、Text Comprehension 与词汇练习，一页直达。</p>
+        <ul class="chips" aria-label="内容统计">
+          <li><b>4</b> 个课本单元</li>
+          <li><b>204</b> 个词条</li>
+          <li><b>36</b> 个语言点</li>
+          <li><b>83</b> 道课文理解</li>
+          <li><b>116</b> 道练习</li>
+        </ul>
+        <div class="acts">
+          <a class="btn" href="college-english-hub.html" target="_blank" rel="noopener">打开大学英语入口 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="notes">
+      <p class="note"><strong>还没有入口的科目</strong>思政概论、军事理论、体育理论、领导力素养、AI 通识导论等暂时没有整理好的复习页，先不设空入口；资料整理好后会补到这里。</p>
+      <p class="note"><strong>使用提醒</strong>本页只做导航，不收集数据；各科的进度、错题本和“已拿下”只保存在各自页面的当前浏览器里，互不相通。换设备或清缓存前，先在各页面内备份。</p>
+    </div>
+
+    <footer class="foot">
+      <span>期末冲刺 · 各科入口 · 更新 2026-12-26</span>
+      <span><a href="index.html#resources">← 返回作战板 · 学习资料整理</a></span>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,4816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Python 程序设计期末上复习资料：面向零基础的通识讲解 + 三套模拟试卷">
+<title>Python 程序设计 · 期末复习资料</title>
+
+<style>
+/* styles.css */
+/* ============ 基础变量与主题 ============ */
+:root {
+  --bg: #f7f5f1;
+  --bg-soft: #efece5;
+  --panel: #fffdf9;
+  --panel-2: #faf7f1;
+  --ink: #23211d;
+  --ink-2: #4b4740;
+  --ink-3: #7a746a;
+  --line: #e2ddd2;
+  --line-2: #d3ccbe;
+  --brand: #1f6feb;
+  --brand-soft: #e8f0fe;
+  --brand-ink: #14509e;
+  --accent: #c2410c;
+  --accent-soft: #fdede3;
+  --ok: #16794c;
+  --ok-soft: #e3f5ec;
+  --warn: #9a6700;
+  --warn-soft: #fdf3d8;
+  --bad: #b42318;
+  --bad-soft: #fde8e6;
+  --code-bg: #1e2430;
+  --code-ink: #e6edf6;
+  --code-line: #333d4f;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(35, 28, 18, .05), 0 6px 18px -10px rgba(35, 28, 18, .18);
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;
+  --sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --serif: "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181c;
+    --bg-soft: #1d2026;
+    --panel: #1f232a;
+    --panel-2: #242832;
+    --ink: #e9e6df;
+    --ink-2: #c3bdb2;
+    --ink-3: #918a7e;
+    --line: #333845;
+    --line-2: #414755;
+    --brand: #6ea8ff;
+    --brand-soft: #1b2b45;
+    --brand-ink: #9cc4ff;
+    --accent: #ff9d6b;
+    --accent-soft: #3a2419;
+    --ok: #5fd39a;
+    --ok-soft: #14301f;
+    --warn: #f2c14e;
+    --warn-soft: #332a10;
+    --bad: #ff8a80;
+    --bad-soft: #3a1a17;
+    --code-bg: #12151b;
+    --code-line: #2a3140;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px -12px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181c; --bg-soft: #1d2026; --panel: #1f232a; --panel-2: #242832;
+  --ink: #e9e6df; --ink-2: #c3bdb2; --ink-3: #918a7e;
+  --line: #333845; --line-2: #414755;
+  --brand: #6ea8ff; --brand-soft: #1b2b45; --brand-ink: #9cc4ff;
+  --accent: #ff9d6b; --accent-soft: #3a2419;
+  --ok: #5fd39a; --ok-soft: #14301f;
+  --warn: #f2c14e; --warn-soft: #332a10;
+  --bad: #ff8a80; --bad-soft: #3a1a17;
+  --code-bg: #12151b; --code-line: #2a3140;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 22px -12px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth; scroll-padding-top: 18px;
+  /* 关掉手机浏览器的字体自动放大，否则代码字号会被撑到 16px 撑出屏幕 */
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--brand-soft); color: var(--brand-ink); }
+a { color: var(--brand-ink); text-underline-offset: 3px; }
+strong { font-weight: 650; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 8px;
+  transition: top .15s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ============ 布局 ============ */
+.app { display: grid; grid-template-columns: 286px minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+  background: var(--panel-2);
+  border-right: 1px solid var(--line);
+  padding: 26px 18px 30px;
+  scrollbar-width: thin;
+}
+.sidebar-brand { padding: 0 10px 18px; border-bottom: 1px dashed var(--line-2); margin-bottom: 16px; }
+.brand-course { margin: 0; font-size: 12px; letter-spacing: .14em; color: var(--ink-3); text-transform: uppercase; }
+.brand-title { margin: 4px 0 0; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: .02em; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav-group { margin: 14px 10px 6px; font-size: 11px; letter-spacing: .16em; color: var(--ink-3); font-weight: 600; }
+.nav-link {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 7px 10px; border-radius: 8px; color: var(--ink-2);
+  text-decoration: none; font-size: 14px; line-height: 1.45;
+  border-left: 3px solid transparent;
+}
+.nav-link:hover { background: var(--bg-soft); color: var(--ink); }
+.nav-link.is-active { background: var(--brand-soft); color: var(--brand-ink); border-left-color: var(--brand); font-weight: 600; }
+.nav-link .num { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); min-width: 26px; }
+.nav-link.is-active .num { color: var(--brand); }
+.sidebar-foot { margin-top: 26px; padding: 14px 12px 0; border-top: 1px dashed var(--line-2); font-size: 12px; color: var(--ink-3); line-height: 1.65; }
+.sidebar-foot p { margin: 0 0 8px; }
+.tip-mini { color: var(--ink-3); }
+
+.main { min-width: 0; padding: 0 clamp(18px, 4vw, 56px) 60px; }
+.content, .hero, .toolbar, .footer { max-width: 900px; margin: 0 auto; }
+
+/* ============ 头部 ============ */
+.hero { padding: 54px 0 26px; }
+.kicker { margin: 0 0 10px; font-size: 12.5px; letter-spacing: .18em; color: var(--accent); font-weight: 600; }
+.hero h1 {
+  margin: 0; font-family: var(--serif); font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.18; letter-spacing: .01em; font-weight: 700;
+}
+.hero-sub { color: var(--ink-3); font-size: .62em; font-weight: 600; letter-spacing: .06em; }
+.intro { margin: 18px 0 0; max-width: 62ch; color: var(--ink-2); font-size: 15.5px; }
+.hl {
+  background: linear-gradient(transparent 62%, var(--warn-soft) 62%);
+  color: var(--ink); padding: 0 2px; font-weight: 600;
+}
+.hero-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 20px; }
+.stat {
+  display: flex; align-items: baseline; gap: 6px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 15px; box-shadow: var(--shadow);
+}
+.stat strong { font-family: var(--mono); font-size: 17px; color: var(--brand-ink); }
+.stat span { font-size: 12.5px; color: var(--ink-3); }
+
+.progress-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; max-width: 480px; }
+.progress-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
+.progress-row span:last-child { font-family: var(--mono); color: var(--brand-ink); }
+.progress-track { height: 8px; border-radius: 99px; background: var(--bg-soft); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--brand), var(--accent)); transition: width .35s ease; }
+.link-btn { margin-top: 8px; border: 0; background: none; color: var(--ink-3); font-size: 12px; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--bad); }
+
+/* ============ 工具栏 ============ */
+.toolbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 12px 0; margin-bottom: 6px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.search-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+.search-wrap input {
+  width: 100%; padding: 10px 36px 10px 14px; font: inherit; font-size: 14.5px;
+  color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line-2); border-radius: 10px; outline: none;
+}
+.search-wrap input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.search-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border: 0; border-radius: 50%;
+  background: var(--bg-soft); color: var(--ink-2); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.toolbar-actions { display: flex; gap: 8px; }
+.btn {
+  font: inherit; font-size: 13.5px; color: var(--ink-2);
+  background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px;
+  padding: 8px 14px; cursor: pointer; white-space: nowrap;
+}
+.btn:hover { border-color: var(--brand); color: var(--brand-ink); }
+.select {
+  font: inherit; font-size: 13.5px; color: var(--ink-2); background: var(--panel);
+  border: 1px solid var(--line-2); border-radius: 10px; padding: 8px 10px; max-width: 220px;
+}
+.search-status { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--ink-3); min-height: 0; }
+.search-status:not(:empty) { padding-top: 2px; }
+
+/* ============ 章节 ============ */
+.chapter { margin: 40px 0 10px; scroll-margin-top: 80px; }
+.chapter-head { border-bottom: 2px solid var(--line-2); padding-bottom: 12px; margin-bottom: 8px; }
+.chapter-eyebrow { font-size: 12px; letter-spacing: .16em; color: var(--accent); font-weight: 600; text-transform: uppercase; }
+.chapter h2 {
+  margin: 4px 0 6px; font-family: var(--serif); font-size: clamp(24px, 3vw, 31px);
+  line-height: 1.3; font-weight: 700;
+}
+.chapter-desc { margin: 0; color: var(--ink-2); font-size: 14.5px; max-width: 70ch; }
+
+.section {
+  margin: 30px 0; scroll-margin-top: 80px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.section-head {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+}
+.section-check {
+  flex: 0 0 auto; margin-top: 5px; width: 19px; height: 19px; accent-color: var(--ok); cursor: pointer;
+}
+.section-titles { flex: 1 1 auto; min-width: 0; }
+.section-no { font-family: var(--mono); font-size: 12px; color: var(--brand-ink); letter-spacing: .04em; }
+.section h3 { margin: 2px 0 0; font-size: 19.5px; line-height: 1.4; font-weight: 700; }
+.section-tag {
+  display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px;
+  font-size: 11.5px; font-weight: 600; vertical-align: 2px;
+  background: var(--brand-soft); color: var(--brand-ink);
+}
+.section-body { padding: 20px 20px 24px; }
+.section.is-done { border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.section.is-done .section-head { background: linear-gradient(180deg, var(--ok-soft), var(--panel)); }
+
+/* 正文排版 */
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0 0 13px; }
+.prose h4 {
+  margin: 26px 0 10px; font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+}
+.prose h4::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--accent); }
+.prose ul, .prose ol { margin: 0 0 14px; padding-left: 22px; }
+.prose li { margin: 5px 0; }
+.prose li::marker { color: var(--accent); }
+.prose strong { color: var(--ink); }
+.prose code, .term {
+  font-family: var(--mono); font-size: .9em;
+  background: var(--bg-soft); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+}
+/* 代码块内部的 code 不继承上面那套「小胶囊」样式 */
+.prose pre code, pre code { white-space: pre; }
+.prose table { width: 100%; border-collapse: collapse; margin: 4px 0 16px; font-size: 14px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+.prose thead th { background: var(--panel-2); font-weight: 650; }
+.prose tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-soft) 45%, transparent); }
+.prose td code { font-size: .88em; }
+/* 表格外层：窄屏时整表横向滑动，不把列挤成一条 */
+.table-scroll { margin: 4px 0 16px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll > table { margin: 0; }
+
+/* 表格通用 */
+.dl-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 2px 0 14px; }
+.dl-table th, .dl-table td { border: 1px solid var(--line); padding: 8px 11px; vertical-align: top; }
+.dl-table th { background: var(--panel-2); text-align: left; }
+
+/* 代码块 */
+.code-block { margin: 4px 0 16px; border-radius: 10px; overflow: hidden; background: var(--code-bg); border: 1px solid var(--code-line); }
+.code-head { display: flex; align-items: center; justify-content: space-between; padding: 7px 12px; background: #161b25; border-bottom: 1px solid var(--code-line); }
+.code-label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; color: #8fa3bf; text-transform: uppercase; }
+.copy-btn {
+  font: inherit; font-size: 11.5px; color: #b7c6da; background: #232b39;
+  border: 1px solid #39445a; border-radius: 6px; padding: 3px 9px; cursor: pointer;
+}
+.copy-btn:hover { color: #fff; border-color: #5b6c8a; }
+.code-block pre { margin: 0; padding: 14px 16px; overflow-x: auto; }
+.code-block code { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--code-ink); white-space: pre; }
+/* 覆盖正文里 .prose code 的浅底内联样式，代码块内必须是深底 */
+.code-block pre code,
+.code-block code,
+.prose .code-block code,
+.prose pre code {
+  background: transparent; border: 0; border-radius: 0; padding: 0;
+  color: var(--code-ink); white-space: pre; font-size: 13.5px;
+}
+.code-block pre { color: var(--code-ink); }
+.qa-ans-body pre code,
+.q-answer .ans-body pre code { background: transparent; border: 0; padding: 0; color: inherit; white-space: pre-wrap; }
+.tk-kw { color: #ff9db5; }
+.tk-fn { color: #7fc8ff; }
+.tk-str { color: #b8e08a; }
+.tk-num { color: #ffc777; }
+.tk-com { color: #7f8da3; font-style: italic; }
+.tk-op { color: #c8b6ff; }
+.tk-bi { color: #9ad8c0; }
+
+/* 输出块 */
+.output {
+  margin: 2px 0 16px; border-left: 3px solid var(--ok);
+  background: var(--ok-soft); border-radius: 0 9px 9px 0; padding: 10px 14px;
+}
+.output-label { font-size: 11.5px; letter-spacing: .1em; font-weight: 700; color: var(--ok); text-transform: uppercase; }
+.output pre { margin: 4px 0 0; font-family: var(--mono); font-size: 13.5px; line-height: 1.6; color: var(--ink); white-space: pre-wrap; }
+
+/* 提示框 */
+.callout {
+  display: grid; grid-template-columns: 30px 1fr; gap: 10px;
+  margin: 4px 0 16px; padding: 12px 15px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel-2); font-size: 14.5px;
+}
+.callout-icon { font-size: 18px; line-height: 1.4; text-align: center; }
+/* grid 的 1fr 轨道默认 min-width:auto，里面一个不换行的行内 code 就能把整块撑出屏幕 */
+.callout-body { min-width: 0; }
+.callout-body > :first-child { margin-top: 0; }
+.callout-body > :last-child { margin-bottom: 0; }
+.callout.callout-analogy { border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); background: var(--brand-soft); }
+.callout.callout-tip { border-color: color-mix(in srgb, var(--ok) 30%, var(--line)); background: var(--ok-soft); }
+.callout.callout-warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: var(--warn-soft); }
+.callout.callout-pit { border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); background: var(--bad-soft); }
+.callout-title { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 4px; letter-spacing: .02em; }
+.callout-analogy .callout-title { color: var(--brand-ink); }
+.callout-tip .callout-title { color: var(--ok); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-pit .callout-title { color: var(--bad); }
+
+/* 小测验 */
+.checkpoint { margin: 26px 0 8px; border-top: 1px dashed var(--line-2); padding-top: 18px; }
+.checkpoint-title { font-size: 15.5px; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.checkpoint-title .pill {
+  font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent);
+}
+.checkpoint-hint { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
+.qa { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); overflow: hidden; }
+.qa-q { padding: 12px 15px; font-size: 14.5px; }
+.qa-q .qno { font-family: var(--mono); font-weight: 700; color: var(--accent); margin-right: 6px; }
+.qa-q code { font-family: var(--mono); font-size: .9em; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
+.qa-opts { list-style: none; margin: 0; padding: 0 15px 12px; display: flex; flex-direction: column; gap: 6px; }
+.qa-opts li {
+  padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); font-size: 14px; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.qa-opts li:hover { border-color: var(--brand); }
+.qa-opts li .opt-key { font-family: var(--mono); font-weight: 700; color: var(--brand-ink); margin-right: 7px; }
+.qa-opts li.is-right { border-color: var(--ok); background: var(--ok-soft); }
+.qa-opts li.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.qa-ans {
+  border-top: 1px dashed var(--line-2); padding: 10px 15px; font-size: 14px;
+  background: var(--panel);
+}
+.qa-ans summary {
+  cursor: pointer; font-weight: 650; color: var(--brand-ink); font-size: 13.5px; list-style: none;
+}
+.qa-ans summary::-webkit-details-marker { display: none; }
+.qa-ans summary::before { content: "▸ "; }
+.qa-ans[open] summary::before { content: "▾ "; }
+.qa-ans-body { margin-top: 8px; color: var(--ink-2); }
+.qa-ans-body p { margin: 0 0 8px; }
+.qa-ans-body pre { margin: 0 0 8px; padding: 10px 12px; border-radius: 8px; background: var(--code-bg); color: var(--code-ink); font-family: var(--mono); font-size: 13px; overflow-x: auto; }
+
+/* 模拟卷 */
+.exam { margin: 46px 0 10px; scroll-margin-top: 80px; }
+.exam-head {
+  background: linear-gradient(135deg, var(--brand-soft), var(--accent-soft));
+  border: 1px solid var(--line-2); border-radius: var(--radius); padding: 24px 24px 20px;
+}
+.exam-head .chapter-eyebrow { color: var(--accent); }
+.exam-head h2 { margin: 6px 0 8px; font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); }
+.exam-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--ink-2); }
+.exam-meta b { color: var(--ink); }
+.exam-note { margin: 12px 0 0; font-size: 13.5px; color: var(--ink-3); max-width: 74ch; }
+.exam-part { margin: 30px 0 0; }
+.part-title {
+  display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px;
+  font-size: 18px; font-weight: 750; border-left: 4px solid var(--accent); padding-left: 11px;
+}
+.part-title .part-sub { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.q-list { counter-reset: q; }
+.q {
+  margin: 0 0 12px; padding: 14px 16px; border: 1px solid var(--line);
+  border-radius: 11px; background: var(--panel);
+}
+.q-stem { display: flex; gap: 8px; font-size: 14.5px; }
+.q-no { flex: 0 0 auto; font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.q-stem code { font-family: var(--mono); font-size: .9em; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
+.q-choices { list-style: none; margin: 9px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 18px; }
+.q-choices li { font-size: 14px; padding: 2px 0; }
+.q-choices .opt-key { font-family: var(--mono); font-weight: 700; color: var(--brand-ink); margin-right: 6px; }
+.q-choices li.is-right { color: var(--ok); font-weight: 650; }
+.q-choices li.is-wrong { color: var(--bad); }
+.q-choices li.is-clickable { cursor: pointer; }
+.q-choices li.is-clickable:hover { color: var(--brand-ink); }
+.q-blanks { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+.q-answer { margin-top: 10px; border-top: 1px dashed var(--line-2); padding-top: 8px; font-size: 14px; }
+.q-answer summary { cursor: pointer; font-weight: 650; color: var(--brand-ink); font-size: 13px; list-style: none; }
+.q-answer summary::-webkit-details-marker { display: none; }
+.q-answer summary::before { content: "▸ 看答案解析"; }
+.q-answer[open] summary::before { content: "▾ 收起解析"; }
+.q-answer .ans-body { margin-top: 8px; color: var(--ink-2); }
+.q-answer .ans-body p { margin: 0 0 8px; }
+.q-answer .ans-body pre { margin: 0 0 8px; padding: 10px 12px; border-radius: 8px; background: var(--code-bg); color: var(--code-ink); font-family: var(--mono); font-size: 13px; overflow-x: auto; }
+.q-answer .ans-body code { font-family: var(--mono); font-size: .9em; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; }
+.exam-footer { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.exam-score {
+  font-size: 13.5px; color: var(--ink-3);
+}
+
+/* 空状态 */
+.empty {
+  margin: 40px 0; padding: 36px 20px; text-align: center; color: var(--ink-3);
+  border: 1px dashed var(--line-2); border-radius: var(--radius); background: var(--panel-2);
+}
+.empty strong { display: block; font-size: 16px; color: var(--ink-2); margin-bottom: 6px; }
+
+/* 页脚 */
+.footer { margin-top: 60px; padding-top: 20px; border-top: 1px dashed var(--line-2); font-size: 12.5px; color: var(--ink-3); }
+.footer p { margin: 0 0 6px; }
+
+/* 回顶 */
+.to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 40;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2);
+  background: var(--panel); color: var(--ink-2); font-size: 18px; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.to-top:hover { border-color: var(--brand); color: var(--brand-ink); }
+
+/* 隐藏/高亮 */
+.search-hit { background: var(--warn-soft); border-radius: 3px; }
+.is-hidden { display: none !important; }
+
+/* 移动端目录按钮 */
+.nav-toggle {
+  display: none; position: fixed; left: 14px; bottom: 22px; z-index: 60;
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 4px 18px rgba(0,0,0,.18); cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+}
+.nav-toggle span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink-2); }
+.nav-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.4); }
+
+@media (max-width: 980px) {
+  .app { grid-template-columns: 1fr; }
+  .nav-toggle { display: flex; }
+  .sidebar {
+    position: fixed; z-index: 55; left: 0; top: 0; bottom: 0; width: min(84vw, 320px);
+    height: 100dvh; transform: translateX(-102%); transition: transform .25s ease;
+    box-shadow: 0 0 40px rgba(0,0,0,.25);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .main { padding: 0 16px 96px; }
+  .toolbar { position: static; backdrop-filter: none; }
+  .hero { padding-top: 34px; }
+  .section-body { padding: 16px 16px 20px; }
+  .q-choices { grid-template-columns: 1fr; }
+  .search-wrap { flex: 1 1 100%; min-width: 0; }
+  .toolbar-actions { flex: 1 1 100%; min-width: 0; }
+  .toolbar-actions .btn, .toolbar-actions .select { flex: 1 1 0; min-width: 0; max-width: none; }
+  .toolbar-actions .btn { flex: 0 0 auto; }
+  .code-block, .code-block pre { max-width: 100%; }
+  /* 手机上代码不横向滑动，直接折行——宁可折行也不要让右边的注释被切掉 */
+  .code-block pre { overflow-x: hidden; padding: 12px 13px; }
+  .code-block code,
+  .code-block pre code,
+  .prose .code-block code,
+  .prose pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 12.5px; line-height: 1.75;
+    /* 折行后的续行缩进 2 个字符，一眼能看出「这是上一行的延续」而不是新的一行代码 */
+    display: block; padding-left: 2ch; text-indent: -2ch;
+  }
+  /* 点击区放大，手指好按 */
+  .q-choices li { padding: 3px 0; line-height: 2.1; }
+  .q-answer summary, .qa-ans summary { padding: 10px 0; font-size: 14px; }
+  /* 句子里的行内 code 允许折行，否则一条长表达式会把整段顶出屏幕 */
+  .prose p code, .prose li code, .prose td code,
+  .callout-body code, .qa-q code, .q-stem code, .q-blanks code, .ans-body code {
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  /* 宽表横向滑动，字号保持 13px 可读 */
+  .table-scroll { margin-left: -4px; margin-right: -4px; padding: 0 4px; }
+  .table-scroll > table { min-width: 100%; }
+  /* 两个悬浮钮都靠右，左边正文起点不被挡 */
+  .nav-toggle { left: auto; right: 16px; bottom: 22px; }
+  .to-top { bottom: 80px; right: 16px; }
+  .prose table, .dl-table { font-size: 13px; }
+  .prose th, .prose td, .dl-table th, .dl-table td { padding: 6px 8px; }
+}
+
+@media print {
+  .sidebar, .nav-toggle, .nav-backdrop, .toolbar, .to-top, .progress-box, .copy-btn, .exam-footer { display: none !important; }
+  .app { display: block; }
+  .main { padding: 0; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .section, .q, .exam-head { box-shadow: none; break-inside: avoid; }
+  .code-block { background: #f4f4f4; border-color: #ccc; }
+  .code-block code { color: #111; }
+  .qa-ans, .q-answer { display: block; }
+  .qa-ans[open] .qa-ans-body, details { open: true; }
+  a { color: #000; text-decoration: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">跳到正文</a>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="章节目录">
+    <div class="sidebar-brand">
+      <p class="brand-course">Python 程序设计</p>
+      <p class="brand-title">期末上复习资料</p>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <p>依据 14 份课件与「天元书院期末上复习知识点」整理。</p>
+      <p class="tip-mini">建议顺序：先通读讲解 → 做完每节自测 → 最后三套卷限时模拟。</p>
+    </div>
+  </aside>
+
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开章节目录">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+  <main class="main" id="main">
+    <header class="hero">
+      <p class="kicker">零基础友好 · 通俗讲解 · 期末冲刺</p>
+      <h1>Python 程序设计<br><span class="hero-sub">期末上复习资料</span></h1>
+      <p class="intro">
+        这份资料按考试顺序整理：先把「计算机怎么存数、怎么算」讲清楚，再一路讲到函数和经典算法。
+        每一节都有<span class="hl">大白话解释</span>、<span class="hl">能跑的例子</span>和<span class="hl">踩过的坑</span>，最后配三套同难度的模拟卷。
+      </p>
+      <div class="hero-stats" aria-label="内容统计">
+        <div class="stat"><strong id="stat-chapters">0</strong><span>讲</span></div>
+        <div class="stat"><strong id="stat-sections">0</strong><span>节</span></div>
+        <div class="stat"><strong id="stat-checks">0</strong><span>个自测点</span></div>
+        <div class="stat"><strong id="stat-exams">0</strong><span>套模拟卷</span></div>
+      </div>
+      <div class="progress-box" aria-label="学习进度">
+        <div class="progress-row">
+          <span>复习进度</span>
+          <span id="progress-text">0 / 0</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="link-btn" id="reset-progress" type="button">重置进度</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="搜索与显示控制">
+      <div class="search-wrap">
+        <label class="sr-only" for="search">搜索知识点</label>
+        <input id="search" type="search" autocomplete="off" placeholder="搜知识点，例如：切片、补码、range、global…">
+        <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>×</button>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn" id="expand-all" type="button" data-state="collapsed">全部展开</button>
+        <select class="select" id="jump" aria-label="快速跳转">
+          <option value="">快速跳转…</option>
+        </select>
+      </div>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+    </section>
+
+    <div id="content" class="content"></div>
+
+    <footer class="footer">
+      <p>离线单文件页：双击就能用浏览器打开，不需要联网。</p>
+      <p>依据 14 份课堂课件 + 期末复习提纲整理；例题输出均在 Python 3 环境下核对。</p>
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>↑</button>
+
+<script>
+/* content.js */
+window.PY_COURSE_DATA = {
+  "chapters": [
+    {
+      "id": "ch1",
+      "no": 1,
+      "title": "计算机基础与数据表示",
+      "eyebrow": "理论部分·必考",
+      "desc": "进制转换、原码反码补码、逻辑运算、ASCII 与汉字编码——这些是试卷第一页的理论选择题，背会就能拿分。",
+      "sections": [
+        {
+          "id": "ch1-1",
+          "title": "容量单位：KB、MB、GB 到底多大",
+          "tag": "考点",
+          "lead": "这一节只需要记住「谁是谁的 1024 倍」，以及一个换算套路。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "计算机里的存储单位都是 %%1024 倍%%递增的，别和物理里的「1K=1000」搞混："
+            },
+            {
+              "t": "table",
+              "head": [
+                "单位",
+                "换算关系",
+                "大约等于"
+              ],
+              "rows": [
+                [
+                  "bit（位）",
+                  "最小的单位，只能是 0 或 1",
+                  "一个开关"
+                ],
+                [
+                  "Byte（字节）",
+                  "1 B = 8 bit",
+                  "一个英文字母"
+                ],
+                [
+                  "KB",
+                  "1 KB = 1024 B",
+                  "一小段文字"
+                ],
+                [
+                  "MB",
+                  "1 MB = 1024 KB",
+                  "一首歌约 3~5 MB"
+                ],
+                [
+                  "GB",
+                  "1 GB = 1024 MB",
+                  "一部电影约 1~2 GB"
+                ],
+                [
+                  "TB",
+                  "1 TB = 1024 GB",
+                  "一块硬盘"
+                ]
+              ]
+            },
+            {
+              "t": "analogy",
+              "title": "用蛋糕记",
+              "x": "把 Byte 想成一块小蛋糕。1 KB 是一盒 1024 块，1 MB 是 1024 盒，1 GB 又是 1024 个 MB。每往上一级，都是乘 1024，不是乘 1000。"
+            },
+            {
+              "t": "tip",
+              "title": "换算三步走",
+              "x": [
+                "**大单位换小单位 → 乘 1024**（1 MB 换 KB 就是 ×1024）；",
+                "**小单位换大单位 → 除以 1024**；",
+                "遇到「多少像素、多少色、显存多大」的题，先算**每个像素占几个字节**，再乘像素总数。"
+              ]
+            },
+            {
+              "t": "p",
+              "x": "真题里常出现的题型：分辨率 1024×1024、65536 色，问显存至少多大。解法是：65536 = 2 的 16 次方，所以一个像素要用 %%16 位 = 2 字节%%；像素总数 1024×1024 = 1048576 个；总字节 = 1048576 × 2 = 2097152 B = 2 MB。"
+            },
+            {
+              "t": "code",
+              "label": "用 Python 帮你验算",
+              "x": "pixels = 1024 * 1024\nsize_per_pixel = 16 / 8      # 16 位 = 2 字节\nprint(pixels * size_per_pixel / 1024 / 1024, \"MB\")   # 2.0 MB"
+            },
+            {
+              "t": "warn",
+              "title": "小心",
+              "x": "题目如果给的是「256 色」，那是 8 位（2 的 8 次方），一个像素 1 字节，别直接套 2 字节。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "1 GB 等于多少 MB？",
+              "answer": "1024 MB",
+              "why": "每级都是 1024 倍。1 GB = 1024 MB = 1024×1024 KB。"
+            },
+            {
+              "q": "一张 800×600 的 24 位真彩色图片，不压缩大约占多少字节？",
+              "answer": "1440000 字节（约 1.37 MB）",
+              "why": "24 位 = 3 字节/像素；800×600=480000 像素；480000×3=1440000 B；1440000÷1024÷1024≈1.37 MB。"
+            }
+          ]
+        },
+        {
+          "id": "ch1-2",
+          "title": "进制转换：二、八、十、十六进制",
+          "tag": "高频",
+          "lead": "考试里进制题几乎必出，掌握两套动作就够：十→任意（除基取余）和任意→十（按权展开）。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%四种进制%%：二进制（0-1，后缀 0b）、八进制（0-7，后缀 0o）、十进制（0-9）、十六进制（0-9 和 A-F，后缀 0x）。在 Python 里它们可以直接写出来："
+            },
+            {
+              "t": "code",
+              "label": "四种进制的写法",
+              "x": "print(0b1010)   # 10  （二进制，0b 开头）\nprint(0o17)     # 15  （八进制，0o 开头）\nprint(0xFF)     # 255 （十六进制，0x 开头）\nprint(0b1010 + 0o17 + 0xFF)   # 280，直接能互相加"
+            },
+            {
+              "t": "h",
+              "x": "第一个动作：十进制 → 其他进制（除基取余，倒着读）"
+            },
+            {
+              "t": "p",
+              "x": "比如 45 转二进制：45÷2=22 余 1，22÷2=11 余 0，11÷2=5 余 1，5÷2=2 余 1，2÷2=1 余 0，1÷2=0 余 1。余数从下往上读：%%101101%%。验证一下 45 = 32+8+4+1。"
+            },
+            {
+              "t": "h",
+              "x": "第二个动作：其他进制 → 十进制（按权展开相加）"
+            },
+            {
+              "t": "p",
+              "x": "二进制 101101 → 1×2⁵ + 0×2⁴ + 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 32+0+8+4+0+1 = 45。十六进制 2A → 2×16 + 10 = 42。"
+            },
+            {
+              "t": "code",
+              "label": "用 Python 验证",
+              "x": "print(int('101101', 2))    # 45，第二个参数写进制\nprint(int('2A', 16))       # 42\nprint(bin(45), oct(45), hex(45))   # 0b101101 0o55 0x2d"
+            },
+            {
+              "t": "tip",
+              "title": "八进制/十六进制的偷懒法",
+              "x": "二进制转八进制：%%每 3 位一组%%从右往左分组；转十六进制：%%每 4 位一组%%。例如 11001011 → 分组 11 001 011 → 八进制 313；分组 1100 1011 → 十六进制 CB。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "十进制 30 的二进制是多少？",
+              "answer": "11110",
+              "why": "30 = 16+8+4+2 = 11110₂。也可以用除 2 取余法验算。"
+            },
+            {
+              "q": "二进制 11001010 与 00001001 做逻辑或，结果用八进制表示是多少？",
+              "answer": "313₈（即十进制 203）",
+              "why": "按位或：11001010 | 00001001 = 11001011₂；从右每 3 位分组：11 001 011 → 3 1 3，即 313₈。"
+            }
+          ]
+        },
+        {
+          "id": "ch1-3",
+          "title": "原码、反码、补码（最容易被扣分的地方）",
+          "tag": "难点",
+          "lead": "一句话先记住：%%正数三码一样，负数的补码 = 反码 + 1%%。计算机里真正存的是补码。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "计算机只有 0 和 1，表示负数就要约定一套规则。以 %%8 位%%为例（最高位是符号位，0 正 1 负）："
+            },
+            {
+              "t": "table",
+              "head": [
+                "数值",
+                "原码",
+                "反码",
+                "补码"
+              ],
+              "rows": [
+                [
+                  "+5",
+                  "0000 0101",
+                  "0000 0101",
+                  "0000 0101"
+                ],
+                [
+                  "-5",
+                  "1000 0101",
+                  "1111 1010",
+                  "1111 1011"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "负数的变换规则：%%原码 →（除符号位外全部取反）→ 反码 →（末位加 1）→ 补码%%。反过来，补码 → 反码是减 1，反码 → 原码是除符号位取反。"
+            },
+            {
+              "t": "analogy",
+              "title": "钟表比喻",
+              "x": "12 点制的钟，往回拨 3 格和往前拨 9 格到达的是同一个位置。补码就是这个「往前拨」——把减法变成加法，计算机就只需要加法器。"
+            },
+            {
+              "t": "h",
+              "x": "补码 → 真值（考试最爱考的逆向题）"
+            },
+            {
+              "t": "p",
+              "x": "看到十六进制 FF00，先展开成二进制（16 位）：1111 1111 0000 0000。最高位是 1，说明是负数。%%负数的补码求值：取反加一得到绝对值%%。取反 → 0000 0000 1111 1111，加 1 → 0000 0001 0000 0000 = 256，所以真值是 %%-256%%。"
+            },
+            {
+              "t": "warn",
+              "title": "常见坑",
+              "x": "① 符号位不参与「取反」；② 补码取反加一是对%%整串%%操作（负数的补码里符号位也会变），得到的是绝对值；③ 8 位补码的范围是 %%-128 ~ +127%%，16 位是 %%-32768 ~ +32767%%。"
+            },
+            {
+              "t": "code",
+              "label": "用 Python 看补码",
+              "x": "n = -5\nprint(bin(n & 0xFF))       # 0b11111011，这就是 -5 的 8 位补码\nprint(bin(-5 & 0xFFFF))    # 0b1111111111111011，16 位补码\nprint(0xFF00 - 0x10000)    # -256，这才是 FF00 当补码看的真值"
+            }
+          ],
+          "checks": [
+            {
+              "q": "8 位补码 1111 1011 表示的真值是多少？",
+              "answer": "-5",
+              "why": "最高位 1 → 负数。取反得 0000 0100，加 1 得 0000 0101 = 5，所以是 -5。"
+            },
+            {
+              "q": "16 位带符号整数（补码）的十六进制表示是 FF00，它的实际值是多少？",
+              "answer": "-256",
+              "why": "FF00 展开为 1111 1111 0000 0000；是负数；取反加一：0000 0000 1111 1111 + 1 = 0000 0001 0000 0000 = 256；真值 -256。"
+            },
+            {
+              "q": "8 位补码能表示的最小负整数是多少？",
+              "answer": "-128",
+              "why": "8 位补码范围 -128~127。注意 -128 没有对应的原码/反码表示，这是补码的特别之处。"
+            }
+          ]
+        },
+        {
+          "id": "ch1-4",
+          "title": "逻辑运算：与、或、非、异或",
+          "tag": "考点",
+          "lead": "四种逻辑运算，真值表背下来，做题就是逐位对照。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "运算",
+                "符号",
+                "规则（一句话）",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "与 AND",
+                  "& / ∧",
+                  "全 1 才 1",
+                  "1100 & 1010 = 1000"
+                ],
+                [
+                  "或 OR",
+                  "| / ∨",
+                  "有 1 就 1",
+                  "1100 | 1010 = 1110"
+                ],
+                [
+                  "非 NOT",
+                  "~ / ¬",
+                  "0 变 1，1 变 0",
+                  "~1010 = 0101"
+                ],
+                [
+                  "异或 XOR",
+                  "^ / ⊕",
+                  "不同为 1，相同为 0",
+                  "1100 ^ 1010 = 0110"
+                ]
+              ]
+            },
+            {
+              "t": "note",
+              "title": "表里的例子是按 4 位二进制串算的",
+              "x": "表中的 §§1100 & 1010 = 1000§§、§§~1010 = 0101§§ 是把它们当成 4 位定长二进制串算；直接敲进 Python 时 §§1100§§ 是十进制一千一百，结果会完全不同（§§1100 & 1010§§ 得 64）。考试给的是二进制串就按位算；要在 Python 里验证，请写成 §§0b1100§§ 这种形式。"
+            },
+            {
+              "t": "tip",
+              "title": "顺口溜",
+              "x": "与：两个都要（像两个人合租，两个都同意才成）；或：有一个就行；非：反着来；异或：不一样才对。"
+            },
+            {
+              "t": "p",
+              "x": "在 Python 里 §§and / or / not§§ 是%%逻辑运算%%（结果是 True/False 或操作数本身），§§& | ~ ^§§ 是%%按位运算%%（对每个二进制位操作）。考试里如果给的是二进制串，通常按位算。"
+            },
+            {
+              "t": "code",
+              "label": "逻辑 vs 按位",
+              "x": "print(True and False)   # False\nprint(5 and 3)          # 3（and 返回决定结果的那个操作数）\nprint(6 & 3)            # 2（110 & 011 = 010）\nprint(6 | 3, 6 ^ 3)     # 7  5\nprint(not 0, not 5)     # True False"
+            }
+          ],
+          "checks": [
+            {
+              "q": "1011 与 0110 做异或，结果是多少？",
+              "answer": "1101",
+              "why": "逐位：1⊕0=1，0⊕1=1，1⊕1=0，1⊕0=1 → 1101。"
+            },
+            {
+              "q": "Python 里 7 & 3 和 7 and 3 分别是什么？",
+              "answer": "3 和 3",
+              "why": "7&3：111 & 011 = 011 = 3；7 and 3：7 为真，返回第二个操作数 3。结果碰巧一样，但含义不同。"
+            }
+          ]
+        },
+        {
+          "id": "ch1-5",
+          "title": "ASCII 码与汉字编码",
+          "tag": "理论",
+          "lead": "ASCII 只要记住三个锚点：'0'、'A'、'a'；汉字部分记住「一个汉字通常占 2 个字节」。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%ASCII%% 用 7 位（实际存 8 位）表示英语字符，共 128 个。必记锚点："
+            },
+            {
+              "t": "table",
+              "head": [
+                "字符",
+                "ASCII 值",
+                "记忆法"
+              ],
+              "rows": [
+                [
+                  "'0'",
+                  "48",
+                  "数字从 48 开始"
+                ],
+                [
+                  "'9'",
+                  "57",
+                  "48 + 9"
+                ],
+                [
+                  "'A'",
+                  "65",
+                  "大写从 65 开始"
+                ],
+                [
+                  "'a'",
+                  "97",
+                  "小写从 97 开始（大小写差 32）"
+                ],
+                [
+                  "空格",
+                  "32",
+                  "最常见"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "chr 与 ord 互相转换",
+              "x": "print(ord('A'), ord('a'), ord('0'))   # 65 97 48\nprint(chr(66), chr(97 + 2))           # B c\nprint('A' < 'a')                       # True（65 < 97）"
+            },
+            {
+              "t": "p",
+              "x": "%%汉字编码%%：GB2312 / GBK / GB18030 都是国标编码，一个汉字一般占 %%2 个字节%%；UTF-8 是国际通用编码，一个汉字通常占 %%3 个字节%%。计算机内部统一用 Unicode 给字符编号。"
+            },
+            {
+              "t": "warn",
+              "title": "易错项",
+              "x": "「所有汉字编码标准都用两个字节表示一个汉字」是%%错的%%——UTF-8 下汉字一般 3 字节。这类「绝对化」的选项基本都是错的。"
+            },
+            {
+              "t": "code",
+              "label": "看汉字占几个字节",
+              "x": "s = '天元'\nprint(len(s))                 # 2，Python 里按字符数\nprint(len(s.encode('utf-8'))) # 6，UTF-8 每个汉字 3 字节\nprint(len(s.encode('gbk')))   # 4，GBK 每个汉字 2 字节"
+            }
+          ],
+          "checks": [
+            {
+              "q": "字符 'a' 的 ASCII 码是多少？字符 'd' 呢？",
+              "answer": "97 和 100",
+              "why": "小写字母连续排列，'a'=97，往后数 'd' 是第 4 个，97+3=100。"
+            },
+            {
+              "q": "字符串 '你好' 在 UTF-8 编码下占几个字节？",
+              "answer": "6 字节",
+              "why": "UTF-8 中一个常用汉字占 3 字节，两个汉字 6 字节。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "no": 2,
+      "title": "变量、数据类型与运算符",
+      "eyebrow": "基础·必拿分",
+      "desc": "Python 的变量不用声明类型，但每个值都有类型。这一讲把数字、布尔、类型转换和算术运算符一次讲清。",
+      "sections": [
+        {
+          "id": "ch2-1",
+          "title": "变量与保留字：变量就像贴了名字的盒子",
+          "tag": "入门",
+          "lead": "变量不是「装东西的盒子」，而是「贴在东西上的名字标签」——这个区别决定了后面很多题的答案。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "Python 里创建一个变量只要一行：§§x = 10§§。不需要写类型，Python 自己会根据右边的值判断。"
+            },
+            {
+              "t": "analogy",
+              "title": "标签比喻",
+              "x": "把值想成一个个盒子，变量是贴在盒子上的便利贴。§§a = [1,2,3]§§ 然后 §§b = a§§，不是复制了一个新盒子，而是%%又贴了一张写着 b 的便利贴到同一个盒子上%%。这就是为什么改 a 会影响到 b。"
+            },
+            {
+              "t": "code",
+              "label": "变量与引用",
+              "x": "a = [1, 2, 3]\nb = a          # b 和 a 指向同一个列表\nb.append(4)\nprint(a)       # [1, 2, 3, 4]，a 也变了！\n\nc = a[:]       # 切片才是真的复制一份\nc.append(5)\nprint(a, c)    # [1,2,3,4]  [1,2,3,4,5]"
+            },
+            {
+              "t": "p",
+              "x": "%%变量命名规则%%：由字母、数字、下划线组成；不能以数字开头；区分大小写；不能用保留字。中文变量名在 Python 3 里合法，但考试别用。"
+            },
+            {
+              "t": "p",
+              "x": "%%常见保留字%%（不能当变量名）：§§if§§、§§else§§、§§elif§§、§§for§§、§§while§§、§§def§§、§§return§§、§§import§§、§§from§§、§§class§§、§§True§§、§§False§§、§§None§§、§§and§§、§§or§§、§§not§§、§§in§§、§§is§§、§§lambda§§、§§global§§。"
+            },
+            {
+              "t": "tip",
+              "title": "命名习惯",
+              "x": "变量用%%小写 + 下划线%%（§§user_name§§），常量用全大写（§§MAX_SIZE§§）。这样别人看代码一眼就懂，考试里也显得规范。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "下面哪个不能作为变量名？",
+              "opts": [
+                "my_name",
+                "_count",
+                "2sum",
+                "Name"
+              ],
+              "answer": "C",
+              "why": "变量名不能以数字开头，`2sum` 非法。其余三个都合法（`_count` 以下划线开头是允许的）。"
+            },
+            {
+              "q": "a = [1,2,3]; b = a; a.append(4); print(b) 输出什么？",
+              "answer": "[1, 2, 3, 4]",
+              "why": "b 和 a 指向同一个列表对象，a 追加元素后 b 看到的也是同一个对象。"
+            }
+          ]
+        },
+        {
+          "id": "ch2-2",
+          "title": "数字类型：int、float、complex、bool",
+          "tag": "必考",
+          "lead": "Python 的 int 没有大小限制！这点和 C 语言完全不同，是常见考点。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "类型",
+                "例子",
+                "说明"
+              ],
+              "rows": [
+                [
+                  "int 整数",
+                  "0, 42, -7, 0xff",
+                  "%%没有范围限制%%，多大都能存"
+                ],
+                [
+                  "float 浮点数",
+                  "3.14, 4.3e-3",
+                  "带小数，有精度误差"
+                ],
+                [
+                  "complex 复数",
+                  "3+4j",
+                  "用 .real / .imag 取值"
+                ],
+                [
+                  "bool 布尔",
+                  "True / False",
+                  "就是 1 和 0"
+                ],
+                [
+                  "NoneType",
+                  "None",
+                  "表示「什么都没有」"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "四种数字类型",
+              "x": "print(type(10))        # <class 'int'>\nprint(type(3.14))      # <class 'float'>\nprint(type(3+4j))      # <class 'complex'>\nprint(type(True))      # <class 'bool'>\nprint(True + True)     # 2，布尔可以当数字算\nprint((3+4j).real, (3+4j).imag)   # 3.0 4.0"
+            },
+            {
+              "t": "h",
+              "x": "浮点数的精度问题（必考）"
+            },
+            {
+              "t": "p",
+              "x": "§§0.1 + 0.2 == 0.3§§ 的结果是 %%False%%，因为二进制无法精确表示 0.1。要比较浮点数，用 §§round()§§ 或用差值判断。"
+            },
+            {
+              "t": "code",
+              "label": "浮点数陷阱",
+              "x": "print(0.1 + 0.2)          # 0.30000000000000004\nprint(0.1 + 0.2 == 0.3)   # False\nprint(round(0.1 + 0.2, 1) == 0.3)   # True\nprint(abs(0.1 + 0.2 - 0.3) < 1e-9)  # True，更规范的写法"
+            },
+            {
+              "t": "p",
+              "x": "%%科学计数法%%：§§4.3e-3§§ 表示 4.3×10⁻³ = 0.0043；§§1.5e4§§ 表示 15000.0。e 后面是 10 的几次方。"
+            },
+            {
+              "t": "p",
+              "x": "%%进制前缀%%：§§0b§§ 二进制、§§0o§§ 八进制、§§0x§§ 十六进制。§§0xFF§§ 就是 255。"
+            },
+            {
+              "t": "note",
+              "title": "round 的规则",
+              "x": "Python 的 §§round()§§ 用的是「%%四舍六入五成双%%」：§§round(2.5)§§ 是 2，§§round(3.5)§§ 是 4，§§round(-4.5)§§ 是 -4。考试如果出这种题，答案按这个规则选。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "round(-4.5) + int(4.5) 的结果是多少？",
+              "answer": "0",
+              "why": "round(-4.5) 按四舍六入五成双取偶数为 -4；int(4.5) 直接截断为 4；-4+4=0。"
+            },
+            {
+              "q": "type(True) 是什么？True+True 等于几？",
+              "answer": "bool，等于 2",
+              "why": "bool 是 int 的子类，True 当 1 用，所以 True+True=2。"
+            },
+            {
+              "q": "0.1+0.2==0.3 是真还是假？为什么？",
+              "answer": "假（False）",
+              "why": "0.1 和 0.2 在二进制下都是无限循环小数，存储时被截断，相加得到 0.30000000000000004。"
+            }
+          ]
+        },
+        {
+          "id": "ch2-3",
+          "title": "算术运算符与优先级",
+          "tag": "必考",
+          "lead": "重点是 //、%、** 这三个，以及「混合运算往最宽的类型靠」。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "运算符",
+                "含义",
+                "例子",
+                "结果"
+              ],
+              "rows": [
+                [
+                  "+ - * /",
+                  "加减乘除",
+                  "7 / 2",
+                  "3.5（/ 一定是小数）"
+                ],
+                [
+                  "//",
+                  "整除（向下取整）",
+                  "7 // 2",
+                  "3"
+                ],
+                [
+                  "%",
+                  "取余",
+                  "7 % 2",
+                  "1"
+                ],
+                [
+                  "**",
+                  "幂运算",
+                  "2 ** 10",
+                  "1024"
+                ],
+                [
+                  "-7 // 2",
+                  "负数整除要注意",
+                  "-7 // 2",
+                  "-4（不是 -3）"
+                ],
+                [
+                  "-7 % 2",
+                  "负数取余",
+                  "-7 % 2",
+                  "1"
+                ]
+              ]
+            },
+            {
+              "t": "pit",
+              "title": "负数整除的大坑",
+              "x": "§§//§§ 是%%向下取整%%（往数轴左边取），不是「去掉小数」。所以 §§-7 // 2 = -4§§，因为 -3.5 往下取是 -4。而 §§int(-3.5) = -3§§，是往 0 截断。这两个不一样！"
+            },
+            {
+              "t": "p",
+              "x": "%%优先级%%（从高到低）：§§**§§ → 正负号 §§+x -x§§ → §§* / // %§§ → §§+ -§§。同级从左往右算，但 §§**§§ 是从右往左（2＊＊3＊＊2 = 2＊＊(3＊＊2) = 512）。"
+            },
+            {
+              "t": "p",
+              "x": "%%混合运算的类型提升%%：int 和 float 算 → 结果是 float；int 和 complex 算 → complex。也就是「往更宽的类型靠»：int → float → complex。"
+            },
+            {
+              "t": "code",
+              "label": "优先级实战",
+              "x": "print(12 + 36 // ((9 % 4) * 4) / 3)\n# 先算 9%4 = 1；1*4 = 4；36//4 = 9；9/3 = 3.0；12 + 3.0 = 15.0\n# 答案 15.0\n\nprint(2 ** 3 ** 2)   # 512，右结合\nprint(-7 // 2, -7 % 2)   # -4 1"
+            },
+            {
+              "t": "p",
+              "x": "%%增强赋值%%：§§x += 1§§ 等于 §§x = x + 1§§；同理 §§-=§§、§§*=§§、§§/=§§、§§//=§§、§§%=§§、§§**=§§。注意对列表来说 §§+=§§ 是原地修改，和 §§x = x + [...]§§ 不同。"
+            },
+            {
+              "t": "tip",
+              "title": "口诀",
+              "x": "「整除向下走，取余跟它配对走」——§§a // b§§ 和 §§a % b§§ 满足 §§a = (a//b)*b + a%b§§，正负数都成立。验算时用这个等式最稳。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "x = 12 + 36 // ((9 % 4) * 4) / 3，x 是多少？",
+              "answer": "15.0",
+              "why": "9%4=1 → 1*4=4 → 36//4=9 → 9/3=3.0 → 12+3.0=15.0。"
+            },
+            {
+              "q": "-7 // 2 和 int(-7/2) 分别是什么？",
+              "answer": "-4 和 -3",
+              "why": "// 向下取整得 -4；int() 向 0 截断得 -3。"
+            },
+            {
+              "q": "2 ** 3 ** 2 等于多少？",
+              "answer": "512",
+              "why": "** 是右结合，等价于 2**(3**2)=2**9=512。"
+            }
+          ]
+        },
+        {
+          "id": "ch2-4",
+          "title": "类型转换与内置数学函数",
+          "tag": "常用",
+          "lead": "input() 拿到的永远是字符串，所以转换是每天都要写的动作。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%三个万能转换%%：§§int(x)§§ 转整数（会截断小数）、§§float(x)§§ 转小数、§§str(x)§§ 转字符串。§§bool(x)§§ 转真假（0、空字符串、空列表是 False）。"
+            },
+            {
+              "t": "code",
+              "label": "类型转换",
+              "x": "print(int(3.9))        # 3，直接截断\nprint(int('42'))       # 42\nprint(float('3.14'))   # 3.14\nprint(str(123))        # '123'\nprint(bool(0), bool(''), bool([]))   # False False False\nprint(bool('0'))       # True！非空字符串都是 True"
+            },
+            {
+              "t": "warn",
+              "title": "int('3.9') 会报错",
+              "x": "§§int('3.9')§§ 抛 ValueError，因为字符串里有小数点。要先 §§float('3.9')§§ 再 §§int()§§。"
+            },
+            {
+              "t": "p",
+              "x": "%%四大数学函数%%："
+            },
+            {
+              "t": "table",
+              "head": [
+                "函数",
+                "作用",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "abs(x)",
+                  "绝对值",
+                  "abs(-5) → 5"
+                ],
+                [
+                  "round(x, n)",
+                  "四舍六入五成双，保留 n 位",
+                  "round(3.14159, 2) → 3.14"
+                ],
+                [
+                  "max / min",
+                  "最大/最小",
+                  "max(3,1,4) → 4"
+                ],
+                [
+                  "divmod(a,b)",
+                  "同时得到商和余数",
+                  "divmod(5,2) → (2,1)"
+                ],
+                [
+                  "pow(a,b)",
+                  "a 的 b 次方",
+                  "pow(2,10) → 1024"
+                ],
+                [
+                  "sum(序列)",
+                  "求和",
+                  "sum([1,2,3]) → 6"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "divmod 练手",
+              "x": "a = divmod(5, 2)      # (2, 1)\nb = divmod(2, 6)      # (0, 2)\nc = set(a + b)        # {0, 1, 2}\nprint(sum(c))         # 3"
+            },
+            {
+              "t": "p",
+              "x": "%%input() 的套路%%："
+            },
+            {
+              "t": "code",
+              "label": "输入转换三种写法",
+              "x": "n = int(input())              # 读一个整数\nx, y = eval(input())          # 读两个数，如输入 1,2\nls = list(map(int, input().split()))   # 读一排整数"
+            },
+            {
+              "t": "note",
+              "title": "eval 是什么",
+              "x": "§§eval('1+2')§§ 会把字符串当 Python 代码算，返回 3。安全场景外的真实项目别用，但考试里 §§eval(input())§§ 常用来一次读多个数。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "a = divmod(5,2); b = divmod(2,6); c = set(a+b); print(sum(c)) 输出什么？",
+              "answer": "3",
+              "why": "a=(2,1)，b=(0,2)，a+b=(2,1,0,2)，set 去重为 {0,1,2}，sum=3。"
+            },
+            {
+              "q": "int('3.9') 会怎样？",
+              "answer": "报错 ValueError",
+              "why": "int() 不能直接解析带小数点的字符串，要先 float 再 int。"
+            },
+            {
+              "q": "bool('0') 是 True 还是 False？",
+              "answer": "True",
+              "why": "非空字符串都是 True。只有空字符串 ''、0、None、空列表等才是 False。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "no": 3,
+      "title": "字符串：引号、切片与方法",
+      "eyebrow": "篇幅最大·必考",
+      "desc": "字符串是考试里出现最多的类型：索引、切片、格式化输出几乎每年都考。这一讲把常用的方法一次收齐。",
+      "sections": [
+        {
+          "id": "ch3-1",
+          "title": "四种引号与转义字符",
+          "tag": "入门",
+          "lead": "单引号和双引号完全等价；三引号用来写多行；反斜杠用来转义。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "Python 有 %%2 类 4 种%%字符串写法：单引号 §§'...'§§、双引号 §§\"...\"§§（这两种等价，用来互相嵌套）、三单引号 §§'''...'''§§、三双引号 §§\"\"\"...\"\"\"§§（这两种可以跨行，也常用作注释）。"
+            },
+            {
+              "t": "code",
+              "label": "四种引号",
+              "x": "a = 'hello'\nb = \"hello\"          # 和 a 完全一样\nc = '''第一行\n第二行'''              # 跨行\nd = \"\"\"也可以跨行\"\"\"\nprint(a == b)         # True"
+            },
+            {
+              "t": "p",
+              "x": "%%转义字符%%（反斜杠开头的特殊写法）："
+            },
+            {
+              "t": "table",
+              "head": [
+                "写法",
+                "含义"
+              ],
+              "rows": [
+                [
+                  "\\n",
+                  "换行"
+                ],
+                [
+                  "\\t",
+                  "制表符（Tab）"
+                ],
+                [
+                  "\\\\",
+                  "一个反斜杠"
+                ],
+                [
+                  "\\'",
+                  "单引号本身"
+                ],
+                [
+                  "\\\"",
+                  "双引号本身"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "转义示例",
+              "x": "print('他说：\\'你好\\'')\nprint('第一行\\n第二行')\nprint('a\\tb')\nprint(len('\\n'))     # 1，转义后仍是一个字符"
+            },
+            {
+              "t": "tip",
+              "title": "raw 字符串",
+              "x": "在引号前加 §§r§§，反斜杠就不转义了：§§r'C:\\new'§§ 表示字面的 C:\\new。写路径或正则时很有用。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "'\\\\n' 的长度是几？",
+              "answer": "1",
+              "why": "\\n 是一个转义字符，代表换行，长度算 1 个字符。"
+            },
+            {
+              "q": "单引号和双引号定义的字符串有区别吗？",
+              "answer": "没有区别",
+              "why": "两者完全等价，只是为了在字符串里方便地包含另一种引号。"
+            }
+          ]
+        },
+        {
+          "id": "ch3-2",
+          "title": "索引与切片：字符串的「取子串」动作",
+          "tag": "必考",
+          "lead": "切片公式 §§s[M:N:K]§§：从 M 开始、到 N 之前（不含 N）、每 K 个取一个。K 为负就是倒着取。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%索引%%从 0 开始，也支持负数（-1 是最后一个字符）。"
+            },
+            {
+              "t": "table",
+              "head": [
+                "字符",
+                "h",
+                "e",
+                "l",
+                "l",
+                "o"
+              ],
+              "rows": [
+                [
+                  "正向索引",
+                  "0",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ],
+                [
+                  "反向索引",
+                  "-5",
+                  "-4",
+                  "-3",
+                  "-2",
+                  "-1"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "索引",
+              "x": "s = 'hello'\nprint(s[0], s[4], s[-1], s[-5])   # h o o h"
+            },
+            {
+              "t": "p",
+              "x": "%%切片 §§s[M:N:K]§§%% 的三个参数都可以省略，规则是：%%含头不含尾，步长 K 决定方向和跨度%%。"
+            },
+            {
+              "t": "code",
+              "label": "切片全家桶",
+              "x": "s = '0123456789'\nprint(s[2:5])      # 234   从 2 到 5（不含 5）\nprint(s[:3])       # 012   从头开始\nprint(s[7:])       # 789   到最后\nprint(s[:])        # 0123456789  整个复制\nprint(s[::2])      # 02468  每隔一个取\nprint(s[::-1])     # 9876543210  倒序！\nprint(s[8:2:-2])   # 864    从 8 往左，每次 2 步"
+            },
+            {
+              "t": "warn",
+              "title": "字符串不可变",
+              "x": "不能写 §§s[0] = 'H'§§，会报 TypeError。也不能用 §§s[1:3] = ''§§ 删除子串——字符串是%%不可变%%的，要改只能生成新字符串。"
+            },
+            {
+              "t": "code",
+              "label": "要删除子串怎么办",
+              "x": "s = 'abcde'\n# 想删掉 'bc' → 用拼接生成新字符串\nprint(s[:1] + s[3:])   # ade"
+            },
+            {
+              "t": "p",
+              "x": "%%拼接与重复%%：§§+§§ 拼接，§§*§§ 重复。"
+            },
+            {
+              "t": "code",
+              "label": "加与乘",
+              "x": "print('py' + 'thon')   # python\nprint('ab' * 3)        # ababab\nprint('-' * 20)        # 一条分隔线"
+            }
+          ],
+          "checks": [
+            {
+              "q": "s = '0123456789'，s[::-1] 是什么？",
+              "answer": "'9876543210'",
+              "why": "步长 -1 表示从右往左逐个取，即倒序。"
+            },
+            {
+              "q": "s = 'abcde'，想得到 'ade' 应该怎么写？",
+              "answer": "s[:1] + s[3:]",
+              "why": "取第 0 个字符 'a'，跳过 1~2 的 'bc'，拼后面的 'de'。"
+            },
+            {
+              "q": "已知 s='Python'，s[1:4] 是什么？",
+              "answer": "'yth'",
+              "why": "索引 1、2、3 三个字符，不含 4。"
+            }
+          ]
+        },
+        {
+          "id": "ch3-3",
+          "title": "常用字符串方法",
+          "tag": "必背",
+          "lead": "这一节的方法考试一定会用，建议做成小抄背下来。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "方法",
+                "作用",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "len(s)",
+                  "长度（字符数）",
+                  "len('你好') → 2"
+                ],
+                [
+                  "s.lower() / s.upper()",
+                  "全变小写 / 大写",
+                  "'AbC'.lower() → 'abc'"
+                ],
+                [
+                  "s.strip()",
+                  "去掉首尾空白",
+                  "'  hi '.strip() → 'hi'"
+                ],
+                [
+                  "s.split(sep)",
+                  "按分隔符拆分 → 列表",
+                  "'a,b,c'.split(',') → ['a','b','c']"
+                ],
+                [
+                  "sep.join(列表)",
+                  "用 sep 把列表拼成字符串",
+                  "'-'.join(['a','b']) → 'a-b'"
+                ],
+                [
+                  "s.replace(a,b)",
+                  "把 a 换成 b",
+                  "'aa'.replace('a','b') → 'bb'"
+                ],
+                [
+                  "s.center(w, fill)",
+                  "居中，不够两边补",
+                  "'hi'.center(6,'*') → '%%hi%%'"
+                ],
+                [
+                  "s.find(x)",
+                  "找位置，找不到返回 -1",
+                  "'abc'.find('c') → 2"
+                ],
+                [
+                  "s.count(x)",
+                  "数出现次数",
+                  "'aaa'.count('a') → 3"
+                ],
+                [
+                  "s.startswith(x)",
+                  "是否以 x 开头",
+                  "'abc'.startswith('ab') → True"
+                ],
+                [
+                  "s.isdigit()",
+                  "是否全是数字",
+                  "'123'.isdigit() → True"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "方法实战",
+              "x": "s = ' Hello, World '\nprint(s.strip())              # 'Hello, World'\nprint(s.strip().lower())      # 'hello, world'\nprint(s.strip().split(','))   # ['Hello', ' World']\nprint('|'.join(['a','b','c']))  # a|b|c\nprint('banana'.replace('a','o'))   # bonono\nprint('hi'.center(6, '*'))     # **hi**"
+            },
+            {
+              "t": "pit",
+              "title": "这些方法都不改变原字符串",
+              "x": "字符串不可变，所有方法都%%返回新字符串%%。写 §§s.upper()§§ 而不接收返回值，s 不会变。必须写 §§s = s.upper()§§。"
+            },
+            {
+              "t": "p",
+              "x": "%%string 库%%里有一批常量可以直接用："
+            },
+            {
+              "t": "code",
+              "label": "string 模块",
+              "x": "import string\nprint(string.ascii_lowercase)   # abcdefghijklmnopqrstuvwxyz\nprint(string.digits)            # 0123456789\nprint(string.punctuation)       # !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+            }
+          ],
+          "checks": [
+            {
+              "q": "'a,b,c'.split(',') 的结果是什么？",
+              "answer": "['a', 'b', 'c']",
+              "why": "split 按分隔符切开，返回列表。"
+            },
+            {
+              "q": "s = 'hello'; s.upper(); print(s) 输出什么？",
+              "answer": "hello",
+              "why": "upper() 返回新字符串，但没有赋值给 s，所以 s 不变。"
+            },
+            {
+              "q": "怎么把列表 ['a','b'] 拼成 'a-b'？",
+              "answer": "'-'.join(['a','b'])",
+              "why": "join 的调用者是分隔符，参数是要拼的列表。"
+            }
+          ]
+        },
+        {
+          "id": "ch3-4",
+          "title": "format 格式化输出（必考）",
+          "tag": "难点",
+          "lead": "格式控制标记的顺序是「填充、对齐、宽度、逗号、精度、类型」，背下这个顺序，填空题就不会错。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "§§format§§ 的槽用 §§{}§§ 表示，里面可以写「序号:格式控制标记」。格式控制标记的完整顺序是："
+            },
+            {
+              "t": "note",
+              "title": "§§{序号:填充字符 对齐方式 宽度 , 精度 类型}§§——冒号后面依次是：填充符、对齐（< 左 / > 右 / ^ 居中）、宽度、千位逗号、然后一个点加点后数字表示精度（保留几位小数），最后是类型（f 浮点、d 整数、s 字符串、e 科学计数、% 百分号）。注意「精度」和「点后数字」是同一件事，不是两个字段。",
+              "x": "§§{序号:填充字符 对齐方式 宽度 , 精度 类型}§§——冒号后面依次是：填充符、对齐（< 左 / > 右 / ^ 居中）、宽度、千位逗号、然后一个点加点后数字表示精度（保留几位小数），最后是类型（f 浮点、d 整数、s 字符串、e 科学计数、% 百分号）。注意「精度」和「点后数字」是同一件事，不是两个字段。"
+            },
+            {
+              "t": "code",
+              "label": "基础用法",
+              "x": "print('{}-{}'.format('a', 'b'))        # a-b\nprint('{1} 和 {0}'.format('甲', '乙'))   # 乙 和 甲（按序号取）\nprint('{0:.2f}'.format(3.14159))       # 3.14\nprint('{0:>8}'.format('hi'))           # 右对齐，宽度 8\nprint('{0:@>10.6}'.format('Fog'))      # @@@@@@@Fog（宽度 10，左填 @）"
+            },
+            {
+              "t": "p",
+              "x": "%%填充 + 对齐 + 宽度%%：§§'>10'§§ 表示右对齐宽 10 补空格；§§'*<8'§§ 表示左对齐宽 8 补 §§*§§；§§'^9'§§ 居中宽 9。"
+            },
+            {
+              "t": "code",
+              "label": "各种对齐",
+              "x": "print('{:*<8}'.format('ab'))   # ab******\nprint('{:*>8}'.format('ab'))   # ******ab\nprint('{:*^8}'.format('ab'))   # ***ab***\nprint('{:,}'.format(1234567))  # 1,234,567"
+            },
+            {
+              "t": "p",
+              "x": "%%大括号转义%%：想输出真正的大括号要写两次：§§'{{}}'.format()§§ 输出 §§{}§§。"
+            },
+            {
+              "t": "p",
+              "x": "%%宽度也可以是变量%%：§§'{0:.{1}f}'.format(3.14159, 2)§§ 等于 §§'3.14'§§，第二个参数控制保留几位小数，这个技巧在填空题里出现过。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "'{:@>10.6}'.format('Fog') 的结果是什么？",
+              "answer": "@@@@@@@Fog",
+              "why": "右对齐宽度 10，左侧用 @ 填充；'Fog' 占 3 位，需要补 7 个 @。"
+            },
+            {
+              "q": "'{0:.2f}'.format(2.555) 得到什么？（注意五成双规则）",
+              "answer": "2.56",
+              "why": "2.555 存成二进制后实际略大于 2.555（不是精确的平局），第三位 5 进位得 2.56。真正触发「五成双」的是 round(2.5) 这种能精确保存的值。"
+            },
+            {
+              "q": "怎么让 format 输出一个字面的大括号 { ？",
+              "answer": "写两个：{{",
+              "why": "在 format 字符串里 {{ 和 }} 是转义写法。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "no": 4,
+      "title": "列表与元组：能装一堆东西的容器",
+      "eyebrow": "分值最高",
+      "desc": "列表是考试里用得最多的数据结构——编程题几乎都要用到。元组只要记住「不可变」三个字。",
+      "sections": [
+        {
+          "id": "ch4-1",
+          "title": "列表的创建与基本操作",
+          "tag": "入门",
+          "lead": "列表用方括号 §§[]§§，元素之间用逗号隔开，什么类型都能装，还能改。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "创建列表",
+              "x": "a = [1, 2, 3]\nb = []                 # 空列表\nc = list('abc')        # ['a', 'b', 'c']\nd = [1, 'two', 3.0, [4, 5], True]   # 什么都能装\nprint(len(a), a[0], a[-1])   # 3 1 3"
+            },
+            {
+              "t": "p",
+              "x": "%%序列的通用操作%%（列表、元组、字符串都支持）：§§x in s§§、§§x not in s§§、§§s + t§§（拼接）、§§s * n§§（重复）、§§len(s)§§、§§s[i]§§、§§s[i:j]§§、§§min/max/sum§§、§§s.index(x)§§、§§s.count(x)§§。"
+            },
+            {
+              "t": "code",
+              "label": "通用操作",
+              "x": "a = [1, 2, 3, 2]\nprint(2 in a, 5 not in a)   # True True\nprint(a + [9], a * 2)       # [1,2,3,2,9]  [1,2,3,2,1,2,3,2]\nprint(len(a), max(a), min(a), sum(a))   # 4 3 1 8\nprint(a.index(2), a.count(2))   # 1 2"
+            },
+            {
+              "t": "p",
+              "x": "%%索引与切片规则和字符串一样%%：含头不含尾，支持负数索引、负步长。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "ls = ['book', 666, [2018, 'python', 314], 20]，print(ls[2][1][-2]) 输出什么？",
+              "answer": "'o'",
+              "why": "ls[2] 是 [2018,'python',314]；[1] 是 'python'；[-2] 是倒数第二个字符 'o'。"
+            },
+            {
+              "q": "[1,2] * 2 是什么？",
+              "answer": "[1, 2, 1, 2]",
+              "why": "列表乘以整数表示重复拼接。"
+            }
+          ]
+        },
+        {
+          "id": "ch4-2",
+          "title": "列表的增删改：8 个常用方法",
+          "tag": "必背",
+          "lead": "append、insert、pop、remove、clear、copy、sort、reverse — 考试就考这几个。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "写法",
+                "作用",
+                "返回值"
+              ],
+              "rows": [
+                [
+                  "ls.append(x)",
+                  "末尾追加一个元素",
+                  "None（原地改）"
+                ],
+                [
+                  "ls.insert(i, x)",
+                  "在位置 i 插入 x",
+                  "None"
+                ],
+                [
+                  "ls.pop(i)",
+                  "删除并返回位置 i 的元素（默认最后一个）",
+                  "被删的元素"
+                ],
+                [
+                  "ls.remove(x)",
+                  "删除%%第一个%%值为 x 的元素",
+                  "None"
+                ],
+                [
+                  "ls.clear()",
+                  "清空列表",
+                  "None"
+                ],
+                [
+                  "ls.copy()",
+                  "浅拷贝一份新列表",
+                  "新列表"
+                ],
+                [
+                  "ls.sort()",
+                  "原地排序（升序）",
+                  "None"
+                ],
+                [
+                  "sorted(ls)",
+                  "返回排序后的%%新%%列表",
+                  "新列表"
+                ],
+                [
+                  "ls.reverse()",
+                  "原地反转",
+                  "None"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "方法逐个看",
+              "x": "ls = [3, 1, 2]\nls.append(9);       print(ls)   # [3, 1, 2, 9]\nls.insert(0, 7);    print(ls)   # [7, 3, 1, 2, 9]\nprint(ls.pop());    print(ls)   # 9   [7, 3, 1, 2]\nls.remove(1);       print(ls)   # [7, 3, 2]\nls.sort();          print(ls)   # [2, 3, 7]"
+            },
+            {
+              "t": "pit",
+              "title": "sort 和 sorted 的区别",
+              "x": "§§ls.sort()§§ %%原地修改、返回 None%%；§§sorted(ls)§§ %%返回新列表、原列表不动%%。考填空题时看清题目要的是哪一个。"
+            },
+            {
+              "t": "p",
+              "x": "%%修改元素与切片赋值%%："
+            },
+            {
+              "t": "code",
+              "label": "改元素",
+              "x": "ls = [1, 2, 3, 4, 5]\nls[0] = 100          # 改单个\nls[1:3] = [8, 9, 10] # 切片赋值可以改多个，长度可以不同\nprint(ls)            # [100, 8, 9, 10, 4, 5]\ndel ls[0]            # 删掉第一个\nprint(ls)"
+            },
+            {
+              "t": "h",
+              "x": "b = a 和 b = a[:] 的天壤之别（必考）"
+            },
+            {
+              "t": "code",
+              "label": "引用 vs 拷贝",
+              "x": "a = [1, 2, 3]\nb = a          # 同一个对象\nb.append(4)\nprint(a)       # [1,2,3,4]  a 也变了\n\na = [1, 2, 3]\nb = a[:]       # 新列表，内容相同\nb.append(4)\nprint(a, b)    # [1,2,3]  [1,2,3,4]  a 没变"
+            },
+            {
+              "t": "code",
+              "label": "真题",
+              "x": "a = [1, 2, 3]\nb = a[:]\na.reverse()\nprint(b)      # [1, 2, 3]  b 是拷贝，不受 a 反转影响"
+            }
+          ],
+          "checks": [
+            {
+              "q": "a=[1,2,3]; b=a[:]; a.reverse(); print(b) 输出什么？",
+              "answer": "[1, 2, 3]",
+              "why": "b=a[:] 是拷贝，a.reverse() 只改 a 自身。"
+            },
+            {
+              "q": "ls=[1,2,3]; x=ls.sort(); print(x) 输出什么？",
+              "answer": "None",
+              "why": "sort() 原地排序，返回 None。"
+            },
+            {
+              "q": "怎么删除列表里第一个值为 2 的元素？",
+              "answer": "ls.remove(2)",
+              "why": "remove 按值删第一个匹配项；del 或 pop 是按位置删。"
+            }
+          ]
+        },
+        {
+          "id": "ch4-3",
+          "title": "元组：不能改的列表",
+          "tag": "考点",
+          "lead": "元组用圆括号，创建后不能修改。除此之外几乎所有操作和列表一样。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "元组",
+              "x": "t = (1, 2, 3)\nprint(t[0], t[-1], len(t))   # 1 3 3\nprint(t[1:])                  # (2, 3)\nprint(t + (4,))               # (1, 2, 3, 4)，注意单个元素要加逗号\nprint(t * 2)                  # (1,2,3,1,2,3)"
+            },
+            {
+              "t": "warn",
+              "title": "单元素元组的坑",
+              "x": "§§(1)§§ 是整数 1，不是元组；§§(1,)§§ 才是只有一个元素的元组。所以创建单元素元组必须加逗号。"
+            },
+            {
+              "t": "p",
+              "x": "%%为什么要有元组？%% 因为不可变：可以当字典的键、可以放进集合、用作函数返回多个值的载体。"
+            },
+            {
+              "t": "code",
+              "label": "元组的用途",
+              "x": "def min_max(ls):\n    return min(ls), max(ls)      # 返回的是元组\n\nlo, hi = min_max([3, 1, 4])      # 解包\nprint(lo, hi)                    # 1 4\n\npoint = (3, 5)\nd = {point: 'A'}                 # 元组可以当字典键"
+            },
+            {
+              "t": "note",
+              "title": "元组里可以有可变元素",
+              "x": "§§t = (1, [2, 3])§§ 时，t 本身不能改，但 §§t[1].append(4)§§ 是合法的——因为改的是列表里面的内容，元组引用的对象没换。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "t = (1, 2, 3)，t[0] = 9 会怎样？",
+              "answer": "报错 TypeError",
+              "why": "元组不可变，不能修改元素。"
+            },
+            {
+              "q": "(1) 和 (1,) 有什么区别？",
+              "answer": "(1) 是整数，(1,) 是单元素元组",
+              "why": "元组靠逗号定义，圆括号只是辅助。"
+            }
+          ]
+        },
+        {
+          "id": "ch4-4",
+          "title": "列表推导式与 lambda 配合",
+          "tag": "加分项",
+          "lead": "列表推导式一行写完「筛选 + 变换」，是编程题最常见的写法。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%基本格式%%：§§[表达式 for 变量 in 序列 if 条件]§§。if 可以省略。"
+            },
+            {
+              "t": "code",
+              "label": "列表推导式",
+              "x": "# 求 1~10 的平方\nprint([x*x for x in range(1, 11)])\n\n# 只要偶数\nprint([x for x in range(1, 11) if x % 2 == 0])\n\n# 真题：2 的倍数，且它的数字里含 '2'\nprint([2*i for i in range(20) if '2' in str(i)])   # [4, 24]"
+            },
+            {
+              "t": "p",
+              "x": "%%配合 lambda 排序%%（真题高频）："
+            },
+            {
+              "t": "code",
+              "label": "sort + lambda",
+              "x": "ls = [('小明', 90), ('小红', 85), ('小刚', 95)]\nls.sort(key=lambda x: x[1], reverse=True)\nprint(ls)\n# [('小刚', 95), ('小明', 90), ('小红', 85)]\n\n# 按字符串长度排序\nwords = ['apple', 'kiwi', 'banana']\nprint(sorted(words, key=len))          # ['kiwi', 'apple', 'banana']"
+            },
+            {
+              "t": "tip",
+              "title": "lambda 是什么",
+              "x": "§§lambda 参数: 表达式§§ 就是「没有名字的一句话函数」。§§lambda x: x[1]§§ 表示「取出 x 的第 2 个元素当作排序依据」。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "[2*i for i in range(20) if '2' in str(i)] 的结果是什么？",
+              "answer": "[4, 24]",
+              "why": "range(20) 中含字符 '2' 的只有 2 和 12；2*2=4，12*2=24。"
+            },
+            {
+              "q": "怎么让列表按每个元素的第 2 项从大到小排序？",
+              "answer": "ls.sort(key=lambda x: x[1], reverse=True)",
+              "why": "key 指定排序依据为 x[1]，reverse=True 表示降序。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "no": 5,
+      "title": "字典与集合：查找和去重的神器",
+      "eyebrow": "必考·应用多",
+      "desc": "字典是「键值对」，靠 key 找 value；集合是「自动去重的袋子」，做交并差特别快。",
+      "sections": [
+        {
+          "id": "ch5-1",
+          "title": "字典的创建与基本操作",
+          "tag": "入门",
+          "lead": "字典是「名字 → 值」的映射，用大括号和冒号表示。键必须不可变、且不能重复。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "创建字典",
+              "x": "d = {'name': '小明', 'age': 18, 'score': 90}\ne = {}                   # 空字典（注意：空字典不是空集合）\nf = dict(a=1, b=2)       # {'a': 1, 'b': 2}"
+            },
+            {
+              "t": "p",
+              "x": "%%取值与赋值%%："
+            },
+            {
+              "t": "code",
+              "label": "取值",
+              "x": "d = {'name': '小明', 'age': 18}\nprint(d['name'])     # 小明\nprint(d.get('age'))  # 18\nprint(d.get('gender', '未知'))   # 未知，键不存在时返回默认值\nd['score'] = 95      # 新增或修改\nprint(d)"
+            },
+            {
+              "t": "warn",
+              "title": "d[k] 和 d.get(k) 的区别",
+              "x": "§§d['不存在的键']§§ 会%%报错 KeyError%%；§§d.get('不存在的键')§§ 返回 None（或你给的默认值），不报错。统计计数时用 get 更安全。"
+            },
+            {
+              "t": "p",
+              "x": "%%判断键是否存在%%：§§'name' in d§§。%%删除%%：§§del d[k]§§、§§d.pop(k)§§、§§d.popitem()§§（删并返回最后一对）。"
+            },
+            {
+              "t": "code",
+              "label": "遍历字典",
+              "x": "d = {'a': 1, 'b': 2, 'c': 3}\nprint(d.keys())     # dict_keys(['a', 'b', 'c'])\nprint(d.values())   # dict_values([1, 2, 3])\nprint(d.items())    # dict_items([('a', 1), ('b', 2), ('c', 3)])\n\nfor k in d:            # 遍历键\n    print(k)\nfor v in d.values():   # 遍历值\n    print(v)\nfor k, v in d.items(): # 同时拿键和值\n    print(k, v)"
+            },
+            {
+              "t": "note",
+              "title": "字典的键必须可哈希",
+              "x": "键必须是%%不可变%%的：字符串、数字、元组可以；列表、字典、集合不行。值可以是任意类型。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "test = {'age':'18', 'score':'[89,95]', 'name':'Hawking'}，print(test['score'], test.get('name','Rose')) 输出什么？",
+              "answer": "[89,95] Hawking",
+              "why": "test['score'] 取到字符串 '[89,95]'；get 找到 'name' 返回 'Hawking'（默认值 Rose 用不上）。"
+            },
+            {
+              "q": "d['不存在的键'] 和 d.get('不存在的键') 有区别吗？",
+              "answer": "有，前者报 KeyError，后者返回 None",
+              "why": "方括号取值强要求键存在；get 提供安全访问和默认值。"
+            }
+          ]
+        },
+        {
+          "id": "ch5-2",
+          "title": "字典的经典用途：计数与映射",
+          "tag": "应用",
+          "lead": "考试里字典最常考两个场景：统计次数、把值当键反过来映射。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "统计字符出现次数",
+              "x": "text = 'hello world'\ncount = {}\nfor ch in text:\n    count[ch] = count.get(ch, 0) + 1\nprint(count)\n# {'h':1,'e':1,'l':3,'o':2,' ':1,'w':1,'r':1,'d':1}"
+            },
+            {
+              "t": "code",
+              "label": "键值对调（真题）",
+              "x": "tb = {'yingyu': 20, 'Shuxue': 30, 'yuwen': 40}\nstb = {}\nfor it in tb.items():\n    stb[it[1]] = it[0]      # 值当键，键当值\nprint(stb)\n# {20: 'yingyu', 30: 'Shuxue', 40: 'yuwen'}"
+            },
+            {
+              "t": "p",
+              "x": "统计词频还可以用 §§d.setdefault§§，或者直接配合 §§collections.Counter§§，但考试写 get 版本最稳。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "tb = {'a':1,'b':2}，怎么把它变成 {1:'a', 2:'b'}？",
+              "answer": "stb = {}; for k,v in tb.items(): stb[v] = k",
+              "why": "遍历 items()，把原来的值当新键、原来的键当新值。"
+            }
+          ]
+        },
+        {
+          "id": "ch5-3",
+          "title": "集合：自动去重的袋子",
+          "tag": "必考",
+          "lead": "集合用大括号，元素无序且唯一。空集合必须用 set()，因为 {} 是字典！",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "创建集合",
+              "x": "s = {1, 2, 3}\nprint(type(s))       # <class 'set'>\nprint(type({}))      # <class 'dict'>，空大括号是字典！\nempty = set()        # 这才是空集合\nprint(set([1, 2, 2, 3]))   # {1, 2, 3} 去重"
+            },
+            {
+              "t": "warn",
+              "title": "经典大坑",
+              "x": "§§{}§§ 是%%空字典%%，不是空集合。想要空集合必须写 §§set()§§。"
+            },
+            {
+              "t": "table",
+              "head": [
+                "操作",
+                "写法",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "添加",
+                  "s.add(x)",
+                  "{1,2}.add(3)"
+                ],
+                [
+                  "删除（不存在会报错）",
+                  "s.remove(x)",
+                  "s.remove(1)"
+                ],
+                [
+                  "删除（不存在不报错）",
+                  "s.discard(x)",
+                  "s.discard(9)"
+                ],
+                [
+                  "清空",
+                  "s.clear()",
+                  ""
+                ],
+                [
+                  "成员判断",
+                  "x in s",
+                  "2 in {1,2,3} → True"
+                ],
+                [
+                  "长度",
+                  "len(s)",
+                  ""
+                ]
+              ]
+            },
+            {
+              "t": "h",
+              "x": "交、并、差、补（必考）"
+            },
+            {
+              "t": "code",
+              "label": "四种集合运算",
+              "x": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(a & b)    # {3, 4}      交集（共同有的）\nprint(a | b)    # {1,2,3,4,5,6} 并集（合起来）\nprint(a - b)    # {1, 2}      差集（a 有 b 没有）\nprint(a ^ b)    # {1,2,5,6}   对称差（只在一个里出现）"
+            },
+            {
+              "t": "p",
+              "x": "%%增强版本%%：§§a |= b§§、§§a &= b§§、§§a -= b§§、§§a ^= b§§，会直接修改 a。"
+            },
+            {
+              "t": "code",
+              "label": "集合去重（真题高频）",
+              "x": "ls = [1, 2, 2, 3, 3, 3]\nprint(list(set(ls)))      # [1, 2, 3]（顺序不保证）\n\n# 判断两个列表有没有共同元素\nls1, ls2 = [1,2,3], [3,4,5]\nprint(set(ls1) & set(ls2))   # {3}"
+            },
+            {
+              "t": "note",
+              "title": "集合元素必须不可变",
+              "x": "列表、字典、集合都不能当集合的元素（会报 unhashable）。字符串、数字、元组可以。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "a = {1,2,3,4}，b = {3,4,5,6}，a & b 是什么？",
+              "answer": "{3, 4}",
+              "why": "交集是同时出现在两个集合里的元素。"
+            },
+            {
+              "q": "怎么创建一个空集合？",
+              "answer": "set()",
+              "why": "{} 创建的是空字典，不是空集合。"
+            },
+            {
+              "q": "怎么给列表去重？",
+              "answer": "list(set(ls))",
+              "why": "先转集合自动去重，再转回列表。注意结果顺序不保证。"
+            }
+          ]
+        },
+        {
+          "id": "ch5-4",
+          "title": "四种容器怎么选",
+          "tag": "小结",
+          "lead": "考试遇到「用什么装数据」的问题时，按这张表选就对了。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "容器",
+                "写法",
+                "有序吗",
+                "能改吗",
+                "元素唯一吗",
+                "典型用途"
+              ],
+              "rows": [
+                [
+                  "字符串 str",
+                  "'abc'",
+                  "有序",
+                  "不可变",
+                  "—",
+                  "文本处理"
+                ],
+                [
+                  "列表 list",
+                  "[1,2]",
+                  "有序",
+                  "可变",
+                  "可重复",
+                  "存一排数据，最常用"
+                ],
+                [
+                  "元组 tuple",
+                  "(1,2)",
+                  "有序",
+                  "不可变",
+                  "可重复",
+                  "返回多值、当字典键"
+                ],
+                [
+                  "字典 dict",
+                  "{'a':1}",
+                  "有序*",
+                  "可变",
+                  "键唯一",
+                  "名字→值的映射"
+                ],
+                [
+                  "集合 set",
+                  "{1,2}",
+                  "无序",
+                  "可变",
+                  "唯一",
+                  "去重、交并差"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "*Python 3.7 以后字典有插入顺序，但考试里一般还是当「无序映射」处理，不要依赖顺序。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "要存一个班 40 个学生的名字，而且要能随时增删，用什么？",
+              "answer": "列表 list",
+              "why": "有序、可增删、允许重复，最合适。"
+            },
+            {
+              "q": "要快速判断某个学号是否出现过，用什么？",
+              "answer": "集合 set（或字典的 keys）",
+              "why": "集合的 in 判断是 O(1)，比列表快。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "no": 6,
+      "title": "分支结构：让程序学会选择",
+      "eyebrow": "看程序写结果",
+      "desc": "单分支、双分支、多分支，还有紧凑写法。重点是缩进和条件覆盖。",
+      "sections": [
+        {
+          "id": "ch6-1",
+          "title": "单分支、双分支、多分支",
+          "tag": "入门",
+          "lead": "Python 靠%%缩进%%（4 个空格）决定哪些语句属于 if，这个必须养成习惯。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%单分支%%：满足条件才执行。"
+            },
+            {
+              "t": "code",
+              "label": "单分支",
+              "x": "score = 85\nif score >= 60:\n    print('及格了')       # 缩进 4 个空格"
+            },
+            {
+              "t": "p",
+              "x": "%%双分支%%：满足走 if，不满足走 else，两者必居其一。"
+            },
+            {
+              "t": "code",
+              "label": "双分支",
+              "x": "n = 7\nif n % 2 == 0:\n    print('偶数')\nelse:\n    print('奇数')"
+            },
+            {
+              "t": "p",
+              "x": "%%多分支%%：从上往下判断，%%第一个成立的分支执行完就跳出%%，后面的条件不再看。"
+            },
+            {
+              "t": "code",
+              "label": "多分支（成绩分级）",
+              "x": "score = 85\nif score >= 90:\n    print('A')\nelif score >= 80:\n    print('B')      # 85 满足这条，输出 B\nelif score >= 60:\n    print('C')\nelse:\n    print('D')"
+            },
+            {
+              "t": "warn",
+              "title": "多分支的顺序很重要",
+              "x": "条件要从严格到宽松排。如果把 §§score >= 60§§ 写在最前面，85 分就会被判成 C，后面的 §§>= 90§§ 永远轮不到。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "score = 85，为什么下面的代码输出 B 而不是 A？",
+              "answer": "因为从上往下判断，85 不满足 >=90，满足 >=80 就执行并跳出",
+              "why": "多分支只会执行第一个成立的分支。"
+            },
+            {
+              "q": "Python 用大括号还是缩进表示代码块？",
+              "answer": "缩进",
+              "why": "Python 强制缩进，通常 4 个空格。"
+            }
+          ]
+        },
+        {
+          "id": "ch6-2",
+          "title": "紧凑写法：一行写完 if-else",
+          "tag": "考点",
+          "lead": "记住：紧凑双分支是 §§A if 条件 else B§§，%%不是 elif%%。这是选择题的常客。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "紧凑 if",
+              "x": "# 单分支紧凑写法（条件成立才执行）\nif x > 0: print('正数')\n\n# 双分支紧凑写法（表达式形式）\nsign = '正数' if x > 0 else '非正数'\nprint(sign)"
+            },
+            {
+              "t": "warn",
+              "title": "易错项",
+              "x": "「二分支的紧凑形式用 if 和 %%elif%% 实现」是%%错的%%。紧凑双分支用 §§if ... else ...§§（或表达式 §§A if 条件 else B§§），elif 只用于多分支。"
+            },
+            {
+              "t": "code",
+              "label": "紧凑表达式的值",
+              "x": "x = 5\ny = 100 if x > 3 else 200\nprint(y)      # 100\n\n# 相当于\n# if x > 3: y = 100\n# else:     y = 200"
+            }
+          ],
+          "checks": [
+            {
+              "q": "紧凑双分支应该用 if 和 else，还是 if 和 elif？",
+              "answer": "if 和 else",
+              "why": "elif 用于多分支；双分支紧凑形式是 A if 条件 else B。"
+            },
+            {
+              "q": "y = 1 if 5 > 3 else 2，y 是多少？",
+              "answer": "1",
+              "why": "条件 5>3 成立，取前面的值 1。"
+            }
+          ]
+        },
+        {
+          "id": "ch6-3",
+          "title": "逻辑运算符：and、or、not",
+          "tag": "必考",
+          "lead": "and 要两边都真，or 有一边真就行，not 取反。注意它们的短路特性。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "运算符",
+                "规则",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "and",
+                  "两边都 True 才 True",
+                  "True and False → False"
+                ],
+                [
+                  "or",
+                  "有一边 True 就 True",
+                  "True or False → True"
+                ],
+                [
+                  "not",
+                  "取反",
+                  "not True → False"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "%%短路特性%%（必考）：§§and§§ 左边为假就不看右边；§§or§§ 左边为真就不看右边。这会影响函数是否被执行。"
+            },
+            {
+              "t": "code",
+              "label": "短路",
+              "x": "def f():\n    print('f 被调用')\n    return True\n\nprint(False and f())   # 只输出 False，f 不会被调用\nprint(True or f())     # 只输出 True，f 不会被调用"
+            },
+            {
+              "t": "p",
+              "x": "%%优先级%%：§§not§§ > §§and§§ > §§or§§。不确定就加括号。"
+            },
+            {
+              "t": "code",
+              "label": "判断闰年",
+              "x": "year = 2024\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print('闰年')\nelse:\n    print('平年')"
+            }
+          ],
+          "checks": [
+            {
+              "q": "False and 会执行右边的函数吗？",
+              "answer": "不会",
+              "why": "and 短路：左边已经是 False，整个结果必然是 False，右边不执行。"
+            },
+            {
+              "q": "判断闰年的条件是什么？",
+              "answer": "(能被4整除且不能被100整除) 或 能被400整除",
+              "why": "这就是公历闰年规则。"
+            }
+          ]
+        },
+        {
+          "id": "ch6-4",
+          "title": "看程序写结果：分支题的套路",
+          "tag": "实战",
+          "lead": "考试里这类题的坑都在「顺序」和「变量是否被改」。一步一步跟着走，别跳。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "例题 1",
+              "x": "n = eval(input())     # 输入 5\ns = 0\nif n >= 5:\n    n -= 1\n    s = 4\nif n < 5:\n    n -= 1\n    s = 3\nprint(s)   # 输出 3"
+            },
+            {
+              "t": "p",
+              "x": "逐步走：n=5 → 第一个 if 成立，n 变成 4，s=4 → 第二个 if 判断 n<5 成立，n 变成 3，s=3 → 输出 3。注意两个 if 是%%独立的%%，不是 if-else。"
+            },
+            {
+              "t": "code",
+              "label": "例题 2",
+              "x": "x = 10\nif x > 5:\n    x = x + 1\nelif x > 8:\n    x = x * 10\nprint(x)   # 11，因为第一个条件先成立，elif 不再判断"
+            },
+            {
+              "t": "analogy",
+              "title": "过安检",
+              "x": "多分支像过安检：第一个闸机过了就直接进去，后面的闸机根本不看。所以条件顺序决定结果。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "上面例题 1 输入 4 时输出什么？",
+              "answer": "3",
+              "why": "n=4：第一个 if 不成立；第二个 if n<5 成立，s=3，输出 3。"
+            },
+            {
+              "q": "例题 2 如果把 elif 换成 if，输出会变吗？",
+              "answer": "会变成 110",
+              "why": "换成独立的 if 后两个条件都会判断：先 n 变 11，再判断 11>=5 成立，x 被改成 110。原来的 if/elif 只走第一个分支，所以是 11。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "no": 7,
+      "title": "循环结构：让程序重复干活",
+      "eyebrow": "编程题主战场",
+      "desc": "for 适合「知道次数」，while 适合「知道条件」。break、continue 和 for-else 是选择题常客。",
+      "sections": [
+        {
+          "id": "ch7-1",
+          "title": "for 循环与 range",
+          "tag": "入门",
+          "lead": "for 是「遍历」：把序列里的元素一个一个取出来。range 用来生成数字序列。",
+          "blocks": [
+            {
+              "t": "p",
+              "x": "%%基本格式%%：§§for 变量 in 序列:§§，把序列里的每个元素依次赋给变量。"
+            },
+            {
+              "t": "code",
+              "label": "for 遍历",
+              "x": "for i in [1, 2, 3]:\n    print(i)\n\nfor ch in 'abc':\n    print(ch)\n\nfor item in {'a': 1, 'b': 2}:\n    print(item)        # 遍历字典得到的是键"
+            },
+            {
+              "t": "p",
+              "x": "%%range 的三种写法%%："
+            },
+            {
+              "t": "table",
+              "head": [
+                "写法",
+                "含义",
+                "例子"
+              ],
+              "rows": [
+                [
+                  "range(n)",
+                  "0 到 n-1",
+                  "range(5) → 0,1,2,3,4"
+                ],
+                [
+                  "range(a, b)",
+                  "a 到 b-1",
+                  "range(2,6) → 2,3,4,5"
+                ],
+                [
+                  "range(a, b, k)",
+                  "从 a 到 b-1，步长 k",
+                  "range(1,10,2) → 1,3,5,7,9"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "range 实战",
+              "x": "print(list(range(5)))        # [0, 1, 2, 3, 4]\nprint(list(range(1, 10, 2)))  # [1, 3, 5, 7, 9]\nprint(sum(range(1, 101)))     # 5050，1 加到 100\n\nfor i in range(3):\n    print('第', i, '次')"
+            },
+            {
+              "t": "tip",
+              "title": "range 不包含终点",
+              "x": "§§range(a, b)§§ 只到 b-1。想从 1 加到 100，要写 §§range(1, 101)§§。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "list(range(3, 8)) 是什么？",
+              "answer": "[3, 4, 5, 6, 7]",
+              "why": "从 3 开始，到 8 之前（不含 8）。"
+            },
+            {
+              "q": "for 循环遍历字典时，变量拿到的是什么？",
+              "answer": "键",
+              "why": "直接遍历字典拿到 key；要同时拿键和值用 .items()。"
+            }
+          ]
+        },
+        {
+          "id": "ch7-2",
+          "title": "while 循环",
+          "tag": "入门",
+          "lead": "while 是「条件成立就一直做」。一定要在循环体里改变条件相关的变量，不然会死循环。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "while 基本用法",
+              "x": "i = 0\nwhile i < 5:\n    print(i)\n    i += 1        # 少了这行就死循环！"
+            },
+            {
+              "t": "code",
+              "label": "while 求阶乘",
+              "x": "n = 5\nresult = 1\ni = 1\nwhile i <= n:\n    result *= i\n    i += 1\nprint(result)   # 120"
+            },
+            {
+              "t": "warn",
+              "title": "死循环",
+              "x": "while 的条件如果永远为真，程序会一直跑下去。写 while 时先问自己：%%循环体会不会让条件变成假？%%"
+            },
+            {
+              "t": "p",
+              "x": "%%for 和 while 怎么选%%：知道循环几次 → for；只知道「做到什么时候停」→ while（比如「直到输入正确为止」）。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "while 循环最容易犯什么错？",
+              "answer": "忘记改变条件变量，导致死循环",
+              "why": "循环体里必须让条件最终能变成 False。"
+            },
+            {
+              "q": "要求 1 到 100 的和，用 for 还是 while 更好？",
+              "answer": "for（for i in range(1,101)）",
+              "why": "次数已知，for 更简洁。"
+            }
+          ]
+        },
+        {
+          "id": "ch7-3",
+          "title": "break、continue 与 for-else",
+          "tag": "必考",
+          "lead": "break 是「整个循环不干了」，continue 是「这一趟不干了，下一趟继续」。",
+          "blocks": [
+            {
+              "t": "table",
+              "head": [
+                "关键字",
+                "作用",
+                "记忆法"
+              ],
+              "rows": [
+                [
+                  "break",
+                  "立刻跳出当前整个循环",
+                  "辞职不干了"
+                ],
+                [
+                  "continue",
+                  "跳过本次剩余语句，进入下一次",
+                  "今天请假，明天还来"
+                ],
+                [
+                  "else（跟 for/while）",
+                  "循环%%没被 break 打断%%时执行",
+                  "全部做完才发的奖金"
+                ]
+              ]
+            },
+            {
+              "t": "code",
+              "label": "break vs continue",
+              "x": "for i in range(1, 6):\n    if i == 3:\n        break       # 到 3 就整个结束\n    print(i)        # 输出 1 2\n\nfor i in range(1, 6):\n    if i == 3:\n        continue    # 跳过 3，继续 4 5\n    print(i)        # 输出 1 2 4 5"
+            },
+            {
+              "t": "code",
+              "label": "for-else 经典：判断素数",
+              "x": "n = 7\nfor i in range(2, n):\n    if n % i == 0:\n        print('不是素数')\n        break\nelse:\n    print('是素数')    # 没被 break，执行 else"
+            },
+            {
+              "t": "p",
+              "x": "%%break 只跳出最内层循环%%。如果是两层嵌套，break 在内层，只跳出内层，外层继续。"
+            },
+            {
+              "t": "code",
+              "label": "真题：while True + break",
+              "x": "k = 10\nwhile True:\n    s = input()\n    if s == 'a':\n        k += 1\n        continue\n    else:\n        k += 2\n        break\nprint(k)    # 输入 a 时 k 加 1 继续；输入其它时 k 加 2 并跳出"
+            }
+          ],
+          "checks": [
+            {
+              "q": "break 和 continue 的区别？",
+              "answer": "break 结束整个循环；continue 只结束本次，继续下一次",
+              "why": "辞职 vs 请假。"
+            },
+            {
+              "q": "for-else 里的 else 什么时候执行？",
+              "answer": "循环正常走完、没有被 break 打断时",
+              "why": "只要遇到 break，else 就不执行。"
+            }
+          ]
+        },
+        {
+          "id": "ch7-4",
+          "title": "嵌套循环与经典图案",
+          "tag": "实战",
+          "lead": "嵌套循环就是「外层跑一趟，内层跑完整一圈」。九九乘法表是最经典的例子。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "九九乘法表",
+              "x": "for i in range(1, 10):\n    for j in range(1, i + 1):\n        print(f'{j}x{i}={i*j}', end='\\t')\n    print()      # 每行结束换行"
+            },
+            {
+              "t": "code",
+              "label": "打印三角形",
+              "x": "n = 5\nfor i in range(1, n + 1):\n    print('*' * i)\n# *\n# **\n# ***\n# ****\n# *****"
+            },
+            {
+              "t": "p",
+              "x": "%%嵌套循环的总次数 = 外层次数 × 内层次数%%。这是选择题常考的计算。"
+            },
+            {
+              "t": "code",
+              "label": "循环次数计算",
+              "x": "count = 0\nfor i in range(3):\n    for j in range(4):\n        count += 1\nprint(count)   # 12"
+            }
+          ],
+          "checks": [
+            {
+              "q": "两层 for，外层 range(3)，内层 range(4)，循环体一共执行几次？",
+              "answer": "12 次",
+              "why": "3 × 4 = 12。"
+            },
+            {
+              "q": "怎么让 print 不换行？",
+              "answer": "print(..., end='')",
+              "why": "end 参数指定结尾字符，默认是 \\n。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch8",
+      "no": 8,
+      "title": "函数与经典算法",
+      "eyebrow": "大题必考",
+      "desc": "函数是「打包一段代码，起个名字，随时调用」。经典算法（素数、阶乘、斐波那契、最大公约数）几乎全在填空和编程里。",
+      "sections": [
+        {
+          "id": "ch8-1",
+          "title": "定义与调用",
+          "tag": "入门",
+          "lead": "def 定义，不调用就不执行。return 把结果交出去。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "定义函数",
+              "x": "def add(a, b):\n    \"\"\"返回两数之和\"\"\"\n    return a + b\n\nprint(add(2, 3))   # 5"
+            },
+            {
+              "t": "p",
+              "x": "%%要点%%：① §§def§§ 后面是函数名和参数；② 函数体要缩进；③ %%不调用就不执行%%；④ §§return§§ 结束函数并返回值，没有 return 就返回 None。"
+            },
+            {
+              "t": "code",
+              "label": "不调用不执行",
+              "x": "def hello():\n    print('你好')\n\n# 到这里什么都不会输出\nhello()      # 调用后才输出"
+            },
+            {
+              "t": "p",
+              "x": "%%return 可以返回多个值%%（其实是元组）："
+            },
+            {
+              "t": "code",
+              "label": "多返回值",
+              "x": "def calc(a, b):\n    return a + b, a - b, a * b\n\ns, d, p = calc(5, 3)\nprint(s, d, p)      # 8 2 15"
+            }
+          ],
+          "checks": [
+            {
+              "q": "定义了函数但没有调用，函数体会执行吗？",
+              "answer": "不会",
+              "why": "def 只是把代码打包命名，调用时才执行。"
+            },
+            {
+              "q": "函数没有 return 语句时返回什么？",
+              "answer": "None",
+              "why": "Python 默认返回 None。"
+            }
+          ]
+        },
+        {
+          "id": "ch8-2",
+          "title": "参数：必选、可选、可变",
+          "tag": "考点",
+          "lead": "带默认值的是可选参数，带星号的是可变参数。顺序是：必选 → 可选 → 可变。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "三种参数",
+              "x": "def f(a, b=10, *args):\n    print(a, b, args)\n\nf(1)          # 1 10 ()\nf(1, 2)       # 1 2 ()\nf(1, 2, 3, 4) # 1 2 (3, 4)"
+            },
+            {
+              "t": "table",
+              "head": [
+                "类型",
+                "写法",
+                "说明"
+              ],
+              "rows": [
+                [
+                  "必选参数",
+                  "def f(a, b)",
+                  "调用必须都给"
+                ],
+                [
+                  "可选参数",
+                  "def f(a, b=10)",
+                  "不给就用默认值"
+                ],
+                [
+                  "可变参数",
+                  "def f(*args)",
+                  "想传几个传几个，收到的是元组"
+                ]
+              ]
+            },
+            {
+              "t": "p",
+              "x": "%%位置传参 vs 关键字传参%%："
+            },
+            {
+              "t": "code",
+              "label": "两种传参",
+              "x": "def f(a, b):\n    print(a, b)\n\nf(1, 2)          # 位置：按顺序\nf(b=2, a=1)      # 关键字：按名字\nf(1, b=2)        # 混合：位置在前，关键字在后"
+            },
+            {
+              "t": "warn",
+              "title": "可变默认参数的大坑",
+              "x": "§§def f(a, b=[])§§ 中，b 的默认值%%只在函数定义时创建一次%%，多次调用会共用同一个列表，导致结果累积。这是经典面试题和考题。"
+            },
+            {
+              "t": "code",
+              "label": "累积陷阱",
+              "x": "def f(x, b=[]):\n    b.append(x)\n    return b\n\nprint(f(1))   # [1]\nprint(f(2))   # [1, 2]，不是 [2]！\nprint(f(3))   # [1, 2, 3]"
+            }
+          ],
+          "checks": [
+            {
+              "q": "def f(a, b=10)，调用 f(1) 时 b 是多少？",
+              "answer": "10",
+              "why": "没给 b 就用默认值。"
+            },
+            {
+              "q": "为什么 def f(a, b=[]) 多次调用会累积？",
+              "answer": "默认列表对象只创建一次，被所有调用共享",
+              "why": "要避免的话写成 b=None，函数里再判断。"
+            }
+          ]
+        },
+        {
+          "id": "ch8-3",
+          "title": "局部变量与全局变量（必考）",
+          "tag": "难点",
+          "lead": "函数里定义的变量是局部的，函数外看不见；要在函数里改全局变量，必须写 global。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "局部 vs 全局",
+              "x": "s = 100          # 全局变量\n\ndef f():\n    s = 200      # 这是局部变量，不影响外面的 s\n    print(s)\n\nf()              # 200\nprint(s)         # 100，全局没变"
+            },
+            {
+              "t": "code",
+              "label": "global 声明",
+              "x": "s = 100\n\ndef g():\n    global s     # 声明下面用的是全局 s\n    s = 200\n\ng()\nprint(s)         # 200"
+            },
+            {
+              "t": "p",
+              "x": "%%三条规则%%：① 函数内定义的变量是局部的，退出就消失；② 函数内可以%%读%%全局变量；③ 要在函数内%%改%%全局变量，必须 §§global§§ 声明。"
+            },
+            {
+              "t": "code",
+              "label": "真题：print 的参数顺序",
+              "x": "s = 10\ndef run(n):\n    global s\n    for i in range(n):\n        s += i\n    return s\n\nprint(s, run(5))   # 10 20\n# print 从左往右取参数：先取 s（此时还是 10），再调用 run(5)\n# run 里 s 变成 10+0+1+2+3+4=20，但第一个参数已经取走了 10"
+            },
+            {
+              "t": "warn",
+              "title": "这题超爱考",
+              "x": "§§print(s, run(5))§§ 输出 §§10 20§§ 而不是 §§20 20§§，因为 print 的参数是%%从左往右依次求值%%的。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "函数内定义一个和全局同名的变量，会改全局吗？",
+              "answer": "不会",
+              "why": "那是新的局部变量，除非写了 global。"
+            },
+            {
+              "q": "s=10; 函数里 global s 后 s=20，print(s) 输出？",
+              "answer": "20",
+              "why": "global 声明后改的就是全局变量。"
+            }
+          ]
+        },
+        {
+          "id": "ch8-4",
+          "title": "递归与 lambda",
+          "tag": "加分",
+          "lead": "递归就是「函数自己调用自己」，必须有终止条件。lambda 是「一句话函数」。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "递归求阶乘",
+              "x": "def fact(n):\n    if n == 1:       # 终止条件（基例）\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(5))   # 120"
+            },
+            {
+              "t": "p",
+              "x": "%%递归两要素%%：① 基例（什么时候停）；② 递推（怎么把问题变小）。少了基例就会无限递归报错 RecursionError。"
+            },
+            {
+              "t": "code",
+              "label": "斐波那契",
+              "x": "def fib(n):\n    if n <= 2:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(1, 11)])\n# [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]"
+            },
+            {
+              "t": "code",
+              "label": "lambda",
+              "x": "square = lambda x: x * x\nprint(square(5))    # 25\n\nadd = lambda a, b: a + b\nprint(add(2, 3))    # 5\n\n# 最常见的用法：当排序的 key\nls = [('a', 3), ('b', 1)]\nls.sort(key=lambda x: x[1])\nprint(ls)           # [('b', 1), ('a', 3)]"
+            },
+            {
+              "t": "tip",
+              "title": "递归怎么想",
+              "x": "别在脑子里展开所有层。只问两个问题：%%最简单的情况返回什么？%% 以及 %%n 的答案能不能用 n-1 的答案表示？%% 这两句答出来代码就出来了。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "递归函数必须有哪两部分？",
+              "answer": "终止条件（基例）和递推关系",
+              "why": "缺基例会无限递归。"
+            },
+            {
+              "q": "lambda x: x*2 等价于哪个普通函数？",
+              "answer": "def f(x): return x*2",
+              "why": "lambda 就是一个匿名的单表达式函数。"
+            }
+          ]
+        },
+        {
+          "id": "ch8-5",
+          "title": "经典算法清单（填空必背）",
+          "tag": "必背",
+          "lead": "这一节是填空题的重灾区。每个算法记住「思路 + 关键代码行」就够。",
+          "blocks": [
+            {
+              "t": "h",
+              "x": "1. 素数判断"
+            },
+            {
+              "t": "code",
+              "label": "素数",
+              "x": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True"
+            },
+            {
+              "t": "h",
+              "x": "2. 因子与完数"
+            },
+            {
+              "t": "code",
+              "label": "因子个数 / 完数",
+              "x": "def factor_count(n):\n    cnt = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            cnt += 1\n    return cnt\n\ndef is_perfect(n):     # 完数：真因子之和等于自身\n    total = 0\n    for i in range(1, n):\n        if n % i == 0:\n            total += i\n    return total == n\n\nprint(is_perfect(6), is_perfect(28))   # True True"
+            },
+            {
+              "t": "h",
+              "x": "3. 阶乘与阶乘和"
+            },
+            {
+              "t": "code",
+              "label": "阶乘和",
+              "x": "def fact(n):\n    r = 1\n    for i in range(1, n + 1):\n        r *= i\n    return r\n\nprint(sum(fact(i) for i in range(1, 6)))   # 1+2+6+24+120 = 153"
+            },
+            {
+              "t": "h",
+              "x": "4. 最大公约数与最小公倍数"
+            },
+            {
+              "t": "code",
+              "label": "辗转相除法",
+              "x": "def gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef lcm(a, b):\n    return a * b // gcd(a, b)\n\nprint(gcd(12, 18), lcm(12, 18))   # 6 36"
+            },
+            {
+              "t": "h",
+              "x": "5. 逆序数与回文数"
+            },
+            {
+              "t": "code",
+              "label": "逆序 / 回文",
+              "x": "def reverse_num(n):\n    r = 0\n    while n > 0:\n        r = r * 10 + n % 10\n        n //= 10\n    return r\n\nprint(reverse_num(1234))    # 4321\nprint(reverse_num(1234) == 1234)   # False\nprint(str(12321) == str(12321)[::-1])   # True，回文"
+            },
+            {
+              "t": "h",
+              "x": "6. 升序数与降序数"
+            },
+            {
+              "t": "p",
+              "x": "%%升序数%%：从左往右每一位严格递增（如 123、2589；113 不算）。%%降序数%%：严格递减（如 321）。"
+            },
+            {
+              "t": "code",
+              "label": "升降序判断",
+              "x": "def is_up(n):\n    s = str(n)\n    for i in range(len(s) - 1):\n        if s[i] >= s[i + 1]:     # 不是严格递增\n            return False\n    return True\n\nprint(is_up(123), is_up(113))    # True False"
+            },
+            {
+              "t": "h",
+              "x": "7. 水仙花数（armstrong）"
+            },
+            {
+              "t": "code",
+              "label": "水仙花",
+              "x": "for n in range(100, 1000):\n    a, b, c = n // 100, n // 10 % 10, n % 10\n    if a**3 + b**3 + c**3 == n:\n        print(n)     # 153 370 371 407"
+            },
+            {
+              "t": "h",
+              "x": "8. 随机数与格式化输出"
+            },
+            {
+              "t": "code",
+              "label": "随机 + 格式",
+              "x": "import random\nnums = [random.randint(1, 100) for _ in range(5)]\nprint(nums)\nprint('平均分：{:.2f}'.format(sum(nums) / 5))"
+            },
+            {
+              "t": "tip",
+              "title": "填空题的三个套路",
+              "x": "① 循环里的 §§%§§ 取位（§§n % 10§§ 拿个位，§§n // 10§§ 去掉个位）；② 累积用 §§total += ...§§；③ 判断用 §§return True / False§§。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "判断素数时，for 循环的范围一般写到哪？",
+              "answer": "§§range(2, n)§§ 或 §§range(2, int(n**0.5)+1)§§（优化版）",
+              "why": "能被 2 到 n-1 之间任意数整除非素数；优化版只需到根号 n。"
+            },
+            {
+              "q": "辗转相除法求最大公约数的核心一行是什么？",
+              "answer": "while b: a, b = b, a % b",
+              "why": "不断用余数替换，直到余数为 0，此时 a 就是 gcd。"
+            },
+            {
+              "q": "水仙花数 153 为什么是？",
+              "answer": "1³+5³+3³ = 1+125+27 = 153",
+              "why": "各位数字的立方和等于自身。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch9",
+      "no": 9,
+      "title": "输入输出与综合应用",
+      "eyebrow": "编程题准备",
+      "desc": "输入输出格式错了会被扣分。这一讲把 input、print、文件读写和综合题套路讲清。",
+      "sections": [
+        {
+          "id": "ch9-1",
+          "title": "input 与 print 的正确姿势",
+          "tag": "必考",
+          "lead": "input() 拿到的永远是字符串，必须先转类型；print 的 sep 和 end 参数要会用。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "input 转换",
+              "x": "# 读一个整数\nn = int(input())\n\n# 读两个数（输入 3,5）\na, b = eval(input())\n\n# 读一排整数（输入 1 2 3 4）\nls = list(map(int, input().split()))"
+            },
+            {
+              "t": "code",
+              "label": "print 的三个参数",
+              "x": "print('a', 'b', sep='-')       # a-b，sep 管分隔\nprint('a', end='')             # 不换行，end 管结尾\nprint('done')\nprint(f'{3.14159:.2f}')        # 3.14，f-string 写法"
+            },
+            {
+              "t": "p",
+              "x": "%%三种输出写法%%（都是合法的，选一种用熟）："
+            },
+            {
+              "t": "code",
+              "label": "三种写法",
+              "x": "name, score = '小明', 92.5\nprint('姓名：' + name + '，分数：' + str(score))    # 拼接\nprint('姓名：{}，分数：{}'.format(name, score))      # format\nprint(f'姓名：{name}，分数：{score}')               # f-string（推荐）"
+            },
+            {
+              "t": "warn",
+              "title": "拼接的坑",
+              "x": "§§'分数：' + score§§ 会报 TypeError，因为数字不能直接和字符串拼。要么 §§str(score)§§，要么用 format/f-string。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "input() 返回的类型是什么？",
+              "answer": "字符串 str",
+              "why": "即使输入的是数字，拿到的也是字符串，要 int() 或 eval() 转换。"
+            },
+            {
+              "q": "怎么让 print 不换行？",
+              "answer": "print(x, end='')",
+              "why": "end 参数把默认的换行改成空字符串。"
+            }
+          ]
+        },
+        {
+          "id": "ch9-2",
+          "title": "文件读写（简单了解）",
+          "tag": "了解",
+          "lead": "考试考得不多，但 open 的三个参数和 with 的写法要认得。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "读文件",
+              "x": "with open('data.txt', 'r', encoding='utf-8') as f:\n    content = f.read()          # 全部读成一个大字符串\n    # 或 for line in f: 逐行"
+            },
+            {
+              "t": "code",
+              "label": "写文件",
+              "x": "with open('out.txt', 'w', encoding='utf-8') as f:\n    f.write('你好\\n')\n    f.writelines(['a\\n', 'b\\n'])"
+            },
+            {
+              "t": "table",
+              "head": [
+                "模式",
+                "含义"
+              ],
+              "rows": [
+                [
+                  "'r'",
+                  "只读（默认）"
+                ],
+                [
+                  "'w'",
+                  "写入，会清空原内容"
+                ],
+                [
+                  "'a'",
+                  "追加"
+                ],
+                [
+                  "'b'",
+                  "二进制（如 'rb'、'wb'）"
+                ]
+              ]
+            },
+            {
+              "t": "tip",
+              "title": "with 的好处",
+              "x": "§§with open(...) as f:§§ 会在代码块结束时自动关闭文件，不用手动写 f.close()，也不会因为异常忘记关闭。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "'w' 模式打开已有文件会怎样？",
+              "answer": "清空原内容",
+              "why": "'w' 是覆盖写；想追加用 'a'。"
+            }
+          ]
+        },
+        {
+          "id": "ch9-3",
+          "title": "编程题实战：学生成绩表",
+          "tag": "必考",
+          "lead": "真题原型：用列表存 4 名学生三门课成绩，求每人总分，按总分降序输出。",
+          "blocks": [
+            {
+              "t": "code",
+              "label": "题目",
+              "x": "ls = [[\"王明\", 89, 98, 95],\n      [\"李华\", 78, 85, 90],\n      [\"张伟\", 92, 88, 76],\n      [\"刘芳\", 85, 79, 88]]\n# 1) 计算每人总分，加到列表末尾\n# 2) 按总分从高到低排序\n# 3) 输出「姓名:xx,总分:xx」"
+            },
+            {
+              "t": "code",
+              "label": "标准解法",
+              "x": "ls = [[\"王明\", 89, 98, 95],\n      [\"李华\", 78, 85, 90],\n      [\"张伟\", 92, 88, 76],\n      [\"刘芳\", 85, 79, 88]]\n\nfor item in ls:\n    item.append(sum(item[1:]))      # 总分加到末尾\n\nls.sort(key=lambda x: x[-1], reverse=True)   # 按最后一个元素降序\n\nfor item in ls:\n    print('姓名:{},总分:{}'.format(item[0], item[-1]))"
+            },
+            {
+              "t": "out",
+              "label": "输出",
+              "x": "姓名:王明,总分:282\n姓名:张伟,总分:256\n姓名:李华,总分:253\n姓名:刘芳,总分:252"
+            },
+            {
+              "t": "tip",
+              "title": "这类题的套路",
+              "x": "① 用 §§sum(item[1:])§§ 算总分；② 用 §§sort(key=lambda x: x[-1], reverse=True)§§ 排序；③ 用 format 输出。三步走，几乎所有成绩表题都一样。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "怎么取列表 item 的第 2 个到最后的所有元素？",
+              "answer": "item[1:]",
+              "why": "切片从索引 1 开始到末尾。"
+            },
+            {
+              "q": "按总分降序排列表的 ls.sort 写法是什么？",
+              "answer": "ls.sort(key=lambda x: x[-1], reverse=True)",
+              "why": "x[-1] 是最后加进去的总分，reverse=True 降序。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "no": 10,
+      "title": "易错点总复习与考前策略",
+      "eyebrow": "冲刺必看",
+      "desc": "把前面最容易错的点集中列一遍，再给一份 90 分钟考试的答题策略。",
+      "sections": [
+        {
+          "id": "ch10-1",
+          "title": "20 个高频易错点",
+          "tag": "必看",
+          "lead": "下面每一条都是真题里出现过的坑，考前扫一遍。",
+          "blocks": [
+            {
+              "t": "ul",
+              "items": [
+                "%%§§/§§ 一定是小数%%：7/2 是 3.5，不是 3。",
+                "%%§§//§§ 是向下取整%%：-7//2 是 -4，不是 -3。",
+                "%%§§int()§§ 是截断%%：int(-3.9) 是 -3，不是 -4。",
+                "%%§§round§§ 是五成双%%：round(2.5)=2，round(3.5)=4，round(-4.5)=-4。",
+                "%%§§0.1+0.2 != 0.3§§%%，浮点数比较要用差值或 round。",
+                "%%§§b = a§§ 不是复制%%，改 b 会影响 a；复制要 §§a[:]§§ 或 §§a.copy()§§。",
+                "%%§§sort()§§ 返回 None%%，不能写 §§b = ls.sort()§§。",
+                "%%字符串不可变%%，不能切片赋值，方法不会改动原串：有的返回新串（upper/replace/strip），有的返回数字（count/find），有的返回布尔值（isdigit）。",
+                "%%切片含头不含尾%%：s[1:3] 只两个字符。倒序用 s[::-1]。",
+                "%%§§{}§§ 是空字典%%，空集合要 §§set()§§。",
+                "%%§§d[k]§§ 键不存在会报错%%，安全取值用 §§d.get(k)§§。",
+                "%%集合元素必须不可变%%，列表不能放进集合。",
+                "%%§§input()§§ 永远返回字符串%%，必须转换。",
+                "%%§§print(s, f())§§ 从左往右求值%%，先取 s 再调用函数。",
+                "%%多分支只执行第一个成立的%%，条件要从严格到宽松排。",
+                "%%紧凑双分支是 §§A if 条件 else B§§%%，不是 elif。",
+                "%%break 只跳出最内层循环%%；continue 只跳过本次。",
+                "%%for-else 的 else 只在没 break 时执行%%。",
+                "%%可变默认参数 §§b=[]§§ 会累积%%，只创建一次。",
+                "%%函数里改全局变量要 §§global§§%%，否则只是新的局部变量。"
+              ]
+            }
+          ],
+          "checks": [
+            {
+              "q": "写出 3 个你觉得最容易忘的点。",
+              "answer": "自己写，写不出就回上面翻",
+              "why": "主动回忆比被动看有效得多。"
+            }
+          ]
+        },
+        {
+          "id": "ch10-2",
+          "title": "90 分钟答题策略",
+          "tag": "策略",
+          "lead": "先抢分，再啃硬骨头。选择题控制在 25 分钟内。",
+          "blocks": [
+            {
+              "t": "ol",
+              "items": [
+                "%%前 8 分钟%%：把试卷从头翻一遍，记住哪道题眼熟、哪道完全不会，心里排个序。",
+                "%%25 分钟%%：20 道选择。不会的先标记跳过，别在一道题上耗超过 1 分半。",
+                "%%15 分钟%%：4 道填空 10 个空。填空常考算法模板，先填有把握的。",
+                "%%30 分钟%%：编程题。先写框架（输入 → 处理 → 输出），再补细节；拿不准的语法尽量用熟悉的写法。",
+                "%%剩下 10 分钟%%：回看标记的题 + 检查缩进、冒号、括号、中文引号（最容易出错）。"
+              ]
+            },
+            {
+              "t": "tip",
+              "title": "编程题拿分技巧",
+              "x": "即使写不完整，也把 §§def§§、输入读入、for 循环、print 输出写出来——阅卷按点给分，框架分很容易拿。"
+            },
+            {
+              "t": "analogy",
+              "title": "把考试当搭积木",
+              "x": "每道题都是几个你学过的小动作拼起来的。先认出「这是素数」「这是排序」「这是求平均」，剩下的就是把熟悉的小块拼上。"
+            }
+          ],
+          "checks": [
+            {
+              "q": "选择题卡住了怎么办？",
+              "answer": "标记后跳过，全部做完再回来",
+              "why": "时间分配比一道题的对错更重要。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "1",
+      "no": 1,
+      "title": "Python 期末模拟卷（一）",
+      "meta": [
+        "时间：90 分钟",
+        "满分：100 分",
+        "题型：选择 20 × 2 + 填空 10 空 × 3 + 编程 1 × 30"
+      ],
+      "note": "建议先限时 45 分钟做完选择和填空，再留时间写编程题。做完再看答案。",
+      "parts": [
+        {
+          "type": "choice",
+          "sub": "每题 2 分，共 40 分",
+          "items": [
+            {
+              "q": "1 KB 等于多少字节？",
+              "choices": [
+                "1000 B",
+                "1024 B",
+                "1024 bit",
+                "8 B"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "存储单位按 1024 递增，1 KB = 1024 B。"
+            },
+            {
+              "q": "十进制数 45 对应的二进制是：",
+              "choices": [
+                "101101",
+                "110101",
+                "101011",
+                "111001"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "45 = 32+8+4+1 = 101101₂。"
+            },
+            {
+              "q": "8 位补码 1111 1011 表示的真值是：",
+              "choices": [
+                "-5",
+                "251",
+                "-4",
+                "5"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "最高位为 1 → 负数；取反加一得 0000 0101 = 5，所以是 -5。"
+            },
+            {
+              "q": "字符 'A' 的 ASCII 码是：",
+              "choices": [
+                "61",
+                "65",
+                "97",
+                "48"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "'A' 是 65，'a' 是 97，'0' 是 48。"
+            },
+            {
+              "q": "下列哪个不是 Python 的合法变量名？",
+              "choices": [
+                "myName",
+                "_x",
+                "2abc",
+                "num_1"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "变量名不能以数字开头。"
+            },
+            {
+              "q": "表达式 7 // 2 和 7 % 2 的值分别是：",
+              "choices": [
+                "3.5 和 1",
+                "3 和 1",
+                "3 和 0",
+                "4 和 1"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "7//2 整除得 3；7%2 余 1。"
+            },
+            {
+              "q": "-7 // 2 的值是：",
+              "choices": [
+                "-3",
+                "-3.5",
+                "-4",
+                "3"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "// 是向下取整，-3.5 向下取整是 -4。"
+            },
+            {
+              "q": "round(-4.5) + int(4.5) 的结果是：",
+              "choices": [
+                "0",
+                "1",
+                "-1",
+                "-0.5"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "round(-4.5) 按五成双得 -4；int(4.5)=4；-4+4=0。"
+            },
+            {
+              "q": "type(3+4j) 的结果是：",
+              "choices": [
+                "int",
+                "float",
+                "complex",
+                "str"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "带 j 的是复数类型。"
+            },
+            {
+              "q": "0.1 + 0.2 == 0.3 的结果是：",
+              "choices": [
+                "True",
+                "False",
+                "报错",
+                "None"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "浮点数精度误差，结果是 0.30000000000000004。"
+            },
+            {
+              "q": "s = 'Python'，s[1:4] 的值是：",
+              "choices": [
+                "'Pyt'",
+                "'yth'",
+                "'ytho'",
+                "'tho'"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "取索引 1、2、3，不含 4。"
+            },
+            {
+              "q": "s = '0123456789'，s[::-1] 的值是：",
+              "choices": [
+                "'0123456789'",
+                "'9876543210'",
+                "'02468'",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "步长 -1 表示倒序。"
+            },
+            {
+              "q": "下列哪个操作会改变原列表？",
+              "choices": [
+                "sorted(ls)",
+                "ls.sort()",
+                "ls + [1]",
+                "ls * 2"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "sort() 原地排序；sorted 返回新列表；+ 和 * 也都返回新对象。"
+            },
+            {
+              "q": "a=[1,2,3]; b=a[:]; a.append(4); print(b) 输出：",
+              "choices": [
+                "[1,2,3,4]",
+                "[1,2,3]",
+                "[4]",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "b=a[:] 是拷贝，a 的修改不影响 b。"
+            },
+            {
+              "q": "t = (1, 2, 3); t[0] = 9 会：",
+              "choices": [
+                "正常执行",
+                "报 TypeError",
+                "报 ValueError",
+                "变成 (9,2,3)"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "元组不可变。"
+            },
+            {
+              "q": "a = {1,2,3,4}; b = {3,4,5,6}; a & b 的结果是：",
+              "choices": [
+                "{1,2,3,4,5,6}",
+                "{3,4}",
+                "{1,2}",
+                "{1,2,5,6}"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "& 是交集。"
+            },
+            {
+              "q": "创建空集合的正确写法是：",
+              "choices": [
+                "{}",
+                "{[]}",
+                "set()",
+                "[]"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "{} 是空字典，空集合必须 set()。"
+            },
+            {
+              "q": "d = {'a':1}; print(d.get('b', 0)) 输出：",
+              "choices": [
+                "报错 KeyError",
+                "None",
+                "0",
+                "1"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "get 在键不存在时返回给定的默认值 0。"
+            },
+            {
+              "q": "关于 for-else，说法正确的是：",
+              "choices": [
+                "else 总会执行",
+                "else 只在循环没被 break 打断时执行",
+                "else 在 break 后执行",
+                "for 不能配 else"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "for-else 的 else 是「循环正常走完」的奖励。"
+            },
+            {
+              "q": "def f(a, b=10)，调用 f(1) 时 b 的值是：",
+              "choices": [
+                "报错",
+                "None",
+                "10",
+                "1"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "b 用默认值 10。"
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "sub": "4 题共 10 空，每空 3 分，共 30 分",
+          "items": [
+            {
+              "q": "1. 下面程序判断 n 是否为素数，补全代码。",
+              "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if ____(1)____:\n            return False\n    return ____(2)____",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）n % i == 0　（2）True",
+              "explain": "能被 2~n-1 之间任意数整除就不是素数；循环走完说明是素数。",
+              "solution": "（1）n % i == 0\n（2）True"
+            },
+            {
+              "q": "2. 用辗转相除法求 a、b 的最大公约数，补全代码。",
+              "code": "def gcd(a, b):\n    while ____(1)____:\n        a, b = ____(2)____\n    return a",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）b　（2）b, a % b",
+              "explain": "循环条件用 b（非 0 继续）；每次把 a 换成 b，b 换成 a%b。"
+            },
+            {
+              "q": "3. 求 1! + 2! + ... + 5! 的和，补全程序。",
+              "code": "total = 0\nf = 1\nfor i in range(1, 6):\n    f = ____(1)____\n    total = ____(2)____\nprint(total)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）f * i　（2）total + f",
+              "explain": "f 每次乘 i 得到 i 的阶乘；累加到 total。"
+            },
+            {
+              "q": "4. 下面程序统计字符串中每个字符出现的次数，补全代码。",
+              "code": "s = 'hello'\nd = {}\nfor ch in s:\n    d[ch] = ____(1)____\nprint(d)\n\n# 输出最长单词（len 最大的）\nwords = ['apple', 'banana', 'kiwi']\nlongest = max(words, key=____(2)____)\nprint(longest)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）d.get(ch, 0) + 1　（2）len",
+              "explain": "用 get 取当前次数（没有则 0）再加一；max 的 key 用 len 按长度比较。"
+            },
+            {
+              "q": "5. 输出 100~999 之间的水仙花数，补全代码（每空 1 分，共 2 空）。",
+              "code": "for n in range(100, 1000):\n    a = n // 100\n    b = ____(1)____\n    c = n % 10\n    if ____(2)____:\n        print(n)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）n // 10 % 10　（2）a%%3 + b%%3 + c**3 == n",
+              "explain": "b 是十位：先去掉个位再取个位；判断各位立方和是否等于自身。"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "sub": "30 分",
+          "items": [
+            {
+              "q": "编程题：学生成绩统计。给定列表 ls，每行是 [姓名, 语文, 数学, 英语]，请：① 计算每人总分并加到该行末尾；② 按总分从高到低排序；③ 输出格式为「姓名:xx,总分:xx」。",
+              "solution": "ls = [[\"王明\", 89, 98, 95],\n      [\"李华\", 78, 85, 90],\n      [\"张伟\", 92, 88, 76]]\n\nfor item in ls:\n    item.append(sum(item[1:]))\n\nls.sort(key=lambda x: x[-1], reverse=True)\n\nfor item in ls:\n    print('姓名:{},总分:{}'.format(item[0], item[-1]))",
+              "answerText": "三步：sum 算总分 → sort + lambda 降序 → format 输出"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "no": 2,
+      "title": "Python 期末模拟卷（二）",
+      "meta": [
+        "时间：90 分钟",
+        "满分：100 分",
+        "题型：选择 20 × 2 + 填空 10 空 × 3 + 编程 1 × 30"
+      ],
+      "note": "卷二的难度和卷一完全相同，只是换了题目。建议卷一做 70 分以上再来做卷二。",
+      "parts": [
+        {
+          "type": "choice",
+          "sub": "每题 2 分，共 40 分",
+          "items": [
+            {
+              "q": "1 MB 等于多少 KB？",
+              "choices": [
+                "1000",
+                "1024",
+                "1024×1024",
+                "8"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "1 MB = 1024 KB。"
+            },
+            {
+              "q": "八进制数 17 对应的十进制是：",
+              "choices": [
+                "17",
+                "15",
+                "23",
+                "21"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "1×8 + 7 = 15。"
+            },
+            {
+              "q": "16 位补码 FF00 表示的真值是：",
+              "choices": [
+                "-256",
+                "65280",
+                "-255",
+                "255"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "取反加一得 0000 0001 0000 0000 = 256，符号为负 → -256。"
+            },
+            {
+              "q": "字符串 '你好' 在 UTF-8 下占几个字节？",
+              "choices": [
+                "2",
+                "4",
+                "6",
+                "8"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "UTF-8 一个常用汉字 3 字节，两个汉字 6 字节。"
+            },
+            {
+              "q": "下列哪个是 Python 保留字？",
+              "choices": [
+                "main",
+                "function",
+                "lambda",
+                "string"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "lambda 是保留字；其余都不是。"
+            },
+            {
+              "q": "2 %% 3 %% 2 的结果是：",
+              "choices": [
+                "64",
+                "512",
+                "36",
+                "18"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "%% 右结合，等价 2%%(3%%2)=2%%9=512。"
+            },
+            {
+              "q": "12 + 36 // ((9 % 4) * 4) / 3 的结果是：",
+              "choices": [
+                "15",
+                "15.0",
+                "13.0",
+                "14.0"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "9%4=1；1*4=4；36//4=9；9/3=3.0；12+3.0=15.0。"
+            },
+            {
+              "q": "int('3.9') 会：",
+              "choices": [
+                "返回 3",
+                "返回 3.9",
+                "报 ValueError",
+                "返回 4"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "int 不能直接解析带小数点的字符串。"
+            },
+            {
+              "q": "bool('0') 的值是：",
+              "choices": [
+                "False",
+                "True",
+                "0",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "非空字符串都是 True。"
+            },
+            {
+              "q": "print('ab' * 3) 输出：",
+              "choices": [
+                "ababab",
+                "ab3",
+                "aaabbb",
+                "报错"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "字符串乘以整数表示重复。"
+            },
+            {
+              "q": "'a,b,c'.split(',') 的结果是：",
+              "choices": [
+                "'abc'",
+                "['a','b','c']",
+                "('a','b','c')",
+                "{'a','b','c'}"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "split 返回列表。"
+            },
+            {
+              "q": "'{:@>10.6}'.format('Fog') 的结果是：",
+              "choices": [
+                "@@@@@@@Fog",
+                "Fog@@@@@@@",
+                "@@@Fog",
+                "Fog"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "右对齐宽度 10，左侧补 @ 到 10 位。"
+            },
+            {
+              "q": "ls = [3,1,2]; x = ls.sort(); print(x) 输出：",
+              "choices": [
+                "[1,2,3]",
+                "None",
+                "3",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "sort() 原地排序，返回 None。"
+            },
+            {
+              "q": "[2*i for i in range(20) if '2' in str(i)] 的结果是：",
+              "choices": [
+                "[4, 24]",
+                "[2, 12]",
+                "[4, 24, 44]",
+                "[2, 4, 12, 24]"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "含 '2' 的 i 是 2 和 12，乘 2 得 4 和 24。"
+            },
+            {
+              "q": "(1) 和 (1,) 的区别是：",
+              "choices": [
+                "完全一样",
+                "(1) 是整数，(1,) 是元组",
+                "(1,) 是错误写法",
+                "(1) 是元组，(1,) 是整数"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "元组靠逗号定义。"
+            },
+            {
+              "q": "a = {1,2,3}; b = {3,4,5}; a ^ b 的结果是：",
+              "choices": [
+                "{3}",
+                "{1,2,3,4,5}",
+                "{1,2,4,5}",
+                "{1,2}"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "^ 是对称差，只在一边出现的元素。"
+            },
+            {
+              "q": "字典的键不能是：",
+              "choices": [
+                "字符串",
+                "整数",
+                "元组",
+                "列表"
+              ],
+              "answer": "D",
+              "answerText": "D",
+              "explain": "键必须不可变，列表可变所以不能作键。"
+            },
+            {
+              "q": "ls=[1,2,2,3]; list(set(ls)) 的结果是：",
+              "choices": [
+                "[1,2,2,3]",
+                "[1,2,3]",
+                "[3,2,1]",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "set 自动去重，转回列表就是 [1,2,3]（顺序不保证）。"
+            },
+            {
+              "q": "while 循环忘记修改条件变量会导致：",
+              "choices": [
+                "语法错误",
+                "死循环",
+                "自动退出",
+                "报 KeyError"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "条件永远为真就是死循环。"
+            },
+            {
+              "q": "函数内要修改全局变量，必须使用：",
+              "choices": [
+                "import",
+                "global",
+                "return",
+                "nonlocal"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "global 声明后修改的才是全局变量。"
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "sub": "4 题共 10 空，每空 3 分，共 30 分",
+          "items": [
+            {
+              "q": "1. 用递归求 n 的阶乘，补全代码。",
+              "code": "def fact(n):\n    if ____(1)____:\n        return 1\n    return ____(2)____",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）n == 1（或 n <= 1）　（2）n * fact(n - 1)",
+              "explain": "基例返回 1；递推 n 乘 (n-1) 的阶乘。"
+            },
+            {
+              "q": "2. 用递归求斐波那契数列第 n 项，补全代码。",
+              "code": "def fib(n):\n    if n <= 2:\n        return 1\n    return ____(1)____\n\nprint([fib(i) for i in range(1, 11)])   # 前 10 项",
+              "blank": "（1）__________",
+              "answerText": "（1）fib(n - 1) + fib(n - 2)",
+              "explain": "斐波那契递推：前两项之和。"
+            },
+            {
+              "q": "3. 下面程序把列表中所有偶数挑出来，补全代码。",
+              "code": "ls = [1, 2, 3, 4, 5, 6]\nresult = []\nfor x in ls:\n    if ____(1)____:\n        ____(2)____\nprint(result)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）x % 2 == 0　（2）result.append(x)",
+              "explain": "偶数判断 + append 追加。"
+            },
+            {
+              "q": "4. 统计 1~100 中能被 3 整除的数的个数，补全代码。",
+              "code": "count = 0\nfor i in range(1, 101):\n    if ____(1)____:\n        count = ____(2)____\nprint(count)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）i % 3 == 0　（2）count + 1",
+              "explain": "整除判断 + 计数器加一。"
+            },
+            {
+              "q": "5. 下面程序把一个正整数逆序输出，补全代码。",
+              "code": "n = 1234\nresult = 0\nwhile ____(1)____:\n    result = ____(2)____\n    n = n // 10\nprint(result)",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）n > 0　（2）result * 10 + n % 10",
+              "explain": "把个位接到结果末尾；n 每次去掉个位。结果 4321。"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "sub": "30 分",
+          "items": [
+            {
+              "q": "编程题：单词统计。给定一个英文句子，请：① 统计每个单词出现的次数（存入字典）；② 输出出现次数最多的单词及其次数；③ 把所有单词按字母顺序排列后输出（用 sorted）。",
+              "solution": "sentence = \"the quick brown fox jumps over the lazy dog the fox\"\nwords = sentence.split()\n\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\n\n# 出现最多的单词\nmost = max(count, key=count.get)\nprint('出现最多：', most, count[most])\n\n# 按字母排序输出\nprint(sorted(count))",
+              "answerText": "split 分词 → get 统计 → max(key=count.get) 找最大 → sorted 排序"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "no": 3,
+      "title": "Python 期末模拟卷（三）",
+      "meta": [
+        "时间：90 分钟",
+        "满分：100 分",
+        "题型：选择 20 × 2 + 填空 10 空 × 3 + 编程 1 × 30"
+      ],
+      "note": "卷三覆盖了真题里出现过的「看程序写结果」题型，难度与卷一、卷二一致。",
+      "parts": [
+        {
+          "type": "choice",
+          "sub": "每题 2 分，共 40 分",
+          "items": [
+            {
+              "q": "1024×1024 分辨率、65536 色的图像，不压缩占多少显存？",
+              "choices": [
+                "1 MB",
+                "2 MB",
+                "4 MB",
+                "16 MB"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "65536=2¹⁶ → 16 位=2 字节/像素；1024×1024×2 B = 2 MB。"
+            },
+            {
+              "q": "二进制 1100 与 1010 做逻辑与，结果是：",
+              "choices": [
+                "1110",
+                "1000",
+                "0110",
+                "1100"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "逐位与：全 1 才 1 → 1000。"
+            },
+            {
+              "q": "16 位带符号整数的表示范围是：",
+              "choices": [
+                "-32767~32767",
+                "-32768~32767",
+                "0~65535",
+                "-65535~65535"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "n 位补码范围是 -2^(n-1) ~ 2^(n-1)-1。"
+            },
+            {
+              "q": "汉字在 GBK 编码中一般占几个字节？",
+              "choices": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "GBK 一个汉字 2 字节；UTF-8 才是 3 字节。"
+            },
+            {
+              "q": "print(0b1010 + 0o17 + 0xFF) 输出：",
+              "choices": [
+                "280",
+                "282",
+                "10 15 255",
+                "报错"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "10 + 15 + 255 = 280。"
+            },
+            {
+              "q": "下列表达式的值为 False 的是：",
+              "choices": [
+                "'LOVE' < 'love'",
+                "'abc' < 'abd'",
+                "3 < 5",
+                "not True"
+              ],
+              "answer": "D",
+              "answerText": "D",
+              "explain": "'LOVE'<'love' 为 True（'L' 的 ASCII 65+11=76，小于 'l' 的 108）；'abc'<'abd' 为 True；3<5 为 True；not True 是 False。注意字符串比较是按字符 ASCII 码逐位比的。"
+            },
+            {
+              "q": "round(4876.5876, 0) 的结果是：",
+              "choices": [
+                "4876.0",
+                "4877.0",
+                "4876",
+                "4877"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "保留 0 位小数 → 4877.0，result 仍是 float。"
+            },
+            {
+              "q": "a = [1,2,3]; b = a; b.append(4); print(a) 输出：",
+              "choices": [
+                "[1,2,3]",
+                "[1,2,3,4]",
+                "[4]",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "b 和 a 是同一个对象。"
+            },
+            {
+              "q": "x = 5; print('大' if x > 3 else '小') 输出：",
+              "choices": [
+                "大",
+                "小",
+                "True",
+                "报错"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "紧凑 if 表达式，条件成立取前面的值。"
+            },
+            {
+              "q": "关于紧凑双分支，说法正确的是：",
+              "choices": [
+                "用 if 和 elif 实现",
+                "用 if 和 else 实现",
+                "不能写在一行",
+                "必须用 lambda"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "紧凑双分支是 A if 条件 else B（或 if ...: ... ; else: ...）。"
+            },
+            {
+              "q": "n = 5; if n >= 5: n -= 1; if n < 5: n -= 1; print(n) 输出：",
+              "choices": [
+                "3",
+                "4",
+                "5",
+                "2"
+              ],
+              "answer": "A",
+              "answerText": "A",
+              "explain": "第一个 if 成立 n 变 4；第二个 if 独立判断，4<5 成立，n 变 3。"
+            },
+            {
+              "q": "for i in range(3): for j in range(4): 循环体执行几次？",
+              "choices": [
+                "7",
+                "12",
+                "4",
+                "3"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "3 × 4 = 12。"
+            },
+            {
+              "q": "for-else 中 else 不执行的条件是：",
+              "choices": [
+                "循环次数为 0",
+                "循环被 break 打断",
+                "循环正常结束",
+                "永远不执行"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "遇到 break 就不执行 else。"
+            },
+            {
+              "q": "print('a', 'b', sep='-') 输出：",
+              "choices": [
+                "ab",
+                "a b",
+                "a-b",
+                "a,b"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "sep 指定分隔符。"
+            },
+            {
+              "q": "下列哪个会返回新列表而不修改原列表？",
+              "choices": [
+                "ls.append(1)",
+                "ls.sort()",
+                "sorted(ls)",
+                "ls.reverse()"
+              ],
+              "answer": "C",
+              "answerText": "C",
+              "explain": "sorted() 返回新列表；其余都是原地修改。"
+            },
+            {
+              "q": "t = (1, [2,3]); t[1].append(4); 结果是：",
+              "choices": [
+                "报错",
+                "t 变成 (1,[2,3,4])",
+                "t 不变",
+                "t 变成 (1,[2,3],4)"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "元组本身不可变，但里面的列表可以改。"
+            },
+            {
+              "q": "a = {1,2}; a.add(2); print(a) 输出：",
+              "choices": [
+                "{1,2,2}",
+                "{1,2}",
+                "报错",
+                "{2}"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "集合元素唯一，重复添加无效。"
+            },
+            {
+              "q": "d = {'a': 1}; 'b' in d 的结果是：",
+              "choices": [
+                "True",
+                "False",
+                "报错",
+                "None"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "in 判断键是否存在，'b' 不存在。"
+            },
+            {
+              "q": "def f(x, b=[]): b.append(x); return b; f(1); print(f(2)) 输出：",
+              "choices": [
+                "[2]",
+                "[1,2]",
+                "[1]",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "默认列表只创建一次，被两次调用共享。"
+            },
+            {
+              "q": "有全局变量 s=10，函数 run(n) 内先写了 global s 再修改 s，print(s, run(5)) 输出的第一个值是什么？",
+              "choices": [
+                "20（修改后的值）",
+                "10（修改前的值）",
+                "None",
+                "报错"
+              ],
+              "answer": "B",
+              "answerText": "B",
+              "explain": "print 的参数从左往右依次求值：先取 s 的旧值 10 压栈，再调用 run(5) 把 s 改成 20，最后一起打印，输出「10 20」。"
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "sub": "4 题共 10 空，每空 3 分，共 30 分",
+          "items": [
+            {
+              "q": "1. 求两个数的最大公约数和最小公倍数，补全代码。",
+              "code": "def gcd(a, b):\n    while b:\n        a, b = ____(1)____\n    return a\n\ndef lcm(a, b):\n    return ____(2)____\nprint(gcd(12,18), lcm(12,18))   # 6 36",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）b, a % b　（2）a * b // gcd(a, b)",
+              "explain": "辗转相除；最小公倍数 = 两数积 ÷ 最大公约数。"
+            },
+            {
+              "q": "2. 输出 1~100 之间的素数，补全代码。",
+              "code": "for n in range(2, 100):\n    flag = True\n    for i in range(2, n):\n        if n % i == 0:\n            flag = ____\n            ____\n    if flag:\n        print(n, end=' ')",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）False　（2）break",
+              "explain": "找到因子就把 flag 置为 False 再 break；只有 flag 仍为 True 的数才输出。注意内层 for 的 break 只跳出内层，判断输出要写在循环外。"
+            },
+            {
+              "q": "3. 把列表按每个元素的第 2 项从大到小排序，补全代码。",
+              "code": "ls = [('a',3), ('b',9), ('c',1)]\nls.sort(key=____(1)____, reverse=____(2)____)\nprint(ls)   # [('b',9), ('a',3), ('c',1)]",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）lambda x: x[1]　（2）True",
+              "explain": "key 指定取第 2 项作为排序依据，reverse=True 降序。"
+            },
+            {
+              "q": "4. 下面函数判断一个数是否为升序数（各位数字严格递增），补全代码。",
+              "code": "def is_up(n):\n    s = str(n)\n    for i in range(____(1)____):\n        if ____(2)____:\n            return False\n    return True",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）len(s) - 1　（2）s[i] >= s[i + 1]",
+              "explain": "比较相邻两位；只要出现不严格递增就返回 False。"
+            },
+            {
+              "q": "5. 输出九九乘法表，补全代码。",
+              "code": "for i in range(1, 10):\n    for j in range(1, ____(1)____):\n        print(f'{j}x{i}={i*j}', end='\\t')\n    ____(2)____",
+              "blank": "（1）__________　（2）__________",
+              "answerText": "（1）i + 1　（2）print()",
+              "explain": "内层到 i 为止（含 i 所以写 i+1）；每行结束用 print() 换行。"
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "sub": "30 分",
+          "items": [
+            {
+              "q": "编程题：用匿名函数（lambda）完成下列任务。① 定义 lambda 函数求平方；② 用 map 把一个数字列表全部平方；③ 用 filter 挑出其中的偶数；④ 用 sorted 按「平方值」对原列表排序后输出。",
+              "solution": "# ① lambda 求平方\nsquare = lambda x: x * x\n\nls = [1, 2, 3, 4, 5, 6]\n\n# ② map 全部平方\nsquared = list(map(square, ls))\nprint('平方：', squared)\n\n# ③ filter 挑偶数\nevens = list(filter(lambda x: x % 2 == 0, ls))\nprint('偶数：', evens)\n\n# ④ 按平方值排序\nordered = sorted(ls, key=lambda x: x * x)\nprint('按平方排序：', ordered)",
+              "answerText": "lambda + map + filter + sorted(key=...)，四步都在考「函数当参数」的用法"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+</script>
+<script>
+/* app.js */
+/* Python 期末复习单文件页 —— 渲染与交互 */
+(function () {
+  "use strict";
+
+  var DATA = window.PY_COURSE_DATA || { chapters: [], exams: [] };
+  var LS_KEY = "py_final_review_progress_v1";
+  var LS_THEME = "py_final_review_theme_v1";
+  var STORE = { done: {} };
+
+  /* ---------------- 工具 ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function loadStore() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) STORE = JSON.parse(raw);
+      if (!STORE.done) STORE.done = {};
+    } catch (e) { STORE = { done: {} }; }
+  }
+  function saveStore() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(STORE)); } catch (e) {}
+  }
+
+  /* ---------------- Python 语法高亮（轻量） ---------------- */
+  var KW = ["False","None","True","and","as","assert","async","await","break","class","continue","def","del","elif","else","except","finally","for","from","global","if","import","in","is","lambda","nonlocal","not","or","pass","raise","return","try","while","with","yield"];
+  var BUILTIN = ["print","input","len","range","int","float","str","bool","list","tuple","dict","set","sum","max","min","abs","round","divmod","sorted","reversed","enumerate","zip","map","filter","chr","ord","eval","type","isinstance","open","pow","random","randint","uniform","math","sqrt"];
+
+  function escapeHTML(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function highlight(code) {
+    // 逐行处理：先分离注释与字符串，避免在字符串内误伤
+    return code.split("\n").map(function (line) {
+      var out = "";
+      var i = 0;
+      var n = line.length;
+      while (i < n) {
+        var ch = line[i];
+        // 注释
+        if (ch === "#") {
+          out += '<span class="tk-com">' + escapeHTML(line.slice(i)) + "</span>";
+          i = n;
+          break;
+        }
+        // 字符串（含三引号）
+        if (ch === '"' || ch === "'") {
+          var q = ch;
+          var triple = line.slice(i, i + 3) === q + q + q;
+          var j = i + (triple ? 3 : 1);
+          var buf = line.slice(i, j);
+          while (j < n) {
+            if (line[j] === "\\") { buf += line.slice(j, j + 2); j += 2; continue; }
+            if (triple) {
+              if (line.slice(j, j + 3) === q + q + q) { buf += q + q + q; j += 3; break; }
+            } else if (line[j] === q) { buf += q; j += 1; break; }
+            buf += line[j]; j += 1;
+          }
+          out += '<span class="tk-str">' + escapeHTML(buf) + "</span>";
+          i = j;
+          continue;
+        }
+        // 标识符 / 关键字
+        if (/[A-Za-z_]/.test(ch)) {
+          var m = /^[A-Za-z_][A-Za-z0-9_]*/.exec(line.slice(i));
+          var word = m[0];
+          if (KW.indexOf(word) !== -1) out += '<span class="tk-kw">' + word + "</span>";
+          else if (BUILTIN.indexOf(word) !== -1) out += '<span class="tk-fn">' + word + "</span>";
+          else out += escapeHTML(word);
+          i += word.length;
+          continue;
+        }
+        // 数字
+        if (/[0-9]/.test(ch)) {
+          var md = /^[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?/.exec(line.slice(i));
+          out += '<span class="tk-num">' + md[0] + "</span>";
+          i += md[0].length;
+          continue;
+        }
+        // 运算符
+        if ("+-*/%=<>!&|^~".indexOf(ch) !== -1) {
+          out += '<span class="tk-op">' + escapeHTML(ch) + "</span>";
+          i += 1;
+          continue;
+        }
+        out += escapeHTML(ch);
+        i += 1;
+      }
+      return out;
+    }).join("\n");
+  }
+
+  var RE_BOLD = /%%([^%]+)%%/g;
+  var RE_CODE = /§§([^§]+)§§/g;
+  var RE_HL = /\[\[([^\]]+)\]\]/g;
+
+  function inlineFormat(text) {
+    // 加粗用 %%...%%、行内代码用 §§...§§、高亮用 [[...]]
+    // 不用 ** 和反引号，因为正文里大量出现 2**10、'*'*i 这类字面量
+    var s = escapeHTML(text);
+    s = s.replace(RE_BOLD, "<strong>$1</strong>");
+    s = s.replace(RE_CODE, "<code>$1</code>");
+    s = s.replace(RE_HL, '<span class="hl">$1</span>');
+    return s;
+  }
+
+  function richText(target, text) {
+    target.innerHTML = inlineFormat(String(text));
+  }
+
+  /* ---------------- 内容块渲染 ---------------- */
+  function renderBlock(b, parent) {
+    var t = b.t;
+    if (t === "h") {
+      var h = el("h4");
+      h.innerHTML = inlineFormat(b.x);
+      parent.appendChild(h);
+      return;
+    }
+    if (t === "p") {
+      var p = el("p");
+      p.innerHTML = inlineFormat(b.x);
+      parent.appendChild(p);
+      return;
+    }
+    if (t === "ul" || t === "ol") {
+      var list = el(t === "ul" ? "ul" : "ol");
+      (b.items || []).forEach(function (it) {
+        var li = el("li");
+        li.innerHTML = inlineFormat(it);
+        list.appendChild(li);
+      });
+      parent.appendChild(list);
+      return;
+    }
+    if (t === "table") {
+      var table = el("table", "dl-table");
+      var thead = el("thead");
+      var tr = el("tr");
+      (b.head || []).forEach(function (h) { var th = el("th"); th.innerHTML = inlineFormat(h); tr.appendChild(th); });
+      thead.appendChild(tr);
+      table.appendChild(thead);
+      var tb = el("tbody");
+      (b.rows || []).forEach(function (row) {
+        var r = el("tr");
+        row.forEach(function (c) { var td = el("td"); td.innerHTML = inlineFormat(c); r.appendChild(td); });
+        tb.appendChild(r);
+      });
+      table.appendChild(tb);
+      /* 窄屏时表格可以横向滚动，不把列挤成一条 */
+      var tw = el("div", "table-scroll");
+      tw.appendChild(table);
+      parent.appendChild(tw);
+      return;
+    }
+    if (t === "code") {
+      var wrap = el("div", "code-block");
+      var head = el("div", "code-head");
+      head.appendChild(el("span", "code-label", b.label || "python"));
+      var copy = el("button", "copy-btn", "复制");
+      copy.type = "button";
+      head.appendChild(copy);
+      wrap.appendChild(head);
+      var pre = el("pre");
+      var codeEl = el("code");
+      codeEl.innerHTML = highlight(b.x || "");
+      pre.appendChild(codeEl);
+      wrap.appendChild(pre);
+      copy.addEventListener("click", function () {
+        var txt = codeEl.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copy.textContent = "已复制"; setTimeout(function () { copy.textContent = "复制"; }, 1400);
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); copy.textContent = "已复制"; } catch (e) {}
+          document.body.removeChild(ta);
+          setTimeout(function () { copy.textContent = "复制"; }, 1400);
+        }
+      });
+      parent.appendChild(wrap);
+      return;
+    }
+    if (t === "out") {
+      var out = el("div", "output");
+      out.appendChild(el("span", "output-label", b.label || "输出"));
+      var opre = el("pre");
+      opre.textContent = b.x || "";
+      out.appendChild(opre);
+      parent.appendChild(out);
+      return;
+    }
+    if (t === "note" || t === "tip" || t === "warn" || t === "pit" || t === "analogy") {
+      var cls = "callout callout-" + t;
+      var box = el("div", cls);
+      var icon = el("div", "callout-icon");
+      icon.textContent = ({ analogy: "🍰", tip: "💡", warn: "⚠️", pit: "🕳️", note: "📌" })[t] || "📌";
+      box.appendChild(icon);
+      var body = el("div", "callout-body");
+      if (b.title) body.appendChild(el("span", "callout-title", b.title));
+      // 内容可能是字符串或数组
+      var lines = Array.isArray(b.x) ? b.x : [b.x];
+      lines.forEach(function (ln) {
+        if (ln && ln.t) { renderBlock(ln, body); return; }
+        var pp = el("p");
+        pp.innerHTML = inlineFormat(ln);
+        body.appendChild(pp);
+      });
+      box.appendChild(body);
+      parent.appendChild(box);
+      return;
+    }
+    // 未知块类型：纯文本兜底
+    var fb = el("p");
+    fb.textContent = b.x || "";
+    parent.appendChild(fb);
+  }
+
+  /* ---------------- 章 / 节 ---------------- */
+  function renderSection(sec, chIdx, secIdx) {
+    var id = sec.id;
+    var wrap = el("article", "section");
+    wrap.id = id;
+    wrap.setAttribute("data-search", (sec.title + " " + (sec.lead || "") + " " + JSON.stringify(sec.blocks || [])).toLowerCase());
+
+    var head = el("div", "section-head");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.className = "section-check";
+    cb.setAttribute("aria-label", "标记本节已复习");
+    cb.checked = !!STORE.done[id];
+    if (cb.checked) wrap.classList.add("is-done");
+    cb.addEventListener("change", function () {
+      STORE.done[id] = cb.checked;
+      if (!cb.checked) delete STORE.done[id];
+      wrap.classList.toggle("is-done", cb.checked);
+      saveStore(); updateProgress();
+    });
+    head.appendChild(cb);
+
+    var titles = el("div", "section-titles");
+    var no = el("span", "section-no", chIdx + "." + secIdx + " · " + (sec.tag || ""));
+    titles.appendChild(no);
+    var h3 = el("h3");
+    h3.textContent = sec.title;
+    titles.appendChild(h3);
+    head.appendChild(titles);
+    wrap.appendChild(head);
+
+    var body = el("div", "section-body");
+    var prose = el("div", "prose");
+    (sec.blocks || []).forEach(function (b) { renderBlock(b, prose); });
+    body.appendChild(prose);
+
+    if (sec.checks && sec.checks.length) {
+      body.appendChild(renderChecks(sec.checks));
+    }
+    wrap.appendChild(body);
+    return wrap;
+  }
+
+  function renderChecks(checks) {
+    var box = el("div", "checkpoint");
+    var title = el("p", "checkpoint-title");
+    title.appendChild(el("span", "pill", "自测"));
+    title.appendChild(document.createTextNode(" 先自己想，再点开答案"));
+    box.appendChild(title);
+    box.appendChild(el("p", "checkpoint-hint", "共 " + checks.length + " 题；不会就点开看解析，别硬背。"));
+
+    checks.forEach(function (q, i) {
+      var qa = el("div", "qa");
+      var qd = el("div", "qa-q");
+      var no = el("span", "qno", (i + 1) + ".");
+      qd.appendChild(no);
+      var stem = el("span");
+      stem.innerHTML = inlineFormat(q.q);
+      qd.appendChild(stem);
+      qa.appendChild(qd);
+
+      if (q.opts && q.opts.length) {
+        var ul = el("ul", "qa-opts");
+        var keys = ["A", "B", "C", "D", "E", "F"];
+        var answered = false;
+        q.opts.forEach(function (opt, oi) {
+          var li = el("li");
+          li.innerHTML = '<span class="opt-key">' + keys[oi] + "</span>" + inlineFormat(opt);
+          li.addEventListener("click", function () {
+            if (answered) return;
+            answered = true;
+            var correct = (q.answer || "").trim().toUpperCase();
+            var myKey = keys[oi];
+            $all("li", ul).forEach(function (node, ni) {
+              if (keys[ni] === correct) node.classList.add("is-right");
+            });
+            if (myKey !== correct) li.classList.add("is-wrong");
+          });
+          ul.appendChild(li);
+        });
+        qa.appendChild(ul);
+      }
+
+      var det = document.createElement("details");
+      det.className = "qa-ans";
+      var sum = document.createElement("summary");
+      sum.textContent = "答案解析";
+      det.appendChild(sum);
+      var ansBody = el("div", "qa-ans-body");
+      if (q.answer) {
+        var ap = el("p");
+        ap.innerHTML = "<strong>答案：</strong>" + inlineFormat(q.answer);
+        ansBody.appendChild(ap);
+      }
+      if (q.why) {
+        var wp = el("p");
+        wp.innerHTML = inlineFormat(q.why);
+        ansBody.appendChild(wp);
+      }
+      if (q.code) {
+        var pre = el("pre");
+        pre.textContent = q.code;
+        ansBody.appendChild(pre);
+      }
+      det.appendChild(ansBody);
+      qa.appendChild(det);
+      box.appendChild(qa);
+    });
+    return box;
+  }
+
+  function renderChapter(ch, idx) {
+    var wrap = el("section", "chapter");
+    wrap.id = "ch-" + ch.id;
+    var head = el("div", "chapter-head");
+    var eye = el("p", "chapter-eyebrow", "第 " + ch.no + " 讲" + (ch.eyebrow ? " · " + ch.eyebrow : ""));
+    head.appendChild(eye);
+    var h2 = el("h2");
+    h2.textContent = ch.title;
+    head.appendChild(h2);
+    if (ch.desc) head.appendChild(el("p", "chapter-desc", ch.desc));
+    wrap.appendChild(head);
+    (ch.sections || []).forEach(function (s, i) { wrap.appendChild(renderSection(s, ch.no, i + 1)); });
+    return wrap;
+  }
+
+  /* ---------------- 模拟卷 ---------------- */
+  var PART_NAMES = { choice: "一、单项选择题", fill: "二、填空题", code: "三、编程题" };
+
+  function renderExam(exam, idx) {
+    var wrap = el("section", "exam");
+    wrap.id = "exam-" + exam.id;
+    var head = el("div", "exam-head");
+    head.appendChild(el("p", "chapter-eyebrow", "模拟卷 " + exam.no + " / 3"));
+    var h2 = el("h2");
+    h2.textContent = exam.title;
+    head.appendChild(h2);
+    var meta = el("div", "exam-meta");
+    (exam.meta || []).forEach(function (m) {
+      var s = el("span");
+      s.innerHTML = m;
+      meta.appendChild(s);
+    });
+    head.appendChild(meta);
+    if (exam.note) head.appendChild(el("p", "exam-note", exam.note));
+    wrap.appendChild(head);
+
+    (exam.parts || []).forEach(function (part) {
+      var pbox = el("div", "exam-part");
+      var pt = el("h3", "part-title");
+      pt.appendChild(document.createTextNode(PART_NAMES[part.type] || part.title));
+      if (part.sub) pt.appendChild(el("span", "part-sub", "（" + part.sub + "）"));
+      pbox.appendChild(pt);
+
+      var list = el("div", "q-list");
+      (part.items || []).forEach(function (q, qi) {
+        list.appendChild(renderQuestion(q, qi + 1, part.type));
+      });
+      pbox.appendChild(list);
+      wrap.appendChild(pbox);
+    });
+
+    // 卷尾
+    var foot = el("div", "exam-footer");
+    var clear = el("button", "btn", "清空本卷已展开的答案");
+    clear.type = "button";
+    clear.addEventListener("click", function () {
+      $all("details.q-answer", wrap).forEach(function (d) { d.open = false; });
+      $all(".q-choices li", wrap).forEach(function (li) { li.classList.remove("is-right", "is-wrong"); });
+    });
+    foot.appendChild(clear);
+    foot.appendChild(el("span", "exam-score", "建议限时 40 分钟，做完再对答案"));
+    wrap.appendChild(foot);
+    return wrap;
+  }
+
+  function renderQuestion(q, n, partType) {
+    var box = el("div", "q");
+    var stem = el("div", "q-stem");
+    stem.appendChild(el("span", "q-no", n + "."));
+    var st = el("div");
+    st.innerHTML = inlineFormat(q.q || "");
+    stem.appendChild(st);
+    box.appendChild(stem);
+
+    if (q.code) {
+      var cb = el("div", "code-block");
+      var chead = el("div", "code-head");
+      chead.appendChild(el("span", "code-label", "python"));
+      cb.appendChild(chead);
+      var pre = el("pre");
+      var codeEl = el("code");
+      codeEl.innerHTML = highlight(q.code);
+      pre.appendChild(codeEl);
+      cb.appendChild(pre);
+      box.appendChild(cb);
+    }
+
+    if (q.choices && q.choices.length) {
+      var ul = el("ul", "q-choices");
+      var keys = ["A", "B", "C", "D"];
+      var answer = (q.answer || "").trim().toUpperCase();
+      var answered = false;
+      q.choices.forEach(function (c, ci) {
+        var li = el("li", "is-clickable");
+        li.innerHTML = '<span class="opt-key">' + keys[ci] + "</span>" + inlineFormat(c);
+        li.addEventListener("click", function () {
+          if (answered) return;
+          answered = true;
+          $all("li", ul).forEach(function (node, ni) {
+            if (keys[ni] === answer) node.classList.add("is-right");
+          });
+          if (keys[ci] !== answer) li.classList.add("is-wrong");
+        });
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+
+    if (q.blank) box.appendChild(el("p", "q-blanks", q.blank));
+
+    var det = document.createElement("details");
+    det.className = "q-answer";
+    var sum = document.createElement("summary");
+    det.appendChild(sum);
+    var body = el("div", "ans-body");
+    if (q.answerText) {
+      var ap = el("p");
+      ap.innerHTML = "<strong>答案：</strong>" + inlineFormat(q.answerText);
+      body.appendChild(ap);
+    }
+    if (q.explain) {
+      var ep = el("p");
+      ep.innerHTML = inlineFormat(q.explain);
+      body.appendChild(ep);
+    }
+    if (q.solution) {
+      var sp = el("pre");
+      sp.textContent = q.solution;
+      body.appendChild(sp);
+    }
+    det.appendChild(body);
+    box.appendChild(det);
+    return box;
+  }
+
+  /* ---------------- 导航 ---------------- */
+  function buildNav() {
+    var nav = $("#nav");
+    var jump = $("#jump");
+    nav.innerHTML = "";
+    DATA.chapters.forEach(function (ch) {
+      var group = el("p", "nav-group", "第 " + ch.no + " 讲");
+      nav.appendChild(group);
+      (ch.sections || []).forEach(function (s) {
+        var a = el("a", "nav-link");
+        a.href = "#" + s.id;
+        a.innerHTML = '<span class="num">' + ch.no + "." + (s.idx || "") + '</span><span>' + escapeHTML(s.title) + "</span>";
+        nav.appendChild(a);
+      });
+    });
+    // 模拟卷
+    if (DATA.exams && DATA.exams.length) {
+      nav.appendChild(el("p", "nav-group", "模拟试卷"));
+      DATA.exams.forEach(function (ex) {
+        var a = el("a", "nav-link");
+        a.href = "#exam-" + ex.id;
+        a.innerHTML = '<span class="num">卷 ' + ex.no + '</span><span>' + escapeHTML(ex.title) + "</span>";
+        nav.appendChild(a);
+      });
+    }
+    // 快速跳转
+    DATA.chapters.forEach(function (ch) {
+      var og = document.createElement("optgroup");
+      og.label = "第 " + ch.no + " 讲 · " + ch.title;
+      (ch.sections || []).forEach(function (s) {
+        var o = document.createElement("option");
+        o.value = "#" + s.id;
+        o.textContent = ch.no + "." + s.idx + " " + s.title;
+        og.appendChild(o);
+      });
+      jump.appendChild(og);
+    });
+    if (DATA.exams && DATA.exams.length) {
+      var og2 = document.createElement("optgroup");
+      og2.label = "模拟试卷";
+      DATA.exams.forEach(function (ex) {
+        var o = document.createElement("option");
+        o.value = "#exam-" + ex.id;
+        o.textContent = "卷 " + ex.no + " · " + ex.title;
+        og2.appendChild(o);
+      });
+      jump.appendChild(og2);
+    }
+    jump.addEventListener("change", function () {
+      if (jump.value) {
+        var target = document.querySelector(jump.value);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+        jump.value = "";
+      }
+    });
+  }
+
+  /* ---------------- 序号补全 ---------------- */
+  function assignIdx() {
+    DATA.chapters.forEach(function (ch) {
+      (ch.sections || []).forEach(function (s, i) { s.idx = String(i + 1); });
+    });
+    // 模拟卷题号
+    if (DATA.exams) {
+      DATA.exams.forEach(function (ex) {
+        (ex.parts || []).forEach(function (part) {
+          (part.items || []).forEach(function () {});
+        });
+      });
+    }
+  }
+
+  /* ---------------- 进度 ---------------- */
+  function allSections() {
+    var arr = [];
+    DATA.chapters.forEach(function (ch) { (ch.sections || []).forEach(function (s) { arr.push(s); }); });
+    return arr;
+  }
+  function updateProgress() {
+    var arr = allSections();
+    var total = arr.length;
+    var done = arr.filter(function (s) { return STORE.done[s.id]; }).length;
+    var pct = total ? Math.round((done / total) * 100) : 0;
+    $("#progress-text").textContent = done + " / " + total;
+    $("#progress-fill").style.width = pct + "%";
+  }
+
+  /* ---------------- 搜索 ---------------- */
+  function doSearch(q) {
+    var term = (q || "").trim().toLowerCase();
+    var sections = $all(".section");
+    var status = $("#search-status");
+    if (!term) {
+      sections.forEach(function (s) { s.classList.remove("is-hidden"); });
+      status.textContent = "";
+      $("#search-clear").hidden = true;
+      return;
+    }
+    $("#search-clear").hidden = false;
+    var hits = 0;
+    sections.forEach(function (s) {
+      var hay = s.getAttribute("data-search") || "";
+      var ok = hay.indexOf(term) !== -1;
+      s.classList.toggle("is-hidden", !ok);
+      if (ok) hits++;
+    });
+    $all(".chapter").forEach(function (c) {
+      var any = $all(".section:not(.is-hidden)", c).length > 0;
+      c.classList.toggle("is-hidden", !any);
+    });
+    $all(".exam").forEach(function (e) {
+      var hay = (e.textContent || "").toLowerCase();
+      var ok = hay.indexOf(term) !== -1;
+      e.classList.toggle("is-hidden", !ok);
+      if (ok) hits++;
+    });
+    status.textContent = hits ? "找到 " + hits + " 处相关内容" : "没有找到，换个关键词试试（比如只搜「切片」）";
+  }
+
+  /* ---------------- 主题 ---------------- */
+  function initTheme() {
+    try {
+      var t = localStorage.getItem(LS_THEME);
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  }
+
+  /* ---------------- 初始化 ---------------- */
+  var toTop = null;
+  var navTicking = false;
+  function syncNavActive() {
+    var links = $all(".nav-link");
+    var active = null;
+    $all(".section, .exam").forEach(function (s) {
+      if (s.getBoundingClientRect().top < 140) active = s.id;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle("is-active", !!active && a.getAttribute("href") === "#" + active);
+    });
+    if (toTop) toTop.hidden = window.scrollY < 600;
+    navTicking = false;
+  }
+
+  function init() {
+    initTheme();
+    loadStore();
+    assignIdx();
+    buildNav();
+
+    var content = $("#content");
+    DATA.chapters.forEach(function (ch, i) { content.appendChild(renderChapter(ch, i)); });
+    (DATA.exams || []).forEach(function (ex, i) { content.appendChild(renderExam(ex, i)); });
+
+    $("#stat-chapters").textContent = DATA.chapters.length;
+    $("#stat-sections").textContent = allSections().length;
+    var checks = 0;
+    DATA.chapters.forEach(function (ch) {
+      (ch.sections || []).forEach(function (s) { checks += (s.checks || []).length; });
+    });
+    $("#stat-checks").textContent = checks;
+    $("#stat-exams").textContent = (DATA.exams || []).length;
+    updateProgress();
+    syncNavActive();
+
+    // 搜索
+    var search = $("#search");
+    var t = null;
+    search.addEventListener("input", function () {
+      clearTimeout(t);
+      t = setTimeout(function () { doSearch(search.value); }, 180);
+    });
+    $("#search-clear").addEventListener("click", function () {
+      search.value = ""; doSearch(""); search.focus();
+    });
+
+    // 展开
+    var expanded = false;
+    $("#expand-all").addEventListener("click", function () {
+      expanded = !expanded;
+      this.textContent = expanded ? "全部收起" : "全部展开";
+      $all(".qa-ans").forEach(function (d) { d.open = expanded; });
+      $all(".q-answer").forEach(function (d) { d.open = expanded; });
+    });
+
+    // 重置
+    $("#reset-progress").addEventListener("click", function () {
+      if (!confirm("确定要清空复习进度吗？")) return;
+      STORE.done = {};
+      saveStore();
+      $all(".section-check").forEach(function (cb) { cb.checked = false; });
+      $all(".section").forEach(function (s) { s.classList.remove("is-done"); });
+      updateProgress();
+    });
+
+    // 移动端目录
+    var sidebar = $("#sidebar");
+    var toggle = $("#nav-toggle");
+    var backdrop = $("#nav-backdrop");
+    function closeNav() {
+      sidebar.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      backdrop.hidden = true;
+    }
+    toggle.addEventListener("click", function () {
+      var open = sidebar.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      backdrop.hidden = !open;
+    });
+    backdrop.addEventListener("click", closeNav);
+    sidebar.addEventListener("click", function (e) {
+      if (e.target.closest(".nav-link")) closeNav();
+    });
+
+    // 回顶
+    toTop = $("#to-top");
+    window.addEventListener("scroll", function () {
+      if (!navTicking) { navTicking = true; window.requestAnimationFrame(syncNavActive); }
+    });
+    toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    // 键盘：/ 聚焦搜索
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault(); search.focus();
+      }
+      if (e.key === "Escape" && document.activeElement === search) {
+        search.value = ""; doSearch(""); search.blur();
+      }
+    });
+
+    // 点击锚点后关闭移动端目录
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) {
+        var id = a.getAttribute("href");
+        var target = document.querySelector(id);
+        if (target) {
+          // 让浏览器默认行为处理滚动
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

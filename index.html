@@ -2417,42 +2417,33 @@
             <div class="resource-card__head">
               <div>
                 <span class="priority p0">P0</span>
-                <h3>小海豹书桌：化学 · 近代史纲要，两间独立复习房</h3>
+                <h3>期末冲刺：各科期末冲刺入口</h3>
               </div>
-              <span class="tag">2 个独立入口 · 手机适配</span>
+              <span class="tag">7 个科目入口 · 手机适配</span>
             </div>
             <p>
-              给小海豹的书桌加了一个玄关：之前的化学书桌和这次新整理的中国近现代史纲要题库，
-              从这里各推一扇门进去。两门课共用一只小海豹，但进度、错题本和“已拿下”完全分开，不会互相算分。
+              把各科的期末冲刺入口收进一页：工科数学分析、线性代数、大学化学、中国近现代史纲要、Python 程序设计各有自己的期末冲刺页，
+              C++ 程序设计和大学英语走知识整理入口。点开后按科目选一张卡片，一个按钮直达对应的复习页。
             </p>
             <div class="resource-meta">
-              <span>化学：100 个考点</span>
-              <span>历史：325 道去重题</span>
-              <span>7 份原始题库</span>
-              <span>独立本机进度</span>
-              <span>更新：2026-12-24</span>
+              <span>7 门科目</span>
+              <span>5 份期末冲刺页</span>
+              <span>2 份知识整理入口</span>
+              <span>更新：2026-12-26</span>
             </div>
             <ul class="plain-list">
-              <li>入口页：一只小海豹、两张大卡片，想复习哪门课就推哪扇门；手机上两张卡片自动上下排。</li>
-              <li>化学保留原来的五条小径、公式口袋和 56 道原创自测；历史是这次新加的第二间房，下面有单独一张资料卡。</li>
-              <li>两门课各用各的浏览器本地存储，互不共享，清空也各清各的；入口页不依赖外网，化学另有单文件手机离线版。</li>
+              <li>数学分析：2018–2024 七套期末真题、125 道题干与答案、14 道补全详解、12 个考点图谱与一页救命卡。</li>
+              <li>线性代数：八套期末试题 134 题、15 道补全详解；大学化学 100 考点与 56 道原创自测；近代史纲要 325 道去重题；Python 10 讲 39 节 + 三套模拟卷。</li>
+              <li>C++（第 1–6 章 156 条知识点）和大学英语（四单元 + 红书词汇）进入的是知识整理页；各科进度互相独立，换设备或清缓存前先备份。</li>
             </ul>
             <div class="resource-actions">
               <a
                 class="resource-link"
-                href="seal-study-desk/index.html"
+                href="final-sprint-hub.html"
                 target="_blank"
                 rel="noopener"
               >
-                打开小海豹书桌
-              </a>
-              <a
-                class="resource-link"
-                href="seal-study-desk/index.html#rooms"
-                target="_blank"
-                rel="noopener"
-              >
-                直接选房间
+                打开期末冲刺
               </a>
             </div>
           </article>
@@ -3126,7 +3117,11 @@
       });
     });
 
-    if(location.hash==='#research-film')document.querySelector('[data-view="research-film"]').click()
+    const hashView=location.hash.replace(/^#/,'')
+    if(hashView){
+      const hashTab=document.querySelector(`[data-view="${hashView}"]`)
+      if(hashTab)hashTab.click()
+    }
     function getTodoState() {
       return Object.fromEntries(
         todoChecks.map((item) => [item.dataset.taskId, item.checked])
